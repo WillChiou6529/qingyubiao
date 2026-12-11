@@ -31,20 +31,27 @@ jobs:
           java-version: 21
 
       - name: 產生 Android 專案
+        env:
+          BUILD: ${{ github.run_number }}
         run: |
           npm install --no-audit --no-fund
           node scripts/copy-www.js www
+          test -f www/capacitor.js || { echo '找不到 @capacitor/core 的 capacitor.js'; exit 1; }
           npx cap add android
           npx cap sync android
 
-      - name: 換圖示、啟動畫面、版本號、定位權限
+      - name: 換圖示、啟動畫面、版本號、權限、App 內更新外掛
         run: |
           RES=android/app/src/main/res
           find $RES -name 'splash.png' -delete
           grep -rl 'name="ic_launcher_background"' $RES/values | grep -v ic_launcher_background.xml | xargs -r sed -i '/name="ic_launcher_background"/d'
           cp -r android-res/* $RES/
           sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
-          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />#' android/app/src/main/AndroidManifest.xml
+          grep -q 'androidx.core.content.FileProvider' android/app/src/main/AndroidManifest.xml || { echo '範本沒有 FileProvider'; exit 1; }
+          JAVA=android/app/src/main/java/com/willchiou/qingyubiao
+          test -f $JAVA/MainActivity.java || { echo '找不到 MainActivity'; exit 1; }
+          cp native/*.java $JAVA/
           grep -E 'versionCode|versionName' android/app/build.gradle
           grep permission android/app/src/main/AndroidManifest.xml
 
@@ -73,6 +80,7 @@ jobs:
             --notes "手機直接下載安裝：https://github.com/${{ github.repository }}/releases/latest/download/Qingyubiao.apk（第一次安裝要允許「安裝不明應用程式」；更新時直接覆蓋安裝）"
 
   pages:
+    needs: apk
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -80,6 +88,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node scripts/copy-www.js _site
+        env:
+          BUILD: ${{ github.run_number }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

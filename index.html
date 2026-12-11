@@ -122,6 +122,17 @@ footer a{color:inherit}
 .msg{padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-top:14px}
 .msg button{margin-left:8px;min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--rain);background:transparent;color:var(--rain)}
 .skel{opacity:.55}
+.upbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;width:min(560px,calc(100% - 24px));display:flex;gap:10px;align-items:center;justify-content:space-between;background:#0e1a2b;color:#fff;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:15px}
+.upbar[hidden]{display:none}
+.upbar button{min-height:44px;padding:6px 16px;border-radius:999px;border:0;background:#ffc23a;color:#0e1a2b;font-weight:700;white-space:nowrap}
+.upbar .x2{background:transparent;color:#fff;padding:6px 10px;font-size:20px}
+.ver{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ver button{min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.upd-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.upd-acts button{min-height:46px;padding:8px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.upd-acts .pri{background:var(--rain);border-color:var(--rain);color:#fff;font-weight:700}
+.prog{height:10px;border-radius:10px;background:var(--panel);overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;width:0;background:var(--rain);transition:width .2s}
 @media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.drow{grid-template-columns:4.4em 30px 5.4em minmax(0,1fr);gap:8px;padding:10px}.drow .wd{display:none}.drow svg{width:30px;height:30px}.brand span{display:none}}
 @media(max-width:420px){.rng{grid-template-columns:2.1em minmax(0,1fr) 2.1em;gap:5px}.btn{padding:6px 10px}.tab{padding:6px 12px}}
 @media(prefers-reduced-motion:reduce){.bar,.hero{transition:none}}
@@ -217,6 +228,7 @@ footer a{color:inherit}
 
     <footer>
       <div id="foot"></div>
+      <div class="ver"><span id="verTxt"></span><button id="chkBtn" data-i="chk">檢查更新</button></div>
     </footer>
   </div>
 </main>
@@ -237,6 +249,16 @@ footer a{color:inherit}
       <button class="gps" id="gps" data-i="gps">使用目前位置</button>
     </div>
     <div id="res"></div>
+  </div>
+</div>
+
+<div class="upbar" id="upbar" hidden role="status"><span id="upTxt"></span><span><button id="upGo"></button><button class="x2" id="upX" aria-label="close">×</button></span></div>
+<div class="sheet" id="updSheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="updT">
+    <h3 id="updT"></h3>
+    <p id="updP"></p>
+    <div class="prog" id="updProg" hidden><i id="updBar"></i></div>
+    <div class="upd-acts"><button id="updLater"></button><button class="pri" id="updNow"></button></div>
   </div>
 </div>
 
@@ -272,6 +294,7 @@ zh:{app:'晴雨表',tabFc:'預報',tabMap:'地圖',loading:'載入中…',hrT:'�
  wc:{0:'晴',1:'晴時多雲',2:'多雲',3:'陰',45:'霧',48:'霧',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'凍雨',57:'凍雨',61:'小雨',63:'中雨',65:'大雨',66:'凍雨',67:'凍雨',71:'小雪',73:'中雪',75:'大雪',77:'霰',80:'短暫陣雨',81:'陣雨',82:'強陣雨',85:'陣雪',86:'陣雪',95:'雷雨',96:'雷雨伴冰雹',99:'雷雨伴冰雹'},
  layers:[['rain','雨量'],['radar','雷達'],['wind','風'],['temp','氣溫'],['clouds','雲量'],['thunder','雷暴']],
  err:'無法取得天氣資料，請確認網路連線。',retry:'重試',offline:'（離線資料）',
+ chk:'檢查更新',ver:'版本 {v}',verDev:'開發版',upToDate:'已是最新版本',newWeb:'有新版本 {v}',newWebGo:'立即更新',newApk:'App 本體有新版 {v}',newApkGo:'前往更新',apkT:'App 有新版本',apkP:'新版 {v} 有改到 App 本體，需要安裝一次（資料會保留）。按「立即更新」會在 App 裡下載並開啟安裝畫面；第一次可能要允許「安裝不明應用程式」。',apkNow:'立即更新',apkLater:'稍後',apkDl:'下載中 {p}%',apkFail:'下載失敗：{e}。可稍後再試，或改用瀏覽器下載。',apkBrowser:'用瀏覽器下載',chkFail:'無法檢查更新，請確認網路。',
  foot:'資料來源：Open-Meteo（整合 ECMWF、GFS、JMA、ICON 等數值模式，與 Windy 使用同類模式）、Open-Meteo 空氣品質（CAMS）。地圖：Windy.com。每 30 分鐘自動更新。'},
 en:{app:'Fair or Rain',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'Next 48 hours',lgRain:'Chance of rain %',lgTemp:'Temperature °C',monT:'Monsoon & cold air',dayT:'14-day forecast',dayLead:'Beyond day 7 the forecast is a rough guide only.',pick:'Choose a place',gps:'Use my location',
  monNote:'Arrows point where the wind blows to. The NE monsoon is read from model winds off Pengjia Islet, the SW monsoon off Penghu; cold-air level uses the Taipei minimum (≤14°C continental cold air, ≤12°C strong, ≤10°C cold wave). Estimated by this app from model data, not an official CWA bulletin. During the NE monsoon the north and east get cool, showery weather; the west-central and south stay dry but air quality often drops.',
@@ -294,12 +317,27 @@ en:{app:'Fair or Rain',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'N
  wc:{0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Storm with hail',99:'Storm with hail'},
  layers:[['rain','Rain'],['radar','Radar'],['wind','Wind'],['temp','Temperature'],['clouds','Clouds'],['thunder','Thunder']],
  err:'Could not load the weather. Check your connection.',retry:'Retry',offline:'(offline data)',
+ chk:'Check for updates',ver:'Version {v}',verDev:'dev build',upToDate:'You are up to date',newWeb:'New version {v} is ready',newWebGo:'Update now',newApk:'App update {v} available',newApkGo:'Update',apkT:'App update available',apkP:'Version {v} changes the app itself and needs one install (your settings stay). Tap Update now to download and open the installer; the first time you may need to allow installs from this app.',apkNow:'Update now',apkLater:'Later',apkDl:'Downloading {p}%',apkFail:'Download failed: {e}. Try again later or download in the browser.',apkBrowser:'Download in browser',chkFail:'Could not check for updates.',
  foot:'Data: Open-Meteo (blending ECMWF, GFS, JMA, ICON and other models, the same kind Windy uses) and Open-Meteo air quality (CAMS). Map: Windy.com. Refreshes every 30 minutes.'}
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const BUILD='__BUILD__',NATIVE='__NATIVE__',DEV=BUILD.startsWith('__');
+const PAGES='https://willchiou6529.github.io/qingyubiao/',REPO='WillChiou6529/qingyubiao';
+const CAP=window.Capacitor,isNative=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+{
+  // 從 App 內建版轉到線上新版時，帶上 App 的設定與安裝版本資訊
+  const qs=new URLSearchParams(location.search);
+  if(qs.get('app')==='1'){
+    try{sessionStorage.setItem('qyb.app',JSON.stringify({apk:qs.get('apk'),nat:qs.get('nat')}))}catch(e){}
+    for(const k of ['lang','loc']){const v=qs.get(k);if(v&&store.get('qyb.'+k,null)==null){try{store.set('qyb.'+k,JSON.parse(v))}catch(e){}}}
+    history.replaceState(null,'',location.pathname+location.hash);
+  }
+}
+const appInfo=(()=>{try{return JSON.parse(sessionStorage.getItem('qyb.app')||'null')}catch(e){return null}})();
+const instNative=isNative?NATIVE:appInfo?appInfo.nat:null, instApk=isNative?BUILD:appInfo?appInfo.apk:null;
 let lang=store.get('qyb.lang','zh');
 let loc=store.get('qyb.loc',{zh:'臺北市',en:'Taipei',lat:25.0375,lon:121.5637});
 let data=null,layer='rain',view='fc';
@@ -324,6 +362,7 @@ function applyStatic(){
   $('q').placeholder=t('qph');
   $('locName').textContent=pname();
   $('hPlace').textContent=pname();
+  $('verTxt').textContent=DEV?t('verDev'):fmt(t('ver'),{v:'1.0.'+BUILD});
 }
 
 async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
@@ -550,10 +589,61 @@ $('refBtn').onclick=load;
 setInterval(load,30*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data&&Date.now()-data.ts>15*60*1000)load()});
 
+// ---- 更新偵測 ----
+const remoteUrl=v=>PAGES+'?app=1&v='+v.build+'&apk='+encodeURIComponent(instApk||'')+'&nat='+encodeURIComponent(instNative||'')+'&lang='+encodeURIComponent(JSON.stringify(lang))+'&loc='+encodeURIComponent(JSON.stringify(loc));
+const apkUrl=v=>`https://github.com/${REPO}/releases/download/v1.0.${v.build}/Qingyubiao.apk`;
+let upAct=null;
+function bar(msg,go,act){$('upTxt').textContent=msg;$('upGo').textContent=go;upAct=act;$('upbar').hidden=false}
+$('upGo').onclick=()=>{$('upbar').hidden=true;upAct&&upAct()};
+$('upX').onclick=()=>{$('upbar').hidden=true};
+function nativeInstall(url,onPct){
+  const ex=window.capacitorExports;
+  const P=ex&&ex.registerPlugin?ex.registerPlugin('ApkUpdater'):CAP.registerPlugin?CAP.registerPlugin('ApkUpdater'):null;
+  if(P){try{P.addListener('progress',e=>onPct(e.percent))}catch(e){}return P.install({url})}
+  try{CAP.nativeCallback('ApkUpdater','addListener',{eventName:'progress'},e=>onPct(e&&e.percent))}catch(e){}
+  return CAP.nativePromise('ApkUpdater','install',{url});
+}
+function apkDialog(v){
+  const s=$('updSheet');
+  $('updT').textContent=t('apkT');$('updP').textContent=fmt(t('apkP'),{v:'1.0.'+v.build});
+  $('updNow').textContent=t('apkNow');$('updLater').textContent=t('apkLater');$('updNow').disabled=false;$('updProg').hidden=true;
+  $('updLater').onclick=()=>{s.hidden=true;if(+v.build>+BUILD)location.replace(remoteUrl(v))};
+  $('updNow').onclick=async()=>{
+    const url=apkUrl(v);
+    $('updNow').disabled=true;$('updProg').hidden=false;$('updBar').style.width='2%';
+    const pct=p=>{$('updBar').style.width=p+'%';$('updP').textContent=fmt(t('apkDl'),{p})};
+    try{await nativeInstall(url,pct);s.hidden=true}
+    catch(e){
+      $('updP').textContent=fmt(t('apkFail'),{e:(e&&e.message)||e});$('updNow').disabled=false;
+      $('updNow').textContent=t('apkBrowser');$('updNow').onclick=()=>{location.href=url};
+    }
+  };
+  s.hidden=false;
+}
+async function checkUpdate(manual){
+  if(DEV){if(manual)bar(t('verDev'),'OK',null);return}
+  let v;
+  try{v=await getJSON(PAGES+'version.json?t='+Date.now())}catch(e){if(manual)bar(t('chkFail'),'OK',null);return}
+  if(instNative&&v.native!==instNative){
+    if(isNative)apkDialog(v);else bar(fmt(t('newApk'),{v:'1.0.'+v.build}),t('newApkGo'),()=>{location.href='https://localhost/'});
+    return;
+  }
+  if(+v.build>+BUILD){
+    if(isNative&&!manual){location.replace(remoteUrl(v));return}
+    bar(fmt(t('newWeb'),{v:'1.0.'+v.build}),t('newWebGo'),()=>{location.replace(isNative||appInfo?remoteUrl(v):PAGES+'?v='+v.build)});
+    return;
+  }
+  if(manual)bar(t('upToDate')+' 1.0.'+BUILD,'OK',null);
+}
+$('chkBtn').onclick=()=>checkUpdate(true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
+setInterval(()=>checkUpdate(false),60*60*1000);
+
 applyStatic();
 setView(location.hash==='#map'?'map':'fc');
 window.addEventListener('hashchange',()=>setView(location.hash==='#map'?'map':'fc'));
 load();
+checkUpdate(false);
 }
 </script>
 </body>
