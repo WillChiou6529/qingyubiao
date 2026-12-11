@@ -2,6 +2,17 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<script>
+/* 啟動器：手機裡已存有比內建版更新的網頁時，直接換成新版（不跳頁、不重新連網）；上次換版若沒成功啟動就放棄該版 */
+(function(){var B='__BUILD__',N='__NATIVE__';if(!window.__qybApk)window.__qybApk={b:B,n:N};
+if(window.__qybSwap)return;
+try{if(B.indexOf('__')===0)return;var ls=localStorage,h=ls.getItem('qyb.html'),b=+ls.getItem('qyb.htmlBuild');
+if(!h||!(b>+B))return;
+if(ls.getItem('qyb.bootOk')==='0'){ls.removeItem('qyb.html');ls.removeItem('qyb.htmlBuild');ls.setItem('qyb.bootOk','1');return}
+ls.setItem('qyb.bootOk','0');window.__qybSwap=1;document.documentElement.style.visibility='hidden';
+document.addEventListener('DOMContentLoaded',function(){window.__qybSwapped=1;document.open();document.write(h);document.close()});
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d6fd6">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,9 +22,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d6fd6'/%3E%3Ccircle cx='26' cy='26' r='10' fill='%23ffc23a'/%3E%3Cpath d='M20 50h26a9 9 0 0 0 1-18 13 13 0 0 0-25 3 8 8 0 0 0-2 15z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" media="print" onload="this.media='all'">
 <style>
 /* VOICE everyday: calm, quick to read, one glance answers "umbrella or not"
    IDEA a window onto today's sky: the top band takes the colour of the weather outside
@@ -21,16 +31,16 @@
    COLOUR sky blue band (grey when raining, navy at night), white page, rain blue #2f80ed, warm orange #ff7a1a for temperature
    TYPE Outfit for numbers + Noto Sans TC for text
    LAYOUT laptop: band = place/temperature left, advice right, chips under; phone: stacked, 48h strip scrolls sideways */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0e1a2b,#e6edf6);--mute:light-dark(#5a6a7f,#93a3b8);--line:light-dark(#e2e8ef,#1d2a3d);--panel:light-dark(#f2f6fb,#121c2d);--rain:light-dark(#2f80ed,#5ea3ff);--temp:#ff7a1a;--sw:light-dark(#0f9d8f,#3cc9b9);--cold:light-dark(#6a4fd6,#a594ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#0e1a2b;--mute:#5a6a7f;--line:#e2e8ef;--panel:#f2f6fb;--rain:#2f80ed;--temp:#ff7a1a;--sw:#0f9d8f;--cold:#6a4fd6;--neBg:#e8f1fd;--neBd:#b9d3f8;--swBg:#e3f5f3;--swBd:#a9dcd6}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--ink:#e6edf6;--mute:#93a3b8;--line:#1d2a3d;--panel:#121c2d;--rain:#5ea3ff;--sw:#3cc9b9;--cold:#a594ff;--neBg:#13263f;--neBd:#25466f;--swBg:#0f2f2d;--swBd:#1d5a55}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffc23a;outline-offset:2px}
-.num{font-family:Outfit,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.num{font-family:Outfit,"Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
-.bar{position:sticky;top:0;z-index:20;background:var(--sky1);color:#fff;padding-top:env(safe-area-inset-top,0px);transition:background .6s}
+.bar{position:sticky;top:0;z-index:20;background:var(--sky1);color:#fff;padding-top:env(safe-area-inset-top,0px)}
 .bar .wrap{display:flex;align-items:center;gap:8px;min-height:56px;flex-wrap:wrap}
 .brand{font-weight:900;font-size:18px;margin-right:auto;display:flex;align-items:center;gap:8px}
 .brand svg{width:26px;height:26px}
@@ -40,7 +50,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffc2
 .tabs{display:flex;gap:4px}
 .tab{min-height:40px;padding:6px 16px;border:0;border-radius:999px;background:transparent;font-size:15px;font-weight:700;opacity:.8}
 .tab[aria-selected=true]{background:#fff;color:#0e1a2b;opacity:1}
-.hero{background:linear-gradient(180deg,var(--sky1),var(--sky2));color:#fff;padding:18px 0 26px;transition:background .6s}
+.hero{background:linear-gradient(180deg,var(--sky1),var(--sky2));color:#fff;padding:18px 0 26px}
 .sky-day{--sky1:#1d6fd6;--sky2:#4ba3f2}
 .sky-cloud{--sky1:#4f6c8c;--sky2:#7f9ab5}
 .sky-rain{--sky1:#2f465f;--sky2:#557392}
@@ -78,8 +88,8 @@ h2{font-size:22px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
 .mon-sum{font-size:18px;font-weight:700;line-height:1.45;margin:4px 0 12px}
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:96px;gap:8px;padding-bottom:6px}
 .mday{border-radius:14px;padding:10px 8px;text-align:center;background:var(--panel);border:1px solid var(--line);display:grid;gap:3px;justify-items:center}
-.mday.ne{background:color-mix(in srgb,var(--rain) 14%,var(--bg));border-color:color-mix(in srgb,var(--rain) 35%,var(--bg))}
-.mday.sw{background:color-mix(in srgb,var(--sw) 14%,var(--bg));border-color:color-mix(in srgb,var(--sw) 35%,var(--bg))}
+.mday.ne{background:var(--neBg);border-color:var(--neBd)}
+.mday.sw{background:var(--swBg);border-color:var(--swBd)}
 .mday .d{font-size:13px;color:var(--mute);white-space:nowrap}
 .mday svg{width:36px;height:36px}
 .mday .t{font-size:14px;font-weight:700;line-height:1.2}
@@ -103,11 +113,11 @@ footer a{color:inherit}
 .mapbar{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}
 .mapbar button{min-height:42px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:15px}
 .mapbar button[aria-pressed=true]{background:var(--rain);border-color:var(--rain);color:#fff}
-.mapbox{height:calc(100svh - 190px);min-height:380px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.mapbox{position:relative;height:calc(100vh - 190px);height:calc(100svh - 190px);min-height:380px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
 .mapbox iframe{width:100%;height:100%;border:0;display:block}
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(5,12,25,.5);display:flex;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top,0px)) 12px 12px}
 .sheet[hidden]{display:none}
-.panel{background:var(--bg);color:var(--ink);border-radius:20px;width:min(640px,100%);max-height:calc(100svh - 32px);overflow:auto;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.panel{background:var(--bg);color:var(--ink);border-radius:20px;width:min(640px,100%);max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);overflow:auto;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .panel h3{margin:0;font-size:20px}
 .phead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
 .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:20px;line-height:1}
@@ -135,7 +145,16 @@ footer a{color:inherit}
 .prog i{display:block;height:100%;width:0;background:var(--rain);transition:width .2s}
 @media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.drow{grid-template-columns:4.4em 30px 5.4em minmax(0,1fr);gap:8px;padding:10px}.drow .wd{display:none}.drow svg{width:30px;height:30px}.brand span{display:none}}
 @media(max-width:420px){.rng{grid-template-columns:2.1em minmax(0,1fr) 2.1em;gap:5px}.btn{padding:6px 10px}.tab{padding:6px 12px}}
-@media(prefers-reduced-motion:reduce){.bar,.hero{transition:none}}
+.maplo{position:absolute;inset:0;display:grid;place-items:center;background:var(--panel);color:var(--mute);font-size:15px;text-align:center;padding:20px}
+.maplo[hidden]{display:none}
+.mapbox iframe{position:relative}
+.ptr{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translate(-50%,-130px);opacity:0;z-index:30;width:40px;height:40px;border-radius:50%;background:#fff;color:#1d6fd6;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
+.ptr svg{width:22px;height:22px}
+.spin svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gps[disabled]{opacity:.6}
+#gpsMsg{margin:0 0 10px}
+@media(prefers-reduced-motion:reduce){.spin svg{animation:none}}
 </style>
 </head>
 <body class="sky-day">
@@ -167,6 +186,7 @@ footer a{color:inherit}
 </defs>
 </svg>
 
+<div class="ptr" id="ptr" aria-hidden="true"><svg><use href="#i-ref"/></svg></div>
 <header class="bar">
   <div class="wrap">
     <div class="brand"><svg viewBox="0 0 64 64"><use href="#i-pday"/></svg><span data-i="app">晴雨表</span></div>
@@ -174,9 +194,9 @@ footer a{color:inherit}
       <button class="tab" role="tab" id="tabFc" aria-selected="true" data-i="tabFc">預報</button>
       <button class="tab" role="tab" id="tabMap" aria-selected="false" data-i="tabMap">地圖</button>
     </div>
-    <button class="btn" id="locBtn" title="切換地點"><svg><use href="#i-pin"/></svg><span id="locName">臺北市</span></button>
+    <button class="btn" id="locBtn" data-al="locT"><svg><use href="#i-pin"/></svg><span id="locName">臺北市</span></button>
     <button class="btn" id="langBtn">EN</button>
-    <button class="btn" id="refBtn" aria-label="重新整理"><svg><use href="#i-ref"/></svg></button>
+    <button class="btn" id="refBtn" data-al="refresh"><svg><use href="#i-ref"/></svg></button>
   </div>
 </header>
 
@@ -213,7 +233,7 @@ footer a{color:inherit}
       <div class="legend"><span style="--c:var(--rain)" data-i="lgRain">降雨機率 %</span><span style="--c:var(--temp)" data-i="lgTemp">氣溫 °C</span></div>
     </section>
 
-    <section class="blk">
+    <section class="blk" id="monSec">
       <h2 data-i="monT">季風與冷空氣</h2>
       <p class="mon-sum" id="monSum"></p>
       <div class="scroll"><div class="strip" id="monStrip"></div></div>
@@ -236,23 +256,24 @@ footer a{color:inherit}
 <main id="vMap" hidden>
   <div class="wrap">
     <div class="mapbar" id="mapBar"></div>
-    <div class="mapbox"><iframe id="mapF" title="Windy map" loading="lazy" allowfullscreen></iframe></div>
+    <div class="mapbox"><iframe id="mapF" title="Windy map" allowfullscreen></iframe><div class="maplo" id="mapLo" hidden></div></div>
     <p class="note" data-i="mapNote">地圖由 Windy.com 提供（ECMWF 模式），可拖曳、縮放，下方時間軸可看未來動態。</p>
   </div>
 </main>
 
 <div class="sheet" id="sheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shT">
-    <div class="phead"><h3 id="shT" data-i="pick">選擇地點</h3><button class="x" id="shX" aria-label="關閉">×</button></div>
+    <div class="phead"><h3 id="shT" data-i="pick">選擇地點</h3><button class="x" id="shX" data-al="close">×</button></div>
     <div class="srch">
       <input id="q" type="search" autocomplete="off" placeholder="搜尋縣市，或輸入英文地名（如 Tokyo）">
       <button class="gps" id="gps" data-i="gps">使用目前位置</button>
     </div>
+    <p class="note" id="gpsMsg" hidden></p>
     <div id="res"></div>
   </div>
 </div>
 
-<div class="upbar" id="upbar" hidden role="status"><span id="upTxt"></span><span><button id="upGo"></button><button class="x2" id="upX" aria-label="close">×</button></span></div>
+<div class="upbar" id="upbar" hidden role="status"><span id="upTxt"></span><span><button id="upGo"></button><button class="x2" id="upX" data-al="close">×</button></span></div>
 <div class="sheet" id="updSheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="updT">
     <h3 id="updT"></h3>
@@ -277,9 +298,9 @@ zh:{app:'晴雨表',tabFc:'預報',tabMap:'地圖',loading:'載入中…',hrT:'�
  monNote:'箭頭為風吹去的方向。東北季風看彭佳嶼外海、西南季風看澎湖外海的模式風向風速；冷空氣等級依臺北最低溫（≤14°C 大陸冷氣團、≤12°C 強烈大陸冷氣團、≤10°C 寒流）。此為 App 依模式資料自動推估，不是氣象署正式發布。東北季風時北部、東半部易有雨，中南部多晴但空氣品質常變差。',
  mapNote:'地圖由 Windy.com 提供（ECMWF 模式），可拖曳、縮放，下方時間軸可看未來動態。',qph:'搜尋縣市，或輸入英文地名（如 Tokyo）',here:'目前位置',noRes:'找不到這個地點，試試英文名稱。',srchRes:'搜尋結果',
  upd:'更新於',feels:'體感',hl:'高 {h}° / 低 {l}°',now:'現在',hum:'濕度',wind:'風',uv:'紫外線',aqi:'空氣品質',sun:'日出／日落',rainNow:'目前雨量',
- u0:'今天不用帶傘',u1:'帶把折傘以防萬一',u2:'建議帶傘',u3:'一定要帶傘',
- uP:'未來 12 小時最高降雨機率 {p}%',uStart:'，約 {h} 點開始可能下雨',uRainNow:'，現在就在下雨',
- c:['羽絨衣、圍巾，注意保暖','厚外套或毛衣','外套','長袖加薄外套','短袖或薄長袖','短袖，注意防曬補水'],cP:'今天體感 {l}~{h}°C',cSwing:'，早晚溫差 {d}°C，洋蔥式穿法',
+ u0:'{d}不用帶傘',u1:'{d}帶把折傘以防萬一',u2:'{d}建議帶傘',u3:'{d}一定要帶傘',sToday:'今天',sTmr:'明天',w12:'未來 12 小時',wTm:'明天白天',
+ uP:'{w}最高降雨機率 {p}%',uStart:'，約 {h} 點開始可能下雨',uRainNow:'，現在就在下雨',
+ c:['羽絨衣、圍巾，注意保暖','厚外套或毛衣','外套','長袖加薄外套','短袖或薄長袖','短袖，注意防曬補水'],cP:'{d}體感 {l}~{h}°C',cSwing:'，早晚溫差 {d}°C，洋蔥式穿法',
  hrLead:'降雨機率最高在 {t}，約 {p}%。',hrLeadDry:'未來 48 小時降雨機率都不高。',
  ne:'東北季風',sw:'西南季風',none:'無明顯季風',lv:['','弱','中','強'],
  cold:['','大陸冷氣團','強烈大陸冷氣團','寒流'],tpe:'臺北低溫',
@@ -294,15 +315,15 @@ zh:{app:'晴雨表',tabFc:'預報',tabMap:'地圖',loading:'載入中…',hrT:'�
  wc:{0:'晴',1:'晴時多雲',2:'多雲',3:'陰',45:'霧',48:'霧',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'凍雨',57:'凍雨',61:'小雨',63:'中雨',65:'大雨',66:'凍雨',67:'凍雨',71:'小雪',73:'中雪',75:'大雪',77:'霰',80:'短暫陣雨',81:'陣雨',82:'強陣雨',85:'陣雪',86:'陣雪',95:'雷雨',96:'雷雨伴冰雹',99:'雷雨伴冰雹'},
  layers:[['rain','雨量'],['radar','雷達'],['wind','風'],['temp','氣溫'],['clouds','雲量'],['thunder','雷暴']],
  err:'無法取得天氣資料，請確認網路連線。',retry:'重試',offline:'（離線資料）',
- chk:'檢查更新',ver:'版本 {v}',verDev:'開發版',upToDate:'已是最新版本',newWeb:'有新版本 {v}',newWebGo:'立即更新',newApk:'App 本體有新版 {v}',newApkGo:'前往更新',apkT:'App 有新版本',apkP:'新版 {v} 有改到 App 本體，需要安裝一次（資料會保留）。按「立即更新」會在 App 裡下載並開啟安裝畫面；第一次可能要允許「安裝不明應用程式」。',apkNow:'立即更新',apkLater:'稍後',apkDl:'下載中 {p}%',apkFail:'下載失敗：{e}。可稍後再試，或改用瀏覽器下載。',apkBrowser:'用瀏覽器下載',chkFail:'無法檢查更新，請確認網路。',
+ chk:'檢查更新',locT:'切換地點',refresh:'重新整理',close:'關閉',ok:'知道了',recent:'最近使用',more:'更多搜尋結果',locating:'定位中…',gpsDenied:'沒有定位權限，請到手機設定允許「晴雨表」使用位置。',gpsTimeout:'定位逾時，請移到窗邊或戶外再試。',gpsErr:'無法取得目前位置。',updating:'更新中…',updFail:'更新失敗',mapLoading:'地圖載入中…',mapOffline:'地圖需要網路連線。',webReady:'新版本 {v} 已下載，下次開啟自動套用',webApply:'立即套用',apkInstall:'下載完成，請在安裝畫面按「安裝」。',apkAgain:'重新開啟安裝畫面',apkPerm:'請在剛打開的設定頁開啟「允許安裝應用程式」，回來後再按一次「立即更新」。',ver:'版本 {v}',verDev:'開發版',upToDate:'已是最新版本',newWeb:'有新版本 {v}',newWebGo:'立即更新',newApk:'App 本體有新版 {v}',newApkGo:'前往更新',apkT:'App 有新版本',apkP:'新版 {v} 有改到 App 本體，需要安裝一次（資料會保留）。按「立即更新」會在 App 裡下載並開啟安裝畫面；第一次可能要允許「安裝不明應用程式」。',apkNow:'立即更新',apkLater:'稍後',apkDl:'下載中 {p}%',apkFail:'下載失敗：{e}。可稍後再試，或改用瀏覽器下載。',apkBrowser:'用瀏覽器下載',chkFail:'無法檢查更新，請確認網路。',
  foot:'資料來源：Open-Meteo（整合 ECMWF、GFS、JMA、ICON 等數值模式，與 Windy 使用同類模式）、Open-Meteo 空氣品質（CAMS）。地圖：Windy.com。每 30 分鐘自動更新。'},
 en:{app:'Fair or Rain',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'Next 48 hours',lgRain:'Chance of rain %',lgTemp:'Temperature °C',monT:'Monsoon & cold air',dayT:'14-day forecast',dayLead:'Beyond day 7 the forecast is a rough guide only.',pick:'Choose a place',gps:'Use my location',
  monNote:'Arrows point where the wind blows to. The NE monsoon is read from model winds off Pengjia Islet, the SW monsoon off Penghu; cold-air level uses the Taipei minimum (≤14°C continental cold air, ≤12°C strong, ≤10°C cold wave). Estimated by this app from model data, not an official CWA bulletin. During the NE monsoon the north and east get cool, showery weather; the west-central and south stay dry but air quality often drops.',
  mapNote:'Map by Windy.com (ECMWF model). Drag and zoom; use the timeline at the bottom to see what is coming.',qph:'Search a city (e.g. Taichung, Tokyo)',here:'My location',noRes:'No place found.',srchRes:'Search results',
  upd:'Updated',feels:'Feels like',hl:'H {h}° / L {l}°',now:'Now',hum:'Humidity',wind:'Wind',uv:'UV index',aqi:'Air quality',sun:'Sunrise / sunset',rainNow:'Rain now',
- u0:'No umbrella needed',u1:'Take a small umbrella, just in case',u2:'Bring an umbrella',u3:'You will need an umbrella',
- uP:'Highest chance of rain in the next 12 h: {p}%',uStart:', likely from about {h}:00',uRainNow:', and it is raining now',
- c:['Down jacket and scarf','Heavy coat or sweater','A jacket','Long sleeves and a light jacket','T-shirt or light long sleeves','T-shirt; sunscreen and water'],cP:'Feels like {l}–{h}°C today',cSwing:'; {d}°C swing, dress in layers',
+ u0:'No umbrella needed {d}',u1:'Take a small umbrella {d}, just in case',u2:'Bring an umbrella {d}',u3:'You will need an umbrella {d}',sToday:'today',sTmr:'tomorrow',w12:'Next 12 h',wTm:'Tomorrow daytime',
+ uP:'{w}: highest chance of rain {p}%',uStart:', likely from about {h}:00',uRainNow:', and it is raining now',
+ c:['Down jacket and scarf','Heavy coat or sweater','A jacket','Long sleeves and a light jacket','T-shirt or light long sleeves','T-shirt; sunscreen and water'],cP:'Feels like {l}–{h}°C {d}',cSwing:'; {d}°C swing, dress in layers',
  hrLead:'Rain is most likely at {t}, about {p}%.',hrLeadDry:'Little chance of rain in the next 48 hours.',
  ne:'NE monsoon',sw:'SW monsoon',none:'No monsoon',lv:['','weak','moderate','strong'],
  cold:['','Cold air mass','Strong cold air mass','Cold wave'],tpe:'Taipei low',
@@ -317,9 +338,10 @@ en:{app:'Fair or Rain',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'N
  wc:{0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Storm with hail',99:'Storm with hail'},
  layers:[['rain','Rain'],['radar','Radar'],['wind','Wind'],['temp','Temperature'],['clouds','Clouds'],['thunder','Thunder']],
  err:'Could not load the weather. Check your connection.',retry:'Retry',offline:'(offline data)',
- chk:'Check for updates',ver:'Version {v}',verDev:'dev build',upToDate:'You are up to date',newWeb:'New version {v} is ready',newWebGo:'Update now',newApk:'App update {v} available',newApkGo:'Update',apkT:'App update available',apkP:'Version {v} changes the app itself and needs one install (your settings stay). Tap Update now to download and open the installer; the first time you may need to allow installs from this app.',apkNow:'Update now',apkLater:'Later',apkDl:'Downloading {p}%',apkFail:'Download failed: {e}. Try again later or download in the browser.',apkBrowser:'Download in browser',chkFail:'Could not check for updates.',
+ chk:'Check for updates',locT:'Change place',refresh:'Refresh',close:'Close',ok:'OK',recent:'Recent',more:'More results',locating:'Locating…',gpsDenied:'Location permission is off. Allow it for this app in your phone settings.',gpsTimeout:'Location timed out. Try near a window or outdoors.',gpsErr:'Could not get your location.',updating:'Updating…',updFail:'update failed',mapLoading:'Loading map…',mapOffline:'The map needs an internet connection.',webReady:'Version {v} downloaded; it applies next launch',webApply:'Apply now',apkInstall:'Downloaded. Tap Install on the installer screen.',apkAgain:'Open installer again',apkPerm:'Turn on “Allow from this source” in the settings page that just opened, then tap Update now again.',ver:'Version {v}',verDev:'dev build',upToDate:'You are up to date',newWeb:'New version {v} is ready',newWebGo:'Update now',newApk:'App update {v} available',newApkGo:'Update',apkT:'App update available',apkP:'Version {v} changes the app itself and needs one install (your settings stay). Tap Update now to download and open the installer; the first time you may need to allow installs from this app.',apkNow:'Update now',apkLater:'Later',apkDl:'Downloading {p}%',apkFail:'Download failed: {e}. Try again later or download in the browser.',apkBrowser:'Download in browser',chkFail:'Could not check for updates.',
  foot:'Data: Open-Meteo (blending ECMWF, GFS, JMA, ICON and other models, the same kind Windy uses) and Open-Meteo air quality (CAMS). Map: Windy.com. Refreshes every 30 minutes.'}
 };
+function main(){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
@@ -327,36 +349,45 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 const BUILD='__BUILD__',NATIVE='__NATIVE__',DEV=BUILD.startsWith('__');
 const PAGES='https://willchiou6529.github.io/qingyubiao/',REPO='WillChiou6529/qingyubiao';
 const CAP=window.Capacitor,isNative=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+// 相容 1.0.2 舊版 App：它會帶 ?app=1 轉到線上版
+let legacy=null;
 {
-  // 從 App 內建版轉到線上新版時，帶上 App 的設定與安裝版本資訊
   const qs=new URLSearchParams(location.search);
   if(qs.get('app')==='1'){
-    try{sessionStorage.setItem('qyb.app',JSON.stringify({apk:qs.get('apk'),nat:qs.get('nat')}))}catch(e){}
-    for(const k of ['lang','loc']){const v=qs.get(k);if(v&&store.get('qyb.'+k,null)==null){try{store.set('qyb.'+k,JSON.parse(v))}catch(e){}}}
-    history.replaceState(null,'',location.pathname+location.hash);
-  }
+    legacy={apk:qs.get('apk'),nat:qs.get('nat')};
+    try{sessionStorage.setItem('qyb.app',JSON.stringify(legacy))}catch(e){}
+    for(const k of ['lang','loc']){const v=qs.get(k);if(v){try{store.set('qyb.'+k,JSON.parse(v))}catch(e){}}}
+    history.replaceState(null,'',location.pathname);
+  }else{try{legacy=JSON.parse(sessionStorage.getItem('qyb.app')||'null')}catch(e){}}
 }
-const appInfo=(()=>{try{return JSON.parse(sessionStorage.getItem('qyb.app')||'null')}catch(e){return null}})();
-const instNative=isNative?NATIVE:appInfo?appInfo.nat:null, instApk=isNative?BUILD:appInfo?appInfo.apk:null;
-let lang=store.get('qyb.lang','zh');
-let loc=store.get('qyb.loc',{zh:'臺北市',en:'Taipei',lat:25.0375,lon:121.5637});
-let data=null,layer='rain',view='fc';
+const apkInfo=isNative?(window.__qybApk||{b:BUILD,n:NATIVE}):legacy?{b:legacy.apk,n:legacy.nat}:null;
+let lang=store.get('qyb.lang','zh');if(!T[lang])lang='zh';
+let loc=store.get('qyb.loc',null)||{zh:'臺北市',en:'Taipei',lat:25.0375,lon:121.5637};
+let data=null,layer='rain',view='fc',busy=false,failed=false,seq=0,mapUrl='',mapTimer=0,ignorePop=0,lastChk=0,barInfo=null,geoT=0,geoSeq=0;
+try{localStorage.removeItem('qyb.cache')}catch(e){}
 const t=k=>T[lang][k];
 const pname=()=>lang==='zh'?loc.zh:loc.en;
+const inTW=l=>!!l&&l.lat>21.5&&l.lat<26.6&&l.lon>118&&l.lon<123;
+const ok=v=>v!=null&&!isNaN(v);
+const r0=v=>ok(v)?Math.round(v):'—';
+const fT=v=>ok(v)?Math.round(v)+'°':'—';
+const nn=a=>a.filter(ok);
+const pad=n=>String(n).padStart(2,'0');
 
-const ICON=(c,day)=>{if(c<=1)return day?'i-sun':'i-moon';if(c===2)return day?'i-pday':'i-pnight';if(c===3)return'i-cloud';if(c===45||c===48)return'i-fog';if(c>=51&&c<=57)return'i-drizzle';if(c>=71&&c<=77||c===85||c===86)return'i-snow';if(c>=95)return'i-storm';return'i-rain'};
+const ICON=(c,day)=>{if(!ok(c))return'';if(c<=1)return day?'i-sun':'i-moon';if(c===2)return day?'i-pday':'i-pnight';if(c===3)return'i-cloud';if(c===45||c===48)return'i-fog';if(c>=51&&c<=57)return'i-drizzle';if(c>=71&&c<=77||c===85||c===86)return'i-snow';if(c>=95)return'i-storm';return'i-rain'};
 const SKY=(c,day)=>{if(c>=95)return'sky-storm';if(!day)return'sky-night';if(c>=51)return'sky-rain';if(c>=3||c===45||c===48)return'sky-cloud';return'sky-day'};
-const bft=v=>[1,6,12,20,29,39,50,62,75,89,103,118].filter(x=>v>=x).length;
-const dirName=d=>t('dirs')[Math.round(((d%360)+360)%360/45)%8];
+const bft=v=>ok(v)?[1,6,12,20,29,39,50,62,75,89,103,118].filter(x=>v>=x).length:0;
+const dirName=d=>ok(d)?t('dirs')[Math.round(((d%360)+360)%360/45)%8]:'—';
 const ymd=s=>{const [y,m,d]=s.slice(0,10).split('-').map(Number);return new Date(y,m-1,d)};
-const dlabel=(s,i)=>{const d=ymd(s);const md=(d.getMonth()+1)+'/'+d.getDate();if(i===0)return t('today');if(i===1)return t('tmr');return t('wk')[d.getDay()]};
 const md=s=>{const d=ymd(s);return(d.getMonth()+1)+'/'+d.getDate()};
 const mdw=s=>{const d=ymd(s);return lang==='zh'?`${d.getMonth()+1}/${d.getDate()}（${t('wk')[d.getDay()].slice(1)}）`:`${t('wk')[d.getDay()]} ${d.getMonth()+1}/${d.getDate()}`};
-const r0=v=>Math.round(v);
+// 該地點的「現在」（用 API 給的時區偏移，不受手機時區與快取新舊影響）
+const nowAt=off=>new Date(Date.now()+off*1000).toISOString().slice(0,16);
 
 function applyStatic(){
   document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
   document.querySelectorAll('[data-i]').forEach(el=>{const v=T[lang][el.dataset.i];if(typeof v==='string')el.textContent=v});
+  document.querySelectorAll('[data-al]').forEach(el=>{const v=T[lang][el.dataset.al];el.setAttribute('aria-label',v);el.title=v});
   document.title=t('app');
   $('langBtn').textContent=lang==='zh'?'EN':'中文';
   $('q').placeholder=t('qph');
@@ -365,237 +396,326 @@ function applyStatic(){
   $('verTxt').textContent=DEV?t('verDev'):fmt(t('ver'),{v:'1.0.'+BUILD});
 }
 
-async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
-async function load(){
-  const key='qyb.cache';
-  const c=store.get(key,null);
-  if(c&&c.lat===loc.lat&&c.lon===loc.lon&&!data){data=c;render(true)}
-  $('refBtn').classList.add('skel');
+// ---- 天氣資料：每個地點各存一份快取（最多 6 份），切換地點先顯示舊資料再更新 ----
+const CK='qyb.cache2';
+const cacheGet=k=>store.get(CK,{})[k]||null;
+function cacheSet(k,v){const c=store.get(CK,{});c[k]=v;const ks=Object.keys(c).sort((a,b)=>c[b].ts-c[a].ts);for(const x of ks.slice(6))delete c[x];store.set(CK,c)}
+async function getJSON(u,ms,opt){const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms||12000);try{const r=await fetch(u,Object.assign({signal:c.signal},opt||{}));if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(tm)}}
+async function getText(u,ms){const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms||20000);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.text()}finally{clearTimeout(tm)}}
+
+function setBusy(b){busy=b;$('refBtn').classList.toggle('spin',b);updLine()}
+function updLine(){
+  const el=$('hUpd');
+  if(busy){el.textContent='· '+t('updating');return}
+  if(!data){el.textContent='';return}
+  const d=new Date(data.ts),old=Date.now()-data.ts>3*3600e3;
+  el.textContent='· '+t('upd')+' '+(old?(d.getMonth()+1)+'/'+d.getDate()+' ':'')+pad(d.getHours())+':'+pad(d.getMinutes())+(failed?' · '+t('updFail'):'');
+}
+function blank(){
+  document.body.className='sky-day';
+  $('hIcon').innerHTML='';$('hTemp').textContent='--°';$('hCond').textContent=t('loading');$('hFeel').textContent='';
+  for(const id of ['aUmb','aCloth'])$(id).textContent='…';
+  for(const id of ['aUmbP','aClothP','hrLead','monSum'])$(id).textContent='';
+  for(const id of ['chips','alerts','monStrip','days','hr'])$(id).innerHTML='';
+}
+async function load(retry){
+  const my=++seq,L={...loc},key=L.lat+','+L.lon;
+  if(!data||data.key!==key){data=cacheGet(key);if(data)render();else blank()}
+  failed=false;setBusy(true);
   const F='https://api.open-meteo.com/v1/forecast';
-  const mainU=`${F}?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=14`;
+  const mainU=`${F}?latitude=${L.lat}&longitude=${L.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,precipitation&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day&forecast_hours=60&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=14`;
   const refU=`${F}?latitude=25.63,23.3,25.0375&longitude=122.07,119.3,121.5148&daily=wind_direction_10m_dominant,wind_speed_10m_max,temperature_2m_min&timezone=Asia%2FTaipei&forecast_days=14`;
-  const aqU=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${loc.lat}&longitude=${loc.lon}&current=us_aqi,pm2_5&timezone=auto`;
+  const aqU=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${L.lat}&longitude=${L.lon}&current=us_aqi&timezone=auto`;
   try{
-    const [m,r,a]=await Promise.all([getJSON(mainU),getJSON(refU),getJSON(aqU).catch(()=>null)]);
-    data={lat:loc.lat,lon:loc.lon,m,r,a,ts:Date.now()};
-    store.set(key,data);$('err').innerHTML='';render(false);
+    const [m,r,a]=await Promise.all([getJSON(mainU),inTW(L)?getJSON(refU).catch(()=>null):null,getJSON(aqU,8000).catch(()=>null)]);
+    if(my!==seq)return;
+    data={key,loc:L,m,r,a,ts:Date.now()};cacheSet(key,data);$('err').innerHTML='';
   }catch(e){
-    $('err').innerHTML=`<div class="msg">${esc(t('err'))}<button id="retry">${esc(t('retry'))}</button></div>`;
-    $('retry').onclick=load;
-  }finally{$('refBtn').classList.remove('skel')}
+    if(my!==seq)return;
+    failed=true;
+    if(!data){$('err').innerHTML=`<div class="msg">${esc(t('err'))}<button id="retry">${esc(t('retry'))}</button></div>`;$('retry').onclick=()=>load()}
+    else if(!retry)setTimeout(()=>{if(my===seq)load(true)},5000);
+  }finally{if(my===seq){setBusy(false);render()}}
 }
 
-function render(stale){
+function render(){
+  updLine();
   if(!data)return;
-  const {m,r,a}=data,cu=m.current,dy=m.daily,hr=m.hourly;
+  const {m,a}=data,dy=m.daily,hr=m.hourly,cu=m.current,L=data.loc||loc;
+  const now=nowAt(m.utc_offset_seconds||0),today=now.slice(0,10),hh=now.slice(0,13);
+  let i0=0;for(let i=0;i<hr.time.length;i++){if(hr.time[i].slice(0,13)<=hh)i0=i;else break}
+  let di=dy.time.indexOf(today);if(di<0)di=0;
   const day=cu.is_day===1;
   document.body.className=SKY(cu.weather_code,day);
-  $('hIcon').innerHTML=`<use href="#${ICON(cu.weather_code,day)}"/>`;
-  $('hTemp').textContent=r0(cu.temperature_2m)+'°';
+  $('hIcon').innerHTML=ICON(cu.weather_code,day)?`<use href="#${ICON(cu.weather_code,day)}"/>`:'';
+  $('hTemp').textContent=fT(cu.temperature_2m);
   $('hCond').textContent=t('wc')[cu.weather_code]||'';
-  $('hFeel').textContent=`${t('feels')} ${r0(cu.apparent_temperature)}° · ${fmt(t('hl'),{h:r0(dy.temperature_2m_max[0]),l:r0(dy.temperature_2m_min[0])})}`;
-  const up=new Date(data.ts);
-  $('hUpd').textContent=`· ${t('upd')} ${String(up.getHours()).padStart(2,'0')}:${String(up.getMinutes()).padStart(2,'0')}${stale?' '+t('offline'):''}`;
-  // hourly index: last hour <= current time
-  let i0=0;for(let i=0;i<hr.time.length;i++){if(hr.time[i]<=cu.time)i0=i;else break}
-  // umbrella
-  let pmax=0,start=-1;for(let i=i0;i<Math.min(i0+12,hr.time.length);i++){const p=hr.precipitation_probability[i]??0;if(p>pmax)pmax=p;if(start<0&&p>=50)start=i}
-  const lvl=pmax>=70?3:pmax>=40?2:pmax>=20?1:0;
-  $('aUmb').textContent=t('u'+lvl);
-  let up2=fmt(t('uP'),{p:pmax});
-  if(cu.precipitation>0)up2+=t('uRainNow');else if(start>i0)up2+=fmt(t('uStart'),{h:Number(hr.time[start].slice(11,13))});
-  $('aUmbP').textContent=up2;
-  // clothing
-  const fl=dy.apparent_temperature_min[0],fh=dy.apparent_temperature_max[0],fn=cu.apparent_temperature;
-  const ref=Math.min(fn,(fl+fh)/2);
-  const ci=ref<8?0:ref<13?1:ref<18?2:ref<23?3:ref<28?4:5;
-  $('aCloth').textContent=t('c')[ci];
-  const sw=dy.temperature_2m_max[0]-dy.temperature_2m_min[0];
-  $('aClothP').textContent=fmt(t('cP'),{l:r0(fl),h:r0(fh)})+(sw>=8?fmt(t('cSwing'),{d:r0(sw)}):'');
-  // chips
-  const uv=dy.uv_index_max[0]??0,uvi=uv<3?0:uv<6?1:uv<8?2:uv<11?3:4;
-  const aqi=a&&a.current?a.current.us_aqi:null,aqi_i=aqi==null?-1:aqi<=50?0:aqi<=100?1:aqi<=150?2:aqi<=200?3:aqi<=300?4:5;
+  $('hFeel').textContent=`${t('feels')} ${fT(cu.apparent_temperature)} · ${fmt(t('hl'),{h:r0(dy.temperature_2m_max[di]),l:r0(dy.temperature_2m_min[di])})}`;
+  // 帶傘：白天看未來 12 小時；晚上 7 點後改看明天白天（6～20 時）
+  const hNow=+now.slice(11,13);
+  let from=i0,to=Math.min(i0+12,hr.time.length),tm=false;
+  if(hNow>=19&&dy.time[di+1]){const s=hr.time.findIndex(x=>x.startsWith(dy.time[di+1])&&+x.slice(11,13)>=6);if(s>=0){from=s;to=Math.min(s+15,hr.time.length);tm=true}}
+  let pmax=0,start=-1;for(let i=from;i<to;i++){const p=hr.precipitation_probability[i]??0;if(p>pmax)pmax=p;if(start<0&&p>=50)start=i}
+  const rainNow=!tm&&cu.precipitation>0;
+  let lvl=pmax>=70?3:pmax>=40?2:pmax>=20?1:0;if(rainNow)lvl=Math.max(lvl,2);
+  const dW=tm?t('sTmr'):t('sToday');
+  $('aUmb').textContent=fmt(t('u'+lvl),{d:dW});
+  let up=fmt(t('uP'),{w:tm?t('wTm'):t('w12'),p:pmax});
+  if(rainNow)up+=t('uRainNow');else if(start>=0&&(tm||start>i0))up+=fmt(t('uStart'),{h:+hr.time[start].slice(11,13)});
+  $('aUmbP').textContent=up;
+  // 穿著
+  const dI=tm?di+1:di,fl=dy.apparent_temperature_min[dI],fh=dy.apparent_temperature_max[dI];
+  let ref=ok(fl)&&ok(fh)?(fl+fh)/2:cu.apparent_temperature;
+  if(!tm&&ok(cu.apparent_temperature)&&ok(ref))ref=Math.min(ref,cu.apparent_temperature);
+  $('aCloth').textContent=ok(ref)?t('c')[ref<8?0:ref<13?1:ref<18?2:ref<23?3:ref<28?4:5]:'—';
+  const sw=dy.temperature_2m_max[dI]-dy.temperature_2m_min[dI];
+  $('aClothP').textContent=(ok(fl)&&ok(fh)?fmt(t('cP'),{d:dW,l:r0(fl),h:r0(fh)}):'')+(sw>=8?fmt(t('cSwing'),{d:r0(sw)}):'');
+  // 數據小卡
+  const uv=dy.uv_index_max[di],uvi=!ok(uv)?-1:uv<3?0:uv<6?1:uv<8?2:uv<11?3:4;
+  const aqi=a&&a.current&&ok(a.current.us_aqi)?a.current.us_aqi:null,aqi_i=aqi==null?-1:aqi<=50?0:aqi<=100?1:aqi<=150?2:aqi<=200?3:aqi<=300?4:5;
   const chips=[
-    [t('wind'),`${fmt(t('windS'),{d:dirName(cu.wind_direction_10m)})} ${fmt(t('bf'),{b:bft(cu.wind_speed_10m)})}`,`${r0(cu.wind_speed_10m)} km/h`],
-    [t('hum'),`${cu.relative_humidity_2m}%`,cu.precipitation>0?`${t('rainNow')} ${cu.precipitation} mm`:''],
-    [t('uv'),`${Math.round(uv)}`,t('uvL')[uvi]],
+    [t('wind'),ok(cu.wind_speed_10m)?`${fmt(t('windS'),{d:dirName(cu.wind_direction_10m)})} ${fmt(t('bf'),{b:bft(cu.wind_speed_10m)})}`:'—',ok(cu.wind_speed_10m)?`${r0(cu.wind_speed_10m)} km/h`:''],
+    [t('hum'),ok(cu.relative_humidity_2m)?`${cu.relative_humidity_2m}%`:'—',cu.precipitation>0?`${t('rainNow')} ${cu.precipitation} mm`:''],
+    [t('uv'),ok(uv)?`${Math.round(uv)}`:'—',uvi<0?'':t('uvL')[uvi]],
     [t('aqi'),aqi==null?'—':`${aqi}`,aqi==null?'':t('aqL')[aqi_i]],
-    [t('sun'),`${dy.sunrise[0].slice(11,16)} / ${dy.sunset[0].slice(11,16)}`,'']
+    [t('sun'),`${(dy.sunrise[di]||'').slice(11,16)||'—'} / ${(dy.sunset[di]||'').slice(11,16)||'—'}`,'']
   ];
   $('chips').innerHTML=chips.map(c=>`<div class="chip"><span>${esc(c[0])}</span><b class="num">${esc(c[1])}</b><i>${esc(c[2])}</i></div>`).join('');
-  // monsoon
-  const mon=monsoon(r);
-  // alerts
-  const al=[];
-  const colC={1:'#6a8cff',2:'#6a4fd6',3:'#9b2fd6'};
+  // 季風（只有台灣的地點才顯示）
+  const tw=inTW(L)&&!!data.r;
+  $('monSec').hidden=!tw;
+  const mon=tw?monsoon(data.r,today):[];
+  if(tw)drawMonsoon(mon);
+  // 提醒
+  const al=[],colC={1:'#6a8cff',2:'#6a4fd6',3:'#9b2fd6'},end=Math.min(di+7,dy.time.length);
   const fc=mon.find((x,i)=>i<7&&x.cold>0);
   if(fc)al.push([colC[fc.cold],fmt(t('aCold'),{d:mdw(fc.date),t:r0(fc.tmin),c:t('cold')[fc.cold]})]);
-  for(let i=0;i<7;i++){const mm=dy.precipitation_sum[i]??0;if(mm>=200){al.push(['#c0392b',fmt(t('aHeavy'),{d:mdw(dy.time[i]),m:r0(mm)})]);break}if(mm>=80){al.push(['#e67e22',fmt(t('aRain'),{d:mdw(dy.time[i]),m:r0(mm)})]);break}}
-  for(let i=0;i<3;i++){const g=dy.wind_gusts_10m_max[i]??0;if(bft(g)>=8){al.push(['#16a085',fmt(t('aWind'),{d:mdw(dy.time[i]),b:bft(g)})]);break}}
-  for(let i=0;i<3;i++){if((dy.temperature_2m_max[i]??0)>=36){al.push(['#e74c3c',fmt(t('aHot'),{d:mdw(dy.time[i]),t:r0(dy.temperature_2m_max[i])})]);break}}
+  for(let i=di;i<end;i++){const mm=dy.precipitation_sum[i]??0;if(mm>=200){al.push(['#c0392b',fmt(t('aHeavy'),{d:mdw(dy.time[i]),m:r0(mm)})]);break}if(mm>=80){al.push(['#e67e22',fmt(t('aRain'),{d:mdw(dy.time[i]),m:r0(mm)})]);break}}
+  for(let i=di;i<Math.min(di+3,dy.time.length);i++){const g=dy.wind_gusts_10m_max[i];if(bft(g)>=8){al.push(['#16a085',fmt(t('aWind'),{d:mdw(dy.time[i]),b:bft(g)})]);break}}
+  for(let i=di;i<Math.min(di+3,dy.time.length);i++){if((dy.temperature_2m_max[i]??0)>=36){al.push(['#e74c3c',fmt(t('aHot'),{d:mdw(dy.time[i]),t:r0(dy.temperature_2m_max[i])})]);break}}
   if(uvi>=3)al.push(['#8e44ad',fmt(t('aUV'),{u:Math.round(uv),l:t('uvL')[uvi]})]);
   if(aqi_i>=2)al.push(['#e5383b',fmt(t('aAQ'),{a:aqi,l:t('aqL')[aqi_i]})]);
   $('alerts').innerHTML=al.map(x=>`<div class="alert"><i class="dot" style="background:${x[0]}"></i>${esc(x[1])}</div>`).join('');
   drawHourly(i0);
-  drawMonsoon(mon);
-  drawDays();
+  drawDays(di);
   $('foot').textContent=t('foot');
 }
 
-function monsoon(r){
+function monsoon(r,today){
   const pj=r[0].daily,ph=r[1].daily,tp=r[2].daily;
-  return pj.time.map((d,i)=>{
+  const all=pj.time.map((d,i)=>{
     const dir=pj.wind_direction_10m_dominant[i],spd=pj.wind_speed_10m_max[i];
     const sdir=ph.wind_direction_10m_dominant[i],sspd=ph.wind_speed_10m_max[i];
     const mo=ymd(d).getMonth()+1;
     let type='none',lv=0,wdir=dir;
-    const neDir=dir!=null&&(dir>=340||dir<=100);
-    if(neDir&&(mo>=9||mo<=5)){type='ne';lv=spd>=50?3:spd>=30?2:1}
-    else if(sdir!=null&&sdir>=180&&sdir<=270&&mo>=5&&mo<=9&&sspd>=20){type='sw';lv=sspd>=40?3:sspd>=30?2:1;wdir=sdir}
+    if(ok(dir)&&(dir>=340||dir<=100)&&(mo>=9||mo<=5)){type='ne';lv=spd>=50?3:spd>=30?2:1}
+    else if(ok(sdir)&&sdir>=180&&sdir<=270&&mo>=5&&mo<=9&&sspd>=20){type='sw';lv=sspd>=40?3:sspd>=30?2:1;wdir=sdir}
     const tmin=tp.temperature_2m_min[i];
-    const cold=tmin==null?0:tmin<=10?3:tmin<=12?2:tmin<=14?1:0;
-    return {date:d,type,lv,dir:wdir,spd:type==='sw'?sspd:spd,tmin,cold};
+    const cold=!ok(tmin)?0:tmin<=10?3:tmin<=12?2:tmin<=14?1:0;
+    return {date:d,type,lv,dir:wdir,tmin,cold};
   });
+  const s=all.findIndex(x=>x.date===today);
+  return s>0?all.slice(s):all;
 }
 function drawMonsoon(mon){
   const s0=mon[0];
-  let txt=s0.type==='ne'?fmt(t('mNE'),{l:t('lv')[s0.lv]}):s0.type==='sw'?t('mSW'):t('mNone');
+  const txt=s0.type==='ne'?fmt(t('mNE'),{l:t('lv')[s0.lv]}):s0.type==='sw'?t('mSW'):t('mNone');
+  // 只報持續 2 天以上的變化，避免單日跳動造成「減弱→又開始」的雜訊
+  const last=(i,f)=>i+1>=mon.length||f(mon[i+1]);
   const ev=[];
   for(let i=1;i<mon.length&&ev.length<2;i++){
-    const p=mon[i-1],c=mon[i];const d=mdw(c.date);
-    if(c.type==='ne'&&p.type!=='ne')ev.push(fmt(t('eStart'),{d}));
-    else if(c.type!=='ne'&&p.type==='ne')ev.push(fmt(t('eEnd'),{d}));
-    else if(c.type==='ne'&&c.lv>p.lv&&c.lv>=2)ev.push(fmt(t('eUp'),{d}));
-    else if(c.type==='ne'&&c.lv<p.lv&&p.lv>=2)ev.push(fmt(t('eDown'),{d}));
-    else if(c.type==='sw'&&p.type!=='sw')ev.push(fmt(t('eSW'),{d}));
-    else if(c.type!=='sw'&&p.type==='sw')ev.push(fmt(t('eSWend'),{d}));
+    const p=mon[i-1],c=mon[i],d=mdw(c.date);
+    if(c.type==='ne'&&p.type!=='ne'&&last(i,x=>x.type==='ne'))ev.push(fmt(t('eStart'),{d}));
+    else if(c.type!=='ne'&&p.type==='ne'&&last(i,x=>x.type!=='ne'))ev.push(fmt(t('eEnd'),{d}));
+    else if(c.type==='ne'&&p.type==='ne'&&c.lv>p.lv&&c.lv>=2&&last(i,x=>x.type==='ne'&&x.lv>=c.lv))ev.push(fmt(t('eUp'),{d}));
+    else if(c.type==='ne'&&p.type==='ne'&&c.lv<p.lv&&p.lv>=2&&last(i,x=>x.lv<=c.lv))ev.push(fmt(t('eDown'),{d}));
+    else if(c.type==='sw'&&p.type!=='sw'&&last(i,x=>x.type==='sw'))ev.push(fmt(t('eSW'),{d}));
+    else if(c.type!=='sw'&&p.type==='sw'&&last(i,x=>x.type!=='sw'))ev.push(fmt(t('eSWend'),{d}));
   }
-  let ci=mon.findIndex(x=>x.cold>0);
+  const ci=mon.findIndex(x=>x.cold>0);
   let coldTxt;
   if(ci>=0){let best=ci;for(let i=ci;i<mon.length&&mon[i].cold>0;i++)if(mon[i].tmin<mon[best].tmin)best=i;coldTxt=fmt(t('eCold'),{d:mdw(mon[best].date),t:r0(mon[best].tmin),c:t('cold')[mon[best].cold]})}
-  else coldTxt=fmt(t('eNoCold'),{t:r0(Math.min(...mon.map(x=>x.tmin??99)))});
+  else{const mins=nn(mon.map(x=>x.tmin));coldTxt=mins.length?fmt(t('eNoCold'),{t:r0(Math.min(...mins))}):''}
   $('monSum').textContent=[txt,...ev,coldTxt].join(lang==='zh'?'':' ');
   $('monStrip').innerHTML=mon.map((x,i)=>{
     const col=x.type==='ne'?'var(--rain)':x.type==='sw'?'var(--sw)':'var(--mute)';
     const lab=x.type==='ne'?t('ne'):x.type==='sw'?t('sw'):t('none');
     const rot=((x.dir??0)+180)%360;
     const dots=x.type==='none'?'':`<span class="lv" style="color:${col}">${[1,2,3].map(k=>`<i class="${k<=x.lv?'on':''}"></i>`).join('')}</span>`;
-    return `<div class="mday ${x.type}"><span class="d">${esc(i===0?t('today'):md(x.date))}</span><svg viewBox="0 0 40 40" style="color:${col}"><use href="#i-arrow" transform="rotate(${rot} 20 20)"/></svg><span class="t" style="color:${col}">${esc(lab)}</span>${dots}<span class="d num">${esc(t('tpe'))} ${r0(x.tmin)}°</span>${x.cold?`<span class="ctag">${esc(t('cold')[x.cold])}</span>`:''}</div>`;
+    return `<div class="mday ${x.type}"><span class="d">${esc(i===0?t('today'):md(x.date))}</span><svg viewBox="0 0 40 40" style="color:${col}"><use href="#i-arrow" transform="rotate(${rot} 20 20)"/></svg><span class="t" style="color:${col}">${esc(lab)}</span>${dots}<span class="d num">${esc(t('tpe'))} ${fT(x.tmin)}</span>${x.cold?`<span class="ctag">${esc(t('cold')[x.cold])}</span>`:''}</div>`;
   }).join('');
 }
 
 function drawHourly(i0){
   const hr=data.m.hourly,s=$('hr');
-  const n=Math.min(48,hr.time.length-i0),cw=46,L=12,W=n*cw+L*2,H=250;
-  const temps=[],probs=[];for(let k=0;k<n;k++){temps.push(hr.temperature_2m[i0+k]);probs.push(hr.precipitation_probability[i0+k]??0)}
-  const tmn=Math.min(...temps),tmx=Math.max(...temps),span=Math.max(4,tmx-tmn);
-  const ty=v=>110-(v-tmn)/span*52, bb=212, bh=64;
-  const x=k=>L+k*cw+cw/2;
+  const n=Math.min(48,hr.time.length-i0);
+  if(n<2){s.innerHTML='';s.setAttribute('width',0);$('hrLead').textContent='';return}
+  const cw=46,L=12,W=n*cw+L*2,H=250;
+  const temps=[],probs=[];let lastT=null;
+  for(let k=0;k<n;k++){let v=hr.temperature_2m[i0+k];if(!ok(v))v=lastT;lastT=v;temps.push(v);probs.push(hr.precipitation_probability[i0+k]??0)}
+  const tv=nn(temps),tmn=tv.length?Math.min(...tv):0,tmx=tv.length?Math.max(...tv):1,span=Math.max(4,tmx-tmn);
+  const ty=v=>110-(v-tmn)/span*52,bb=212,bh=64,x=k=>L+k*cw+cw/2;
   s.setAttribute('width',W);s.setAttribute('viewBox',`0 0 ${W} ${H}`);
   let o='';
-  for(let k=0;k<n;k++){const hh=hr.time[i0+k].slice(11,13);if(hh==='00'&&k>0)o+=`<line x1="${L+k*cw}" x2="${L+k*cw}" y1="6" y2="${H-6}" stroke="var(--line)" stroke-width="1.5"/>`}
-  const pts=temps.map((v,k)=>`${x(k)},${ty(v)}`);
-  o+=`<path d="M${x(0)},${bb-bh-6} L${pts.join(' L')} L${x(n-1)},${bb-bh-6}Z" fill="url(#gTemp)"/>`;
-  o+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--temp)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  for(let k=1;k<n;k++){if(hr.time[i0+k].slice(11,13)==='00')o+=`<line x1="${L+k*cw}" x2="${L+k*cw}" y1="6" y2="${H-6}" stroke="var(--line)" stroke-width="1.5"/>`}
+  const pts=[];for(let k=0;k<n;k++)if(ok(temps[k]))pts.push(`${x(k)},${ty(temps[k])}`);
+  if(pts.length>1){
+    o+=`<path d="M${pts[0].split(',')[0]},${bb-bh-6} L${pts.join(' L')} L${pts[pts.length-1].split(',')[0]},${bb-bh-6}Z" fill="url(#gTemp)"/>`;
+    o+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--temp)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
   for(let k=0;k<n;k++){
-    const i=i0+k,p=probs[k],hh=hr.time[i].slice(11,13);
-    const h=Math.max(2,p/100*bh);
+    const i=i0+k,p=probs[k],hh=hr.time[i].slice(11,13),h=Math.max(2,p/100*bh);
     o+=`<rect x="${x(k)-13}" y="${bb-h}" width="26" height="${h}" rx="4" fill="var(--rain)" opacity="${p<20?.35:.9}"/>`;
     if(p>=10)o+=`<text x="${x(k)}" y="${bb-h-5}" text-anchor="middle" fill="var(--rain)" font-weight="600">${p}</text>`;
     if(k%2===0){
-      o+=`<use href="#${ICON(hr.weather_code[i],hr.is_day[i]===1)}" x="${x(k)-15}" y="6" width="30" height="30"/>`;
-      o+=`<text x="${x(k)}" y="${ty(temps[k])-9}" text-anchor="middle" fill="var(--ink)" font-weight="600" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${r0(temps[k])}°</text>`;
-      o+=`<circle cx="${x(k)}" cy="${ty(temps[k])}" r="3.5" fill="var(--bg)" stroke="var(--temp)" stroke-width="2.5"/>`;
+      const ic=ICON(hr.weather_code[i],hr.is_day[i]===1);
+      if(ic)o+=`<use href="#${ic}" x="${x(k)-15}" y="6" width="30" height="30"/>`;
+      if(ok(temps[k])){
+        o+=`<text x="${x(k)}" y="${ty(temps[k])-9}" text-anchor="middle" fill="var(--ink)" font-weight="600" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${Math.round(temps[k])}°</text>`;
+        o+=`<circle cx="${x(k)}" cy="${ty(temps[k])}" r="3.5" fill="var(--bg)" stroke="var(--temp)" stroke-width="2.5"/>`;
+      }
     }
     const lab=k===0?t('now'):hh==='00'?md(hr.time[i]):hh;
     o+=`<text x="${x(k)}" y="${H-14}" text-anchor="middle" fill="${k===0||hh==='00'?'var(--ink)':'var(--mute)'}" font-weight="${k===0||hh==='00'?700:400}">${esc(lab)}</text>`;
   }
   s.innerHTML=o;
   const pm=Math.max(...probs);
-  if(pm>=30){const k=probs.indexOf(pm),tt=hr.time[i0+k];const d=ymd(tt),today=ymd(hr.time[i0]);const dd=(d-today)/864e5;
-    const when=(dd===0?t('today'):dd===1?t('tmr'):md(tt))+(lang==='zh'?' ':' ')+tt.slice(11,16);
-    $('hrLead').textContent=fmt(t('hrLead'),{t:when,p:pm});}
+  if(pm>=30){const k=probs.indexOf(pm),tt=hr.time[i0+k],dd=Math.round((ymd(tt)-ymd(hr.time[i0]))/864e5);
+    $('hrLead').textContent=fmt(t('hrLead'),{t:(dd===0?t('today'):dd===1?t('tmr'):md(tt))+' '+tt.slice(11,16),p:pm})}
   else $('hrLead').textContent=t('hrLeadDry');
 }
 
-function drawDays(){
-  const dy=data.m.daily,n=dy.time.length;
-  const lo=Math.min(...dy.temperature_2m_min),hi=Math.max(...dy.temperature_2m_max),sp=Math.max(1,hi-lo);
-  $('days').innerHTML=dy.time.map((d,i)=>{
-    const a=(dy.temperature_2m_min[i]-lo)/sp*100,b=(dy.temperature_2m_max[i]-lo)/sp*100;
-    const wd=ymd(d).getDay();
-    const mm=dy.precipitation_sum[i]??0;
-    return `<div class="drow${wd===0||wd===6?' wk':''}"><div class="dd"><b>${esc(dlabel(d,i))}</b><span class="num">${esc(md(d))}</span></div><svg viewBox="0 0 64 64" role="img" aria-label="${esc(t('wc')[dy.weather_code[i]]||'')}"><use href="#${ICON(dy.weather_code[i],true)}"/></svg><div class="rp num">${dy.precipitation_probability_max[i]??'—'}%<small>${mm>=0.1?mm.toFixed(mm<10?1:0)+' mm':esc(t('wc')[dy.weather_code[i]]||'')}</small></div><div class="rng num"><span class="lo">${r0(dy.temperature_2m_min[i])}°</span><div class="track"><i style="left:${a}%;right:${100-b}%"></i></div><span class="hi">${r0(dy.temperature_2m_max[i])}°</span></div><div class="wd">${esc(fmt(t('windS'),{d:dirName(dy.wind_direction_10m_dominant[i])}))} ${esc(fmt(t('bf'),{b:bft(dy.wind_speed_10m_max[i])}))}</div></div>`;
+function drawDays(di){
+  const dy=data.m.daily,idx=dy.time.map((_,i)=>i).filter(i=>i>=di);
+  const lows=nn(idx.map(i=>dy.temperature_2m_min[i])),highs=nn(idx.map(i=>dy.temperature_2m_max[i]));
+  const lo=lows.length?Math.min(...lows):0,hi=highs.length?Math.max(...highs):1,sp=Math.max(1,hi-lo);
+  $('days').innerHTML=idx.map(i=>{
+    const d=dy.time[i],k=i-di,wd=ymd(d).getDay(),mn=dy.temperature_2m_min[i],mx=dy.temperature_2m_max[i];
+    const mm=dy.precipitation_sum[i],pp=dy.precipitation_probability_max[i],wc=dy.weather_code[i],ic=ICON(wc,true);
+    const bar=ok(mn)&&ok(mx)?`<i style="left:${(mn-lo)/sp*100}%;right:${100-(mx-lo)/sp*100}%"></i>`:'';
+    const lab=k===0?t('today'):k===1?t('tmr'):t('wk')[wd];
+    return `<div class="drow${wd===0||wd===6?' wk':''}"><div class="dd"><b>${esc(lab)}</b><span class="num">${esc(md(d))}</span></div><svg viewBox="0 0 64 64" role="img" aria-label="${esc(t('wc')[wc]||'')}">${ic?`<use href="#${ic}"/>`:''}</svg><div class="rp num">${ok(pp)?pp+'%':'—'}<small>${ok(mm)&&mm>=0.1?mm.toFixed(mm<10?1:0)+' mm':esc(t('wc')[wc]||'')}</small></div><div class="rng num"><span class="lo">${fT(mn)}</span><div class="track">${bar}</div><span class="hi">${fT(mx)}</span></div><div class="wd">${esc(fmt(t('windS'),{d:dirName(dy.wind_direction_10m_dominant[i])}))} ${esc(fmt(t('bf'),{b:bft(dy.wind_speed_10m_max[i])}))}</div></div>`;
   }).join('');
 }
 
-// map
+// ---- 返回鍵：開視窗、切到地圖時各加一筆歷史，按返回只關掉那一層 ----
+function openModal(el){if(!el.hidden)return;el.hidden=false;history.pushState({m:1},'')}
+function closeModal(el){if(el.hidden)return;el.hidden=true;ignorePop++;history.back()}
+window.addEventListener('popstate',()=>{
+  if(ignorePop>0){ignorePop--;return}
+  if(!$('updSheet').hidden){$('updSheet').hidden=true;return}
+  if(!$('sheet').hidden){$('sheet').hidden=true;return}
+  if(view==='map')setView('fc',true);
+});
+
+// ---- 地圖 ----
 function drawMap(){
   $('mapBar').innerHTML=t('layers').map(l=>`<button data-l="${l[0]}" aria-pressed="${l[0]===layer}">${esc(l[1])}</button>`).join('');
+  if(!navigator.onLine){$('mapLo').textContent=t('mapOffline');$('mapLo').hidden=false;return}
   const u=`https://embed.windy.com/embed2.html?lat=${loc.lat}&lon=${loc.lon}&detailLat=${loc.lat}&detailLon=${loc.lon}&zoom=7&level=surface&overlay=${layer}&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1`;
-  if($('mapF').src!==u)$('mapF').src=u;
+  if(mapUrl!==u){mapUrl=u;$('mapLo').textContent=t('mapLoading');$('mapLo').hidden=false;$('mapF').src=u}
 }
-$('mapBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;layer=b.dataset.l;drawMap()});
-function setView(v){view=v;$('vFc').hidden=v!=='fc';$('vMap').hidden=v!=='map';$('tabFc').setAttribute('aria-selected',v==='fc');$('tabMap').setAttribute('aria-selected',v==='map');if(v==='map')drawMap();if(location.hash!=='#'+(v==='map'?'map':'forecast'))history.replaceState(null,'','#'+(v==='map'?'map':'forecast'))}
+$('mapF').addEventListener('load',()=>{if(mapUrl)$('mapLo').hidden=true});
+$('mapBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===layer)return;layer=b.dataset.l;drawMap()});
+function setView(v,fromPop){
+  if(v===view)return;
+  const prev=view;view=v;
+  $('vFc').hidden=v!=='fc';$('vMap').hidden=v!=='map';
+  $('tabFc').setAttribute('aria-selected',v==='fc');$('tabMap').setAttribute('aria-selected',v==='map');
+  if(v==='map'){clearTimeout(mapTimer);drawMap();if(!fromPop)history.pushState({v:'map'},'')}
+  else{
+    // 離開地圖 1 分鐘後卸載 Windy，省電省記憶體（很快切回來就不必重載）
+    clearTimeout(mapTimer);mapTimer=setTimeout(()=>{if(view!=='map'){mapUrl='';$('mapF').src='about:blank'}},60000);
+    if(prev==='map'&&!fromPop){ignorePop++;history.back()}
+  }
+}
 $('tabFc').onclick=()=>setView('fc');$('tabMap').onclick=()=>setView('map');
 
-// location sheet
-function cityList(q){
-  const ql=q.trim().toLowerCase();
-  let h='';
-  for(const g of CITIES){
-    const items=g[2].filter(c=>!ql||c[0].includes(q.trim())||c[1].toLowerCase().includes(ql));
-    if(!items.length)continue;
-    h+=`<div class="grp">${esc(lang==='zh'?g[0]:g[1])}</div><div class="cities">`+items.map(c=>`<button data-c="${esc(JSON.stringify({zh:c[0],en:c[1],lat:c[2],lon:c[3]}))}" class="${c[2]===loc.lat&&c[3]===loc.lon?'cur':''}">${esc(lang==='zh'?c[0]:c[1])}</button>`).join('')+'</div>';
-  }
-  return h;
-}
-let geoT=0,geoSeq=0;
+// ---- 地點 ----
+const norm=s=>s.trim().replace(/台/g,'臺');
+const recentList=()=>store.get('qyb.recent',[]);
+function addRecent(c){const r=recentList().filter(x=>!(x.lat===c.lat&&x.lon===c.lon));r.unshift({zh:c.zh,en:c.en,lat:c.lat,lon:c.lon});store.set('qyb.recent',r.slice(0,5))}
+const grp=s=>`<div class="grp">${esc(s)}</div><div class="cities">`;
+const cityBtn=c=>`<button data-c="${esc(JSON.stringify({zh:c.zh,en:c.en,lat:c.lat,lon:c.lon}))}" class="${c.lat===loc.lat&&c.lon===loc.lon?'cur':''}">${esc(lang==='zh'?c.zh:c.en)}${c.sub?`<small>${esc(c.sub)}</small>`:''}</button>`;
 function renderRes(){
-  const q=$('q').value;
-  let h=cityList(q);
-  $('res').innerHTML=h+'<div id="geo"></div>';
-  clearTimeout(geoT);
-  if(q.trim().length>=2&&!h){
-    geoT=setTimeout(async()=>{
-      const my=++geoSeq;
-      try{
-        const j=await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q.trim())}&count=8&language=${lang==='zh'?'zh':'en'}`);
-        if(my!==geoSeq||!$('geo'))return;
-        const rs=j.results||[];
-        $('geo').innerHTML=rs.length?`<div class="grp">${esc(t('srchRes'))}</div><div class="cities">`+rs.map(x=>{const nm=x.name,sub=[x.admin1,x.country].filter(Boolean).join(', ');return `<button data-c="${esc(JSON.stringify({zh:nm,en:nm,lat:x.latitude,lon:x.longitude}))}">${esc(nm)}<small>${esc(sub)}</small></button>`}).join('')+'</div>':`<p class="note">${esc(t('noRes'))}</p>`;
-      }catch(e){if($('geo'))$('geo').innerHTML=`<p class="note">${esc(t('err'))}</p>`}
-    },350);
+  const q=norm($('q').value),ql=q.toLowerCase();
+  let h='',hit=0;
+  if(!q){const r=recentList();if(r.length)h+=grp(t('recent'))+r.map(cityBtn).join('')+'</div>'}
+  for(const g of CITIES){
+    const items=g[2].filter(c=>!q||c[0].includes(q)||c[1].toLowerCase().includes(ql));
+    if(!items.length)continue;hit+=items.length;
+    h+=grp(lang==='zh'?g[0]:g[1])+items.map(c=>cityBtn({zh:c[0],en:c[1],lat:c[2],lon:c[3]})).join('')+'</div>';
   }
+  $('res').innerHTML=h+'<div id="geo"></div>';
+  clearTimeout(geoT);geoSeq++;
+  if(q.length>=2)geoT=setTimeout(()=>geo(q,hit),400);
 }
-function openSheet(){$('sheet').hidden=false;$('q').value='';renderRes();setTimeout(()=>$('q').focus(),50)}
-function closeSheet(){$('sheet').hidden=true}
-function setLoc(c){loc=c;store.set('qyb.loc',loc);data=null;closeSheet();applyStatic();load();if(view==='map')drawMap()}
-$('locBtn').onclick=openSheet;$('shX').onclick=closeSheet;
-$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet();const b=e.target.closest('button[data-c]');if(b)setLoc(JSON.parse(b.dataset.c))});
+async function geo(q,hit){
+  const my=++geoSeq,l1=lang==='zh'?'zh':'en',l2=lang==='zh'?'en':'zh';
+  const u=l=>`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=${l}`;
+  try{
+    const [a,b]=await Promise.all([getJSON(u(l1),8000),getJSON(u(l2),8000).catch(()=>({}))]);
+    if(my!==geoSeq||!$('geo'))return;
+    const other={};for(const x of b.results||[])other[x.id]=x.name;
+    const near=x=>CITIES.some(g=>g[2].some(c=>Math.abs(c[2]-x.latitude)<.05&&Math.abs(c[3]-x.longitude)<.05));
+    const rs=(a.results||[]).filter(x=>!near(x));
+    if(rs.length)$('geo').innerHTML=grp(hit?t('more'):t('srchRes'))+rs.map(x=>{const nm=x.name,on=other[x.id]||nm;return cityBtn({zh:lang==='zh'?nm:on,en:lang==='zh'?on:nm,lat:+x.latitude.toFixed(3),lon:+x.longitude.toFixed(3),sub:[x.admin1,x.country].filter(Boolean).join(', ')})}).join('')+'</div>';
+    else if(!hit)$('geo').innerHTML=`<p class="note">${esc(t('noRes'))}</p>`;
+  }catch(e){if(my===geoSeq&&$('geo')&&!hit)$('geo').innerHTML=`<p class="note">${esc(t('err'))}</p>`}
+}
+function openSheet(){$('q').value='';$('gpsMsg').hidden=true;renderRes();openModal($('sheet'));setTimeout(()=>$('q').focus(),50)}
+function setLoc(c){
+  loc={zh:c.zh,en:c.en,lat:+c.lat,lon:+c.lon};if(c.gps)loc.gps=true;
+  store.set('qyb.loc',loc);addRecent(loc);closeModal($('sheet'));applyStatic();load();if(view==='map')drawMap();
+}
+$('locBtn').onclick=openSheet;$('shX').onclick=()=>closeModal($('sheet'));
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeModal($('sheet'));const b=e.target.closest('button[data-c]');if(b)setLoc(JSON.parse(b.dataset.c))});
 $('q').addEventListener('input',renderRes);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
-$('gps').onclick=()=>{
-  if(!navigator.geolocation){$('res').innerHTML=`<p class="note">${esc(t('err'))}</p>`;return}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('updSheet').hidden)closeModal($('updSheet'));else if(!$('sheet').hidden)closeModal($('sheet'))});
+function gpsDone(msg){const g=$('gps');g.disabled=false;g.textContent=t('gps');if(msg){$('gpsMsg').textContent=msg;$('gpsMsg').hidden=false}}
+// silent=true：開 App 時用「目前位置」的人，悄悄更新位置，移動超過約 3 公里才換
+function locate(silent){
+  if(!navigator.geolocation){if(!silent)gpsDone(t('gpsErr'));return}
+  if(!silent){$('gps').disabled=true;$('gps').textContent=t('locating');$('gpsMsg').hidden=true}
   navigator.geolocation.getCurrentPosition(p=>{
-    const lat=+p.coords.latitude.toFixed(4),lon=+p.coords.longitude.toFixed(4);
+    if(!silent)gpsDone('');
+    const lat=+p.coords.latitude.toFixed(3),lon=+p.coords.longitude.toFixed(3);
+    if(silent&&Math.abs(lat-loc.lat)<0.03&&Math.abs(lon-loc.lon)<0.03)return;
     let best=null,bd=1e9;for(const g of CITIES)for(const c of g[2]){const d=(c[2]-lat)**2+(c[3]-lon)**2;if(d<bd){bd=d;best=c}}
     const near=best&&bd<0.04;
-    setLoc({zh:near?best[0]+'（'+t('here')+'）':T.zh.here,en:near?best[1]+' ('+T.en.here+')':T.en.here,lat,lon});
-  },err=>{$('res').insertAdjacentHTML('afterbegin',`<p class="note">${esc(err.message)}</p>`)},{timeout:10000,maximumAge:600000});
-};
-$('langBtn').onclick=()=>{lang=lang==='zh'?'en':'zh';store.set('qyb.lang',lang);applyStatic();render(false);if(view==='map')drawMap();if(!$('sheet').hidden)renderRes()};
-$('refBtn').onclick=load;
-setInterval(load,30*60*1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data&&Date.now()-data.ts>15*60*1000)load()});
+    setLoc({zh:near?best[0]+'（'+T.zh.here+'）':T.zh.here,en:near?best[1]+' ('+T.en.here+')':T.en.here,lat,lon,gps:true});
+  },err=>{if(!silent)gpsDone(err.code===1?t('gpsDenied'):err.code===3?t('gpsTimeout'):t('gpsErr'))},{timeout:12000,maximumAge:600000,enableHighAccuracy:false});
+}
+$('gps').onclick=()=>locate(false);
+$('langBtn').onclick=()=>{lang=lang==='zh'?'en':'zh';store.set('qyb.lang',lang);applyStatic();if(data)render();else blank();if(view==='map')drawMap();if(!$('sheet').hidden)renderRes()};
+$('refBtn').onclick=()=>{if(!busy)load()};
+
+// ---- 下拉重新整理 ----
+{
+  let y0=null,dy=0;const pr=$('ptr');
+  window.addEventListener('touchstart',e=>{y0=window.scrollY<=0&&view==='fc'&&$('sheet').hidden&&e.touches.length===1?e.touches[0].clientY:null;dy=0},{passive:true});
+  window.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){pr.style.opacity=Math.min(dy/80,1);pr.style.transform=`translate(-50%,${Math.min(dy,130)-120}px) rotate(${dy*2}deg)`}},{passive:true});
+  window.addEventListener('touchend',()=>{if(y0==null)return;if(dy>100&&!busy)load();pr.style.transform='';pr.style.opacity='';y0=null},{passive:true});
+}
 
 // ---- 更新偵測 ----
-const remoteUrl=v=>PAGES+'?app=1&v='+v.build+'&apk='+encodeURIComponent(instApk||'')+'&nat='+encodeURIComponent(instNative||'')+'&lang='+encodeURIComponent(JSON.stringify(lang))+'&loc='+encodeURIComponent(JSON.stringify(loc));
-const apkUrl=v=>`https://github.com/${REPO}/releases/download/v1.0.${v.build}/Qingyubiao.apk`;
-let upAct=null;
-function bar(msg,go,act){$('upTxt').textContent=msg;$('upGo').textContent=go;upAct=act;$('upbar').hidden=false}
-$('upGo').onclick=()=>{$('upbar').hidden=true;upAct&&upAct()};
-$('upX').onclick=()=>{$('upbar').hidden=true};
+// App：背景下載新版網頁存在手機裡，下次開啟直接套用（不跳頁、不重新載入）；
+//      App 本體有改時跳更新視窗，在 App 內下載 APK 並開啟安裝畫面。
+// 網頁版：有新版時顯示提示列。
+const apkUrl=b=>`https://github.com/${REPO}/releases/download/v1.0.${b}/Qingyubiao.apk`;
+const snoozed=(k,b)=>{const s=store.get('qyb.snooze',{});return s[k]===b&&Date.now()-(s[k+'T']||0)<864e5};
+function snooze(k,b){const s=store.get('qyb.snooze',{});s[k]=b;s[k+'T']=Date.now();store.set('qyb.snooze',s)}
+function bar(msg,go,act,info){$('upTxt').textContent=msg;$('upGo').textContent=go;barInfo={act,info};$('upbar').hidden=false}
+$('upGo').onclick=()=>{$('upbar').hidden=true;barInfo&&barInfo.act&&barInfo.act()};
+$('upX').onclick=()=>{$('upbar').hidden=true;if(barInfo&&barInfo.info)snooze(barInfo.info[0],barInfo.info[1])};
+async function prefetchWeb(v){
+  if(+localStorage.getItem('qyb.htmlBuild')>=v.build)return true;
+  const h=await getText(PAGES+'index.html?v='+v.build);
+  if(h.includes(`BUILD='${v.build}'`)&&h.includes('__qybApk')&&h.trim().endsWith('</html>')){
+    localStorage.setItem('qyb.html',h);localStorage.setItem('qyb.htmlBuild',String(v.build));return true;
+  }
+  return false;
+}
 function nativeInstall(url,onPct){
   const ex=window.capacitorExports;
   const P=ex&&ex.registerPlugin?ex.registerPlugin('ApkUpdater'):CAP.registerPlugin?CAP.registerPlugin('ApkUpdater'):null;
@@ -604,46 +724,60 @@ function nativeInstall(url,onPct){
   return CAP.nativePromise('ApkUpdater','install',{url});
 }
 function apkDialog(v){
-  const s=$('updSheet');
+  const s=$('updSheet');if(!s.hidden)return;
+  const url=apkUrl(v.build);
   $('updT').textContent=t('apkT');$('updP').textContent=fmt(t('apkP'),{v:'1.0.'+v.build});
   $('updNow').textContent=t('apkNow');$('updLater').textContent=t('apkLater');$('updNow').disabled=false;$('updProg').hidden=true;
-  $('updLater').onclick=()=>{s.hidden=true;if(+v.build>+BUILD)location.replace(remoteUrl(v))};
+  $('updLater').onclick=()=>{snooze('apk',v.build);closeModal(s)};
   $('updNow').onclick=async()=>{
-    const url=apkUrl(v);
     $('updNow').disabled=true;$('updProg').hidden=false;$('updBar').style.width='2%';
-    const pct=p=>{$('updBar').style.width=p+'%';$('updP').textContent=fmt(t('apkDl'),{p})};
-    try{await nativeInstall(url,pct);s.hidden=true}
-    catch(e){
-      $('updP').textContent=fmt(t('apkFail'),{e:(e&&e.message)||e});$('updNow').disabled=false;
-      $('updNow').textContent=t('apkBrowser');$('updNow').onclick=()=>{location.href=url};
+    try{
+      await nativeInstall(url,p=>{$('updBar').style.width=p+'%';$('updP').textContent=fmt(t('apkDl'),{p})});
+      $('updBar').style.width='100%';$('updP').textContent=t('apkInstall');$('updNow').textContent=t('apkAgain');$('updNow').disabled=false;
+    }catch(e){
+      $('updNow').disabled=false;$('updProg').hidden=true;
+      if(e&&e.code==='NEED_PERMISSION'){$('updP').textContent=t('apkPerm');$('updNow').textContent=t('apkNow')}
+      else{$('updP').textContent=fmt(t('apkFail'),{e:(e&&e.message)||e});$('updNow').textContent=t('apkBrowser');$('updNow').onclick=()=>{location.href=url}}
     }
   };
-  s.hidden=false;
+  openModal(s);
 }
 async function checkUpdate(manual){
-  if(DEV){if(manual)bar(t('verDev'),'OK',null);return}
+  lastChk=Date.now();
+  if(DEV){if(manual)bar(t('verDev'),t('ok'),null);return}
   let v;
-  try{v=await getJSON(PAGES+'version.json?t='+Date.now())}catch(e){if(manual)bar(t('chkFail'),'OK',null);return}
-  if(instNative&&v.native!==instNative){
-    if(isNative)apkDialog(v);else bar(fmt(t('newApk'),{v:'1.0.'+v.build}),t('newApkGo'),()=>{location.href='https://localhost/'});
-    return;
+  try{v=await getJSON(PAGES+'version.json?t='+Date.now(),8000,{cache:'no-store'})}catch(e){if(manual)bar(t('chkFail'),t('ok'),null);return}
+  let shown=false;
+  if(apkInfo&&apkInfo.n&&v.native!==apkInfo.n&&(manual||!snoozed('apk',v.build))){
+    shown=true;
+    if(isNative)apkDialog(v);
+    else bar(fmt(t('newApk'),{v:'1.0.'+v.build}),t('newApkGo'),()=>{location.href=apkUrl(v.build)},['apk',v.build]);
   }
   if(+v.build>+BUILD){
-    if(isNative&&!manual){location.replace(remoteUrl(v));return}
-    bar(fmt(t('newWeb'),{v:'1.0.'+v.build}),t('newWebGo'),()=>{location.replace(isNative||appInfo?remoteUrl(v):PAGES+'?v='+v.build)});
+    if(isNative){
+      const ok2=await prefetchWeb(v).catch(()=>false);
+      if(ok2&&!shown&&(manual||!snoozed('web',v.build)))bar(fmt(t('webReady'),{v:'1.0.'+v.build}),t('webApply'),()=>location.reload(),['web',v.build]);
+    }else if(!shown&&(manual||!snoozed('web',v.build)))bar(fmt(t('newWeb'),{v:'1.0.'+v.build}),t('newWebGo'),()=>location.replace(PAGES+'?v='+v.build),['web',v.build]);
     return;
   }
-  if(manual)bar(t('upToDate')+' 1.0.'+BUILD,'OK',null);
+  if(manual&&!shown)bar(t('upToDate')+' 1.0.'+BUILD,t('ok'),null);
 }
 $('chkBtn').onclick=()=>checkUpdate(true);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
-setInterval(()=>checkUpdate(false),60*60*1000);
 
 applyStatic();
-setView(location.hash==='#map'?'map':'fc');
-window.addEventListener('hashchange',()=>setView(location.hash==='#map'?'map':'fc'));
 load();
+if(loc.gps)locate(true);
 checkUpdate(false);
+setInterval(()=>{if(!document.hidden&&!busy)load()},30*60*1000);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)return;
+  if(!busy&&(!data||Date.now()-data.ts>15*60*1000))load();
+  if(Date.now()-lastChk>30*60*1000)checkUpdate(false);
+});
+try{localStorage.setItem('qyb.bootOk','1')}catch(e){}
+}
+// 啟動器正在換成手機裡存的新版時，舊版不執行
+if(!(window.__qybSwap&&!window.__qybSwapped))main();
 }
 </script>
 </body>

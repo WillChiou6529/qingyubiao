@@ -3,7 +3,7 @@
 //   NATIVE = App 本體相關檔案的雜湊；這些檔案有改，已安裝的 App 才會提示重新安裝 APK
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ITEMS = ['index.html', 'manifest.webmanifest', 'icons'];
-const NATIVE_FILES = ['capacitor.config.json', 'package.json', 'android-res', 'native'];
+const NATIVE_FILES = ['capacitor.config.json', 'package.json', 'package-lock.json', 'android-res', 'native', '.github/workflows/build.yml'];
 
 function walk(p, out) {
   if (!fs.existsSync(p)) return out;
@@ -23,7 +23,8 @@ for (const out of process.argv.slice(2).length ? process.argv.slice(2) : ['www']
   fs.rmSync(out, { recursive: true, force: true });
   for (const it of ITEMS) fs.cpSync(it, path.join(out, it), { recursive: true });
   const ix = path.join(out, 'index.html');
-  let html = fs.readFileSync(ix, 'utf8').replace("'__BUILD__'", `'${BUILD}'`).replace("'__NATIVE__'", `'${NATIVE}'`);
+  // 啟動器與主程式各有一組版本號，全部換掉
+  let html = fs.readFileSync(ix, 'utf8').split("'__BUILD__'").join(`'${BUILD}'`).split("'__NATIVE__'").join(`'${NATIVE}'`);
   // App 內建版加上 Capacitor 的 JS（呼叫 App 內下載安裝的原生功能用）
   const cap = 'node_modules/@capacitor/core/dist/capacitor.js';
   if (out === 'www' && fs.existsSync(cap)) {

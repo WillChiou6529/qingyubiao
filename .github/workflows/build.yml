@@ -34,7 +34,7 @@ jobs:
         env:
           BUILD: ${{ github.run_number }}
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           node scripts/copy-www.js www
           test -f www/capacitor.js || { echo '找不到 @capacitor/core 的 capacitor.js'; exit 1; }
           npx cap add android
@@ -76,6 +76,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG=v1.0.${{ github.run_number }}
+          # 重跑同一次打包時 tag 已存在：直接覆蓋 APK
+          if gh release view "$TAG" >/dev/null 2>&1; then gh release upload "$TAG" Qingyubiao.apk --clobber; exit 0; fi
           gh release create "$TAG" Qingyubiao.apk --latest --title "晴雨表 $TAG" \
             --notes "手機直接下載安裝：https://github.com/${{ github.repository }}/releases/latest/download/Qingyubiao.apk（第一次安裝要允許「安裝不明應用程式」；更新時直接覆蓋安裝）"
 
