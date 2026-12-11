@@ -1,0 +1,15 @@
+{
+  "name": "qingyubiao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "晴雨表：簡易天氣預報（降雨機率、季風、冷氣團），網頁版＋Android App（Capacitor 包裝）",
+  "scripts": {
+    "www": "node scripts/copy-www.js",
+    "icons": "python scripts/make_icons.py"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/cli": "^7.4.0",
+    "@capacitor/core": "^7.4.0"
+  }
+}

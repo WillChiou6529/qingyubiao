@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d6fd6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>晴雨表</title>
+<meta name="description" content="簡單好懂的天氣預報：降雨機率、48 小時逐時、14 天預報、東北季風/西南季風與冷氣團預報、空氣品質，以及 Windy 雨量風場地圖。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d6fd6'/%3E%3Ccircle cx='26' cy='26' r='10' fill='%23ffc23a'/%3E%3Cpath d='M20 50h26a9 9 0 0 0 1-18 13 13 0 0 0-25 3 8 8 0 0 0-2 15z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: calm, quick to read, one glance answers "umbrella or not"
+   IDEA a window onto today's sky: the top band takes the colour of the weather outside
+   PICTURE the sky band with the big temperature + umbrella verdict, then a 48-hour strip of rain bars under a temperature line
+   COLOUR sky blue band (grey when raining, navy at night), white page, rain blue #2f80ed, warm orange #ff7a1a for temperature
+   TYPE Outfit for numbers + Noto Sans TC for text
+   LAYOUT laptop: band = place/temperature left, advice right, chips under; phone: stacked, 48h strip scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0e1a2b,#e6edf6);--mute:light-dark(#5a6a7f,#93a3b8);--line:light-dark(#e2e8ef,#1d2a3d);--panel:light-dark(#f2f6fb,#121c2d);--rain:light-dark(#2f80ed,#5ea3ff);--temp:#ff7a1a;--sw:light-dark(#0f9d8f,#3cc9b9);--cold:light-dark(#6a4fd6,#a594ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffc23a;outline-offset:2px}
+.num{font-family:Outfit,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.bar{position:sticky;top:0;z-index:20;background:var(--sky1);color:#fff;padding-top:env(safe-area-inset-top,0px);transition:background .6s}
+.bar .wrap{display:flex;align-items:center;gap:8px;min-height:56px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:18px;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand svg{width:26px;height:26px}
+.btn{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);font-size:15px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.26)}
+.btn svg{width:18px;height:18px}
+.tabs{display:flex;gap:4px}
+.tab{min-height:40px;padding:6px 16px;border:0;border-radius:999px;background:transparent;font-size:15px;font-weight:700;opacity:.8}
+.tab[aria-selected=true]{background:#fff;color:#0e1a2b;opacity:1}
+.hero{background:linear-gradient(180deg,var(--sky1),var(--sky2));color:#fff;padding:18px 0 26px;transition:background .6s}
+.sky-day{--sky1:#1d6fd6;--sky2:#4ba3f2}
+.sky-cloud{--sky1:#4f6c8c;--sky2:#7f9ab5}
+.sky-rain{--sky1:#2f465f;--sky2:#557392}
+.sky-storm{--sky1:#262a45;--sky2:#4a4f74}
+.sky-night{--sky1:#0f1c3a;--sky2:#26395f}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 32px;align-items:stretch}
+.place{font-size:17px;font-weight:700;opacity:.95;display:flex;gap:6px;align-items:center}
+.now{display:flex;align-items:center;gap:14px;margin-top:4px}
+.now svg{width:clamp(84px,14vw,128px);height:clamp(84px,14vw,128px);flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.big{font-size:clamp(64px,11vw,104px);font-weight:300;line-height:1;letter-spacing:-.03em}
+.cond{font-size:22px;font-weight:700;line-height:1.2}
+.sub{opacity:.9;font-size:15px}
+.advice{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:16px 18px;display:grid;gap:10px;align-content:start}
+.adv-row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
+.adv-row svg{width:40px;height:40px}
+.adv-h{font-size:20px;font-weight:900;line-height:1.25}
+.adv-p{font-size:15px;opacity:.92}
+.chips{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px}
+.chip{background:rgba(0,0,0,.14);border-radius:14px;padding:9px 12px}
+.chip b{display:block;font-size:19px;font-weight:600;line-height:1.25;white-space:nowrap}
+.chip span{font-size:13px;opacity:.85}
+.chip i{font-style:normal;font-size:13px;opacity:.9;white-space:nowrap}
+.alerts{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}
+.alert{display:flex;gap:8px;align-items:center;border-radius:12px;padding:8px 12px;background:var(--panel);font-size:15px;border:1px solid var(--line)}
+.alert .dot{width:10px;height:10px;border-radius:50%;flex:none}
+section.blk{padding:26px 0 8px}
+h2{font-size:22px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+.lead{margin:0 0 12px;color:var(--mute);font-size:15px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.hrbox{border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+#hr{display:block}
+#hr text{font-family:Outfit,"Noto Sans TC",sans-serif;font-size:13px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 2px 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.mon-sum{font-size:18px;font-weight:700;line-height:1.45;margin:4px 0 12px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:96px;gap:8px;padding-bottom:6px}
+.mday{border-radius:14px;padding:10px 8px;text-align:center;background:var(--panel);border:1px solid var(--line);display:grid;gap:3px;justify-items:center}
+.mday.ne{background:color-mix(in srgb,var(--rain) 14%,var(--bg));border-color:color-mix(in srgb,var(--rain) 35%,var(--bg))}
+.mday.sw{background:color-mix(in srgb,var(--sw) 14%,var(--bg));border-color:color-mix(in srgb,var(--sw) 35%,var(--bg))}
+.mday .d{font-size:13px;color:var(--mute);white-space:nowrap}
+.mday svg{width:36px;height:36px}
+.mday .t{font-size:14px;font-weight:700;line-height:1.2}
+.lv{display:flex;gap:3px}.lv i{width:8px;height:8px;border-radius:50%;background:var(--line)}.lv i.on{background:currentColor}
+.ctag{font-size:13px;font-weight:700;color:var(--cold);white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.days{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.drow{display:grid;grid-template-columns:5.2em 34px 6.6em minmax(0,1fr) 5.4em;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.drow:first-child{border-top:0}
+.drow.wk{background:var(--panel)}
+.drow svg{width:34px;height:34px}
+.dd b{display:block;font-size:16px;line-height:1.2}.dd span{font-size:13px;color:var(--mute);white-space:nowrap}
+.rp{color:var(--rain);font-weight:600;white-space:nowrap}.rp small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.rng{display:grid;grid-template-columns:2.4em minmax(0,1fr) 2.4em;gap:8px;align-items:center;white-space:nowrap}
+.rng .lo{color:var(--mute);text-align:right}.rng .hi{font-weight:600}
+.track{height:8px;border-radius:8px;background:var(--panel);position:relative}
+.track i{position:absolute;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#4aa3f0,#ffb347,#ff6a3d)}
+.wd{font-size:13px;color:var(--mute);white-space:nowrap;text-align:right}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:13px}
+footer a{color:inherit}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}
+.mapbar button{min-height:42px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:15px}
+.mapbar button[aria-pressed=true]{background:var(--rain);border-color:var(--rain);color:#fff}
+.mapbox{height:calc(100svh - 190px);min-height:380px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.mapbox iframe{width:100%;height:100%;border:0;display:block}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(5,12,25,.5);display:flex;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top,0px)) 12px 12px}
+.sheet[hidden]{display:none}
+.panel{background:var(--bg);color:var(--ink);border-radius:20px;width:min(640px,100%);max-height:calc(100svh - 32px);overflow:auto;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.panel h3{margin:0;font-size:20px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:20px;line-height:1}
+.srch{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.srch input{flex:1 1 220px;min-height:46px;font:16px inherit;font-family:inherit;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.gps{min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--rain);background:transparent;color:var(--rain);font-weight:700}
+.grp{font-size:13px;color:var(--mute);margin:12px 0 6px}
+.cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5em,1fr));gap:6px}
+.cities button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:6px 8px;font-size:15px;text-align:left}
+.cities button.cur{border-color:var(--rain);color:var(--rain);font-weight:700}
+.cities button small{display:block;font-size:13px;color:var(--mute)}
+.msg{padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-top:14px}
+.msg button{margin-left:8px;min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--rain);background:transparent;color:var(--rain)}
+.skel{opacity:.55}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.drow{grid-template-columns:4.4em 30px 5.4em minmax(0,1fr);gap:8px;padding:10px}.drow .wd{display:none}.drow svg{width:30px;height:30px}.brand span{display:none}}
+@media(max-width:420px){.rng{grid-template-columns:2.1em minmax(0,1fr) 2.1em;gap:5px}.btn{padding:6px 10px}.tab{padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){.bar,.hero{transition:none}}
+</style>
+</head>
+<body class="sky-day">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d3dce8"/></linearGradient>
+<linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d99ad"/><stop offset="1" stop-color="#5c677c"/></linearGradient>
+<linearGradient id="gSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd25a"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+<linearGradient id="gTemp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".28"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient>
+<symbol id="sunB" viewBox="0 0 64 64"><g stroke="#ffb020" stroke-width="4" stroke-linecap="round"><path d="M32 6v7M32 51v7M6 32h7M51 32h7M13.6 13.6l5 5M45.4 45.4l5 5M13.6 50.4l5-5M45.4 18.6l5-5"/></g><circle cx="32" cy="32" r="13" fill="url(#gSun)"/></symbol>
+<symbol id="moonB" viewBox="0 0 64 64"><path d="M40 10a22 22 0 1 0 14 34A18 18 0 0 1 40 10z" fill="#f3d98b"/><path d="M40 10a22 22 0 0 0-6 1 18 18 0 0 1 20 33 22 22 0 0 0 0 0A18 18 0 0 1 40 10z" fill="#e2c26a" opacity=".5"/></symbol>
+<symbol id="cloudB" viewBox="0 0 64 64"><ellipse cx="33" cy="52" rx="22" ry="3" fill="#000" opacity=".12"/><path d="M18 48h30a11 11 0 0 0 1.5-21.9A15 15 0 0 0 20.6 28 10 10 0 0 0 18 48z" fill="url(#gCloud)" stroke="#b6c3d4" stroke-width="1.5"/></symbol>
+<symbol id="cloudD" viewBox="0 0 64 64"><path d="M18 44h30a11 11 0 0 0 1.5-21.9A15 15 0 0 0 20.6 24 10 10 0 0 0 18 44z" fill="url(#gDark)"/></symbol>
+<symbol id="i-sun" viewBox="0 0 64 64"><use href="#sunB"/></symbol>
+<symbol id="i-moon" viewBox="0 0 64 64"><use href="#moonB" x="2" y="2" width="60" height="60"/></symbol>
+<symbol id="i-pday" viewBox="0 0 64 64"><use href="#sunB" x="-6" y="-8" width="50" height="50"/><use href="#cloudB" x="6" y="6" width="58" height="58"/></symbol>
+<symbol id="i-pnight" viewBox="0 0 64 64"><use href="#moonB" x="-2" y="-6" width="44" height="44"/><use href="#cloudB" x="6" y="6" width="58" height="58"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 64 64"><use href="#cloudD" x="-8" y="-6" width="52" height="52"/><use href="#cloudB" x="2" y="4" width="62" height="62"/></symbol>
+<symbol id="i-fog" viewBox="0 0 64 64"><use href="#cloudB" x="0" y="-8" width="64" height="64"/><g stroke="#9fb0c4" stroke-width="4" stroke-linecap="round"><path d="M12 50h40M18 58h30"/></g></symbol>
+<symbol id="i-drizzle" viewBox="0 0 64 64"><use href="#cloudB" x="0" y="-10" width="64" height="64"/><g fill="#2f80ed"><circle cx="22" cy="52" r="2.6"/><circle cx="34" cy="56" r="2.6"/><circle cx="46" cy="52" r="2.6"/></g></symbol>
+<symbol id="i-rain" viewBox="0 0 64 64"><use href="#cloudD" x="-4" y="-12" width="56" height="56"/><use href="#cloudB" x="2" y="-8" width="62" height="62"/><g stroke="#2f80ed" stroke-width="4" stroke-linecap="round"><path d="M22 48l-3 8M34 48l-3 8M46 48l-3 8"/></g></symbol>
+<symbol id="i-storm" viewBox="0 0 64 64"><use href="#cloudD" x="0" y="-10" width="64" height="64"/><path d="M34 38l-9 13h7l-4 11 12-15h-7l5-9z" fill="#ffc23a" stroke="#e59400" stroke-width="1"/></symbol>
+<symbol id="i-snow" viewBox="0 0 64 64"><use href="#cloudB" x="0" y="-10" width="64" height="64"/><g fill="#fff" stroke="#8fb3e0" stroke-width="1.5"><circle cx="22" cy="52" r="3.5"/><circle cx="34" cy="57" r="3.5"/><circle cx="46" cy="52" r="3.5"/></g></symbol>
+<symbol id="i-umb" viewBox="0 0 40 40"><path d="M20 6C10 6 4 13 4 20c2-2 4-2 6 0 2-2 6-2 8 0 1-1 3-1 4 0 2-2 6-2 8 0 2-2 4-2 6 0 0-7-6-14-16-14z" fill="#fff"/><path d="M20 20v11a3 3 0 0 1-6 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 40 40"><path d="M14 6l-9 5 3 8 4-2v17h16V17l4 2 3-8-9-5c-1 3-3 4-6 4s-5-1-6-4z" fill="#fff"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></symbol>
+<symbol id="i-ref" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="currentColor" opacity=".12"/><path d="M20 6l8 14h-5v14h-6V20h-5z" fill="currentColor"/></symbol>
+</defs>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><svg viewBox="0 0 64 64"><use href="#i-pday"/></svg><span data-i="app">晴雨表</span></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabFc" aria-selected="true" data-i="tabFc">預報</button>
+      <button class="tab" role="tab" id="tabMap" aria-selected="false" data-i="tabMap">地圖</button>
+    </div>
+    <button class="btn" id="locBtn" title="切換地點"><svg><use href="#i-pin"/></svg><span id="locName">臺北市</span></button>
+    <button class="btn" id="langBtn">EN</button>
+    <button class="btn" id="refBtn" aria-label="重新整理"><svg><use href="#i-ref"/></svg></button>
+  </div>
+</header>
+
+<main id="vFc">
+  <section class="hero">
+    <div class="wrap hgrid">
+      <div>
+        <div class="place"><span id="hPlace">臺北市</span><span class="sub" id="hUpd"></span></div>
+        <div class="now">
+          <svg id="hIcon" viewBox="0 0 64 64"><use href="#i-pday"/></svg>
+          <div>
+            <div class="big num" id="hTemp">--°</div>
+            <div class="cond" id="hCond" data-i="loading">載入中…</div>
+            <div class="sub num" id="hFeel"></div>
+          </div>
+        </div>
+      </div>
+      <div class="advice">
+        <div class="adv-row"><svg><use href="#i-umb"/></svg><div><div class="adv-h" id="aUmb">…</div><div class="adv-p" id="aUmbP"></div></div></div>
+        <div class="adv-row"><svg><use href="#i-shirt"/></svg><div><div class="adv-h" id="aCloth">…</div><div class="adv-p" id="aClothP"></div></div></div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="alerts" id="alerts"></div>
+    <div id="err"></div>
+
+    <section class="blk">
+      <h2 data-i="hrT">未來 48 小時</h2>
+      <p class="lead" id="hrLead"></p>
+      <div class="hrbox scroll" id="hrBox"><svg id="hr" height="250"></svg></div>
+      <div class="legend"><span style="--c:var(--rain)" data-i="lgRain">降雨機率 %</span><span style="--c:var(--temp)" data-i="lgTemp">氣溫 °C</span></div>
+    </section>
+
+    <section class="blk">
+      <h2 data-i="monT">季風與冷空氣</h2>
+      <p class="mon-sum" id="monSum"></p>
+      <div class="scroll"><div class="strip" id="monStrip"></div></div>
+      <p class="note" data-i="monNote">箭頭為風吹去的方向。東北季風看彭佳嶼外海、西南季風看澎湖外海的模式風向風速；冷空氣等級依臺北最低溫（≤14°C 大陸冷氣團、≤12°C 強烈大陸冷氣團、≤10°C 寒流）。此為 App 依模式資料自動推估，不是氣象署正式發布。東北季風時北部、東半部易有雨，中南部多晴但空氣品質常變差。</p>
+    </section>
+
+    <section class="blk">
+      <h2 data-i="dayT">14 天預報</h2>
+      <p class="lead" data-i="dayLead">第 8 天以後的預報僅供參考，越遠越不準。</p>
+      <div class="days" id="days"></div>
+    </section>
+
+    <footer>
+      <div id="foot"></div>
+    </footer>
+  </div>
+</main>
+
+<main id="vMap" hidden>
+  <div class="wrap">
+    <div class="mapbar" id="mapBar"></div>
+    <div class="mapbox"><iframe id="mapF" title="Windy map" loading="lazy" allowfullscreen></iframe></div>
+    <p class="note" data-i="mapNote">地圖由 Windy.com 提供（ECMWF 模式），可拖曳、縮放，下方時間軸可看未來動態。</p>
+  </div>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <div class="phead"><h3 id="shT" data-i="pick">選擇地點</h3><button class="x" id="shX" aria-label="關閉">×</button></div>
+    <div class="srch">
+      <input id="q" type="search" autocomplete="off" placeholder="搜尋縣市，或輸入英文地名（如 Tokyo）">
+      <button class="gps" id="gps" data-i="gps">使用目前位置</button>
+    </div>
+    <div id="res"></div>
+  </div>
+</div>
+
+<script>
+{
+const CITIES=[
+ ['北部','North',[['臺北市','Taipei',25.0375,121.5637],['新北市','New Taipei',25.0119,121.4637],['基隆市','Keelung',25.1283,121.7419],['桃園市','Taoyuan',24.9937,121.301],['新竹市','Hsinchu City',24.8039,120.9647],['新竹縣','Hsinchu County',24.8387,121.0177],['宜蘭縣','Yilan',24.757,121.7533]]],
+ ['中部','Central',[['苗栗縣','Miaoli',24.5602,120.8214],['臺中市','Taichung',24.1477,120.6736],['彰化縣','Changhua',24.0809,120.5387],['南投縣','Nantou',23.9096,120.6837],['雲林縣','Yunlin',23.7092,120.5434]]],
+ ['南部','South',[['嘉義市','Chiayi City',23.4801,120.4491],['嘉義縣','Chiayi County',23.4596,120.3328],['臺南市','Tainan',22.9997,120.227],['高雄市','Kaohsiung',22.6273,120.3014],['屏東縣','Pingtung',22.6727,120.488]]],
+ ['東部','East',[['花蓮縣','Hualien',23.9871,121.6015],['臺東縣','Taitung',22.7583,121.1444]]],
+ ['離島','Islands',[['澎湖縣','Penghu',23.5711,119.5793],['金門縣','Kinmen',24.4367,118.3186],['連江縣','Matsu',26.1605,119.9512],['綠島','Green Island',22.6614,121.4906],['蘭嶼','Orchid Island',22.0445,121.5476]]],
+ ['山區景點','Mountains & spots',[['陽明山','Yangmingshan',25.1557,121.5476],['合歡山','Hehuanshan',24.142,121.273],['阿里山','Alishan',23.51,120.805],['日月潭','Sun Moon Lake',23.865,120.916],['太平山','Taipingshan',24.4975,121.5333],['墾丁','Kenting',21.9483,120.7798]]]
+];
+const T={
+zh:{app:'晴雨表',tabFc:'預報',tabMap:'地圖',loading:'載入中…',hrT:'未來 48 小時',lgRain:'降雨機率 %',lgTemp:'氣溫 °C',monT:'季風與冷空氣',dayT:'14 天預報',dayLead:'第 8 天以後的預報僅供參考，越遠越不準。',pick:'選擇地點',gps:'使用目前位置',
+ monNote:'箭頭為風吹去的方向。東北季風看彭佳嶼外海、西南季風看澎湖外海的模式風向風速；冷空氣等級依臺北最低溫（≤14°C 大陸冷氣團、≤12°C 強烈大陸冷氣團、≤10°C 寒流）。此為 App 依模式資料自動推估，不是氣象署正式發布。東北季風時北部、東半部易有雨，中南部多晴但空氣品質常變差。',
+ mapNote:'地圖由 Windy.com 提供（ECMWF 模式），可拖曳、縮放，下方時間軸可看未來動態。',qph:'搜尋縣市，或輸入英文地名（如 Tokyo）',here:'目前位置',noRes:'找不到這個地點，試試英文名稱。',srchRes:'搜尋結果',
+ upd:'更新於',feels:'體感',hl:'高 {h}° / 低 {l}°',now:'現在',hum:'濕度',wind:'風',uv:'紫外線',aqi:'空氣品質',sun:'日出／日落',rainNow:'目前雨量',
+ u0:'今天不用帶傘',u1:'帶把折傘以防萬一',u2:'建議帶傘',u3:'一定要帶傘',
+ uP:'未來 12 小時最高降雨機率 {p}%',uStart:'，約 {h} 點開始可能下雨',uRainNow:'，現在就在下雨',
+ c:['羽絨衣、圍巾，注意保暖','厚外套或毛衣','外套','長袖加薄外套','短袖或薄長袖','短袖，注意防曬補水'],cP:'今天體感 {l}~{h}°C',cSwing:'，早晚溫差 {d}°C，洋蔥式穿法',
+ hrLead:'降雨機率最高在 {t}，約 {p}%。',hrLeadDry:'未來 48 小時降雨機率都不高。',
+ ne:'東北季風',sw:'西南季風',none:'無明顯季風',lv:['','弱','中','強'],
+ cold:['','大陸冷氣團','強烈大陸冷氣團','寒流'],tpe:'臺北低溫',
+ mNE:'目前受東北季風影響（強度{l}），北部、東北部較涼、易有短暫雨；中南部多為晴天，留意空氣品質。',
+ mSW:'目前受西南季風影響，中南部、山區較易有陣雨或午後雷雨。',mNone:'目前沒有明顯的季風影響。',
+ eStart:'{d}起東北季風開始影響。',eUp:'{d}起東北季風增強。',eDown:'{d}起東北季風減弱。',eEnd:'{d}起東北季風趨於減弱。',eSW:'{d}起西南季風影響。',eSWend:'{d}起西南季風減弱。',
+ eCold:'{d}臺北低溫約 {t}°C，達{c}等級。',eNoCold:'未來兩週臺北最低溫約 {t}°C，沒有明顯冷氣團。',
+ aCold:'{d} 臺北低溫 {t}°C，{c}',aRain:'{d} 雨量可能達 {m} 毫米（大雨等級）',aHeavy:'{d} 雨量可能達 {m} 毫米（豪雨等級）',aWind:'{d} 陣風可達 {b} 級',aUV:'今天紫外線 {u}，{l}',aHot:'{d} 高溫 {t}°C，注意中暑',aAQ:'空氣品質 {a}，{l}，敏感族群減少外出',
+ uvL:['低量','中量','高量','過量','危險級'],aqL:['良好','普通','對敏感族群不健康','對所有族群不健康','非常不健康','危害'],
+ wk:['週日','週一','週二','週三','週四','週五','週六'],today:'今天',tmr:'明天',bf:'{b} 級',
+ dirs:['北','東北','東','東南','南','西南','西','西北'],windS:'{d}風',
+ wc:{0:'晴',1:'晴時多雲',2:'多雲',3:'陰',45:'霧',48:'霧',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'凍雨',57:'凍雨',61:'小雨',63:'中雨',65:'大雨',66:'凍雨',67:'凍雨',71:'小雪',73:'中雪',75:'大雪',77:'霰',80:'短暫陣雨',81:'陣雨',82:'強陣雨',85:'陣雪',86:'陣雪',95:'雷雨',96:'雷雨伴冰雹',99:'雷雨伴冰雹'},
+ layers:[['rain','雨量'],['radar','雷達'],['wind','風'],['temp','氣溫'],['clouds','雲量'],['thunder','雷暴']],
+ err:'無法取得天氣資料，請確認網路連線。',retry:'重試',offline:'（離線資料）',
+ foot:'資料來源：Open-Meteo（整合 ECMWF、GFS、JMA、ICON 等數值模式，與 Windy 使用同類模式）、Open-Meteo 空氣品質（CAMS）。地圖：Windy.com。每 30 分鐘自動更新。'},
+en:{app:'Fair or Rain',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'Next 48 hours',lgRain:'Chance of rain %',lgTemp:'Temperature °C',monT:'Monsoon & cold air',dayT:'14-day forecast',dayLead:'Beyond day 7 the forecast is a rough guide only.',pick:'Choose a place',gps:'Use my location',
+ monNote:'Arrows point where the wind blows to. The NE monsoon is read from model winds off Pengjia Islet, the SW monsoon off Penghu; cold-air level uses the Taipei minimum (≤14°C continental cold air, ≤12°C strong, ≤10°C cold wave). Estimated by this app from model data, not an official CWA bulletin. During the NE monsoon the north and east get cool, showery weather; the west-central and south stay dry but air quality often drops.',
+ mapNote:'Map by Windy.com (ECMWF model). Drag and zoom; use the timeline at the bottom to see what is coming.',qph:'Search a city (e.g. Taichung, Tokyo)',here:'My location',noRes:'No place found.',srchRes:'Search results',
+ upd:'Updated',feels:'Feels like',hl:'H {h}° / L {l}°',now:'Now',hum:'Humidity',wind:'Wind',uv:'UV index',aqi:'Air quality',sun:'Sunrise / sunset',rainNow:'Rain now',
+ u0:'No umbrella needed',u1:'Take a small umbrella, just in case',u2:'Bring an umbrella',u3:'You will need an umbrella',
+ uP:'Highest chance of rain in the next 12 h: {p}%',uStart:', likely from about {h}:00',uRainNow:', and it is raining now',
+ c:['Down jacket and scarf','Heavy coat or sweater','A jacket','Long sleeves and a light jacket','T-shirt or light long sleeves','T-shirt; sunscreen and water'],cP:'Feels like {l}–{h}°C today',cSwing:'; {d}°C swing, dress in layers',
+ hrLead:'Rain is most likely at {t}, about {p}%.',hrLeadDry:'Little chance of rain in the next 48 hours.',
+ ne:'NE monsoon',sw:'SW monsoon',none:'No monsoon',lv:['','weak','moderate','strong'],
+ cold:['','Cold air mass','Strong cold air mass','Cold wave'],tpe:'Taipei low',
+ mNE:'The NE monsoon is in ({l}): cooler with passing showers in the north and northeast; the south is mostly sunny, watch the air quality.',
+ mSW:'The SW monsoon is in: showers and afternoon storms are more likely in the south and the mountains.',mNone:'No significant monsoon right now.',
+ eStart:'NE monsoon arrives from {d}.',eUp:'NE monsoon strengthens from {d}.',eDown:'NE monsoon weakens from {d}.',eEnd:'NE monsoon fades from {d}.',eSW:'SW monsoon from {d}.',eSWend:'SW monsoon eases from {d}.',
+ eCold:'{d}: Taipei low around {t}°C, {c} level.',eNoCold:'Taipei lows stay around {t}°C or above over the next two weeks; no notable cold air.',
+ aCold:'{d}: Taipei low {t}°C, {c}',aRain:'{d}: up to {m} mm of rain (heavy rain)',aHeavy:'{d}: up to {m} mm of rain (torrential)',aWind:'{d}: gusts to force {b}',aUV:'UV {u} today, {l}',aHot:'{d}: high of {t}°C, beware of heat',aAQ:'Air quality {a}, {l}',
+ uvL:['low','moderate','high','very high','extreme'],aqL:['good','moderate','unhealthy for sensitive groups','unhealthy','very unhealthy','hazardous'],
+ wk:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],today:'Today',tmr:'Tomorrow',bf:'F{b}',
+ dirs:['N','NE','E','SE','S','SW','W','NW'],windS:'{d}',
+ wc:{0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Storm with hail',99:'Storm with hail'},
+ layers:[['rain','Rain'],['radar','Radar'],['wind','Wind'],['temp','Temperature'],['clouds','Clouds'],['thunder','Thunder']],
+ err:'Could not load the weather. Check your connection.',retry:'Retry',offline:'(offline data)',
+ foot:'Data: Open-Meteo (blending ECMWF, GFS, JMA, ICON and other models, the same kind Windy uses) and Open-Meteo air quality (CAMS). Map: Windy.com. Refreshes every 30 minutes.'}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('qyb.lang','zh');
+let loc=store.get('qyb.loc',{zh:'臺北市',en:'Taipei',lat:25.0375,lon:121.5637});
+let data=null,layer='rain',view='fc';
+const t=k=>T[lang][k];
+const pname=()=>lang==='zh'?loc.zh:loc.en;
+
+const ICON=(c,day)=>{if(c<=1)return day?'i-sun':'i-moon';if(c===2)return day?'i-pday':'i-pnight';if(c===3)return'i-cloud';if(c===45||c===48)return'i-fog';if(c>=51&&c<=57)return'i-drizzle';if(c>=71&&c<=77||c===85||c===86)return'i-snow';if(c>=95)return'i-storm';return'i-rain'};
+const SKY=(c,day)=>{if(c>=95)return'sky-storm';if(!day)return'sky-night';if(c>=51)return'sky-rain';if(c>=3||c===45||c===48)return'sky-cloud';return'sky-day'};
+const bft=v=>[1,6,12,20,29,39,50,62,75,89,103,118].filter(x=>v>=x).length;
+const dirName=d=>t('dirs')[Math.round(((d%360)+360)%360/45)%8];
+const ymd=s=>{const [y,m,d]=s.slice(0,10).split('-').map(Number);return new Date(y,m-1,d)};
+const dlabel=(s,i)=>{const d=ymd(s);const md=(d.getMonth()+1)+'/'+d.getDate();if(i===0)return t('today');if(i===1)return t('tmr');return t('wk')[d.getDay()]};
+const md=s=>{const d=ymd(s);return(d.getMonth()+1)+'/'+d.getDate()};
+const mdw=s=>{const d=ymd(s);return lang==='zh'?`${d.getMonth()+1}/${d.getDate()}（${t('wk')[d.getDay()].slice(1)}）`:`${t('wk')[d.getDay()]} ${d.getMonth()+1}/${d.getDate()}`};
+const r0=v=>Math.round(v);
+
+function applyStatic(){
+  document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=T[lang][el.dataset.i];if(typeof v==='string')el.textContent=v});
+  document.title=t('app');
+  $('langBtn').textContent=lang==='zh'?'EN':'中文';
+  $('q').placeholder=t('qph');
+  $('locName').textContent=pname();
+  $('hPlace').textContent=pname();
+}
+
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
+async function load(){
+  const key='qyb.cache';
+  const c=store.get(key,null);
+  if(c&&c.lat===loc.lat&&c.lon===loc.lon&&!data){data=c;render(true)}
+  $('refBtn').classList.add('skel');
+  const F='https://api.open-meteo.com/v1/forecast';
+  const mainU=`${F}?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=14`;
+  const refU=`${F}?latitude=25.63,23.3,25.0375&longitude=122.07,119.3,121.5148&daily=wind_direction_10m_dominant,wind_speed_10m_max,temperature_2m_min&timezone=Asia%2FTaipei&forecast_days=14`;
+  const aqU=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${loc.lat}&longitude=${loc.lon}&current=us_aqi,pm2_5&timezone=auto`;
+  try{
+    const [m,r,a]=await Promise.all([getJSON(mainU),getJSON(refU),getJSON(aqU).catch(()=>null)]);
+    data={lat:loc.lat,lon:loc.lon,m,r,a,ts:Date.now()};
+    store.set(key,data);$('err').innerHTML='';render(false);
+  }catch(e){
+    $('err').innerHTML=`<div class="msg">${esc(t('err'))}<button id="retry">${esc(t('retry'))}</button></div>`;
+    $('retry').onclick=load;
+  }finally{$('refBtn').classList.remove('skel')}
+}
+
+function render(stale){
+  if(!data)return;
+  const {m,r,a}=data,cu=m.current,dy=m.daily,hr=m.hourly;
+  const day=cu.is_day===1;
+  document.body.className=SKY(cu.weather_code,day);
+  $('hIcon').innerHTML=`<use href="#${ICON(cu.weather_code,day)}"/>`;
+  $('hTemp').textContent=r0(cu.temperature_2m)+'°';
+  $('hCond').textContent=t('wc')[cu.weather_code]||'';
+  $('hFeel').textContent=`${t('feels')} ${r0(cu.apparent_temperature)}° · ${fmt(t('hl'),{h:r0(dy.temperature_2m_max[0]),l:r0(dy.temperature_2m_min[0])})}`;
+  const up=new Date(data.ts);
+  $('hUpd').textContent=`· ${t('upd')} ${String(up.getHours()).padStart(2,'0')}:${String(up.getMinutes()).padStart(2,'0')}${stale?' '+t('offline'):''}`;
+  // hourly index: last hour <= current time
+  let i0=0;for(let i=0;i<hr.time.length;i++){if(hr.time[i]<=cu.time)i0=i;else break}
+  // umbrella
+  let pmax=0,start=-1;for(let i=i0;i<Math.min(i0+12,hr.time.length);i++){const p=hr.precipitation_probability[i]??0;if(p>pmax)pmax=p;if(start<0&&p>=50)start=i}
+  const lvl=pmax>=70?3:pmax>=40?2:pmax>=20?1:0;
+  $('aUmb').textContent=t('u'+lvl);
+  let up2=fmt(t('uP'),{p:pmax});
+  if(cu.precipitation>0)up2+=t('uRainNow');else if(start>i0)up2+=fmt(t('uStart'),{h:Number(hr.time[start].slice(11,13))});
+  $('aUmbP').textContent=up2;
+  // clothing
+  const fl=dy.apparent_temperature_min[0],fh=dy.apparent_temperature_max[0],fn=cu.apparent_temperature;
+  const ref=Math.min(fn,(fl+fh)/2);
+  const ci=ref<8?0:ref<13?1:ref<18?2:ref<23?3:ref<28?4:5;
+  $('aCloth').textContent=t('c')[ci];
+  const sw=dy.temperature_2m_max[0]-dy.temperature_2m_min[0];
+  $('aClothP').textContent=fmt(t('cP'),{l:r0(fl),h:r0(fh)})+(sw>=8?fmt(t('cSwing'),{d:r0(sw)}):'');
+  // chips
+  const uv=dy.uv_index_max[0]??0,uvi=uv<3?0:uv<6?1:uv<8?2:uv<11?3:4;
+  const aqi=a&&a.current?a.current.us_aqi:null,aqi_i=aqi==null?-1:aqi<=50?0:aqi<=100?1:aqi<=150?2:aqi<=200?3:aqi<=300?4:5;
+  const chips=[
+    [t('wind'),`${fmt(t('windS'),{d:dirName(cu.wind_direction_10m)})} ${fmt(t('bf'),{b:bft(cu.wind_speed_10m)})}`,`${r0(cu.wind_speed_10m)} km/h`],
+    [t('hum'),`${cu.relative_humidity_2m}%`,cu.precipitation>0?`${t('rainNow')} ${cu.precipitation} mm`:''],
+    [t('uv'),`${Math.round(uv)}`,t('uvL')[uvi]],
+    [t('aqi'),aqi==null?'—':`${aqi}`,aqi==null?'':t('aqL')[aqi_i]],
+    [t('sun'),`${dy.sunrise[0].slice(11,16)} / ${dy.sunset[0].slice(11,16)}`,'']
+  ];
+  $('chips').innerHTML=chips.map(c=>`<div class="chip"><span>${esc(c[0])}</span><b class="num">${esc(c[1])}</b><i>${esc(c[2])}</i></div>`).join('');
+  // monsoon
+  const mon=monsoon(r);
+  // alerts
+  const al=[];
+  const colC={1:'#6a8cff',2:'#6a4fd6',3:'#9b2fd6'};
+  const fc=mon.find((x,i)=>i<7&&x.cold>0);
+  if(fc)al.push([colC[fc.cold],fmt(t('aCold'),{d:mdw(fc.date),t:r0(fc.tmin),c:t('cold')[fc.cold]})]);
+  for(let i=0;i<7;i++){const mm=dy.precipitation_sum[i]??0;if(mm>=200){al.push(['#c0392b',fmt(t('aHeavy'),{d:mdw(dy.time[i]),m:r0(mm)})]);break}if(mm>=80){al.push(['#e67e22',fmt(t('aRain'),{d:mdw(dy.time[i]),m:r0(mm)})]);break}}
+  for(let i=0;i<3;i++){const g=dy.wind_gusts_10m_max[i]??0;if(bft(g)>=8){al.push(['#16a085',fmt(t('aWind'),{d:mdw(dy.time[i]),b:bft(g)})]);break}}
+  for(let i=0;i<3;i++){if((dy.temperature_2m_max[i]??0)>=36){al.push(['#e74c3c',fmt(t('aHot'),{d:mdw(dy.time[i]),t:r0(dy.temperature_2m_max[i])})]);break}}
+  if(uvi>=3)al.push(['#8e44ad',fmt(t('aUV'),{u:Math.round(uv),l:t('uvL')[uvi]})]);
+  if(aqi_i>=2)al.push(['#e5383b',fmt(t('aAQ'),{a:aqi,l:t('aqL')[aqi_i]})]);
+  $('alerts').innerHTML=al.map(x=>`<div class="alert"><i class="dot" style="background:${x[0]}"></i>${esc(x[1])}</div>`).join('');
+  drawHourly(i0);
+  drawMonsoon(mon);
+  drawDays();
+  $('foot').textContent=t('foot');
+}
+
+function monsoon(r){
+  const pj=r[0].daily,ph=r[1].daily,tp=r[2].daily;
+  return pj.time.map((d,i)=>{
+    const dir=pj.wind_direction_10m_dominant[i],spd=pj.wind_speed_10m_max[i];
+    const sdir=ph.wind_direction_10m_dominant[i],sspd=ph.wind_speed_10m_max[i];
+    const mo=ymd(d).getMonth()+1;
+    let type='none',lv=0,wdir=dir;
+    const neDir=dir!=null&&(dir>=340||dir<=100);
+    if(neDir&&(mo>=9||mo<=5)){type='ne';lv=spd>=50?3:spd>=30?2:1}
+    else if(sdir!=null&&sdir>=180&&sdir<=270&&mo>=5&&mo<=9&&sspd>=20){type='sw';lv=sspd>=40?3:sspd>=30?2:1;wdir=sdir}
+    const tmin=tp.temperature_2m_min[i];
+    const cold=tmin==null?0:tmin<=10?3:tmin<=12?2:tmin<=14?1:0;
+    return {date:d,type,lv,dir:wdir,spd:type==='sw'?sspd:spd,tmin,cold};
+  });
+}
+function drawMonsoon(mon){
+  const s0=mon[0];
+  let txt=s0.type==='ne'?fmt(t('mNE'),{l:t('lv')[s0.lv]}):s0.type==='sw'?t('mSW'):t('mNone');
+  const ev=[];
+  for(let i=1;i<mon.length&&ev.length<2;i++){
+    const p=mon[i-1],c=mon[i];const d=mdw(c.date);
+    if(c.type==='ne'&&p.type!=='ne')ev.push(fmt(t('eStart'),{d}));
+    else if(c.type!=='ne'&&p.type==='ne')ev.push(fmt(t('eEnd'),{d}));
+    else if(c.type==='ne'&&c.lv>p.lv&&c.lv>=2)ev.push(fmt(t('eUp'),{d}));
+    else if(c.type==='ne'&&c.lv<p.lv&&p.lv>=2)ev.push(fmt(t('eDown'),{d}));
+    else if(c.type==='sw'&&p.type!=='sw')ev.push(fmt(t('eSW'),{d}));
+    else if(c.type!=='sw'&&p.type==='sw')ev.push(fmt(t('eSWend'),{d}));
+  }
+  let ci=mon.findIndex(x=>x.cold>0);
+  let coldTxt;
+  if(ci>=0){let best=ci;for(let i=ci;i<mon.length&&mon[i].cold>0;i++)if(mon[i].tmin<mon[best].tmin)best=i;coldTxt=fmt(t('eCold'),{d:mdw(mon[best].date),t:r0(mon[best].tmin),c:t('cold')[mon[best].cold]})}
+  else coldTxt=fmt(t('eNoCold'),{t:r0(Math.min(...mon.map(x=>x.tmin??99)))});
+  $('monSum').textContent=[txt,...ev,coldTxt].join(lang==='zh'?'':' ');
+  $('monStrip').innerHTML=mon.map((x,i)=>{
+    const col=x.type==='ne'?'var(--rain)':x.type==='sw'?'var(--sw)':'var(--mute)';
+    const lab=x.type==='ne'?t('ne'):x.type==='sw'?t('sw'):t('none');
+    const rot=((x.dir??0)+180)%360;
+    const dots=x.type==='none'?'':`<span class="lv" style="color:${col}">${[1,2,3].map(k=>`<i class="${k<=x.lv?'on':''}"></i>`).join('')}</span>`;
+    return `<div class="mday ${x.type}"><span class="d">${esc(i===0?t('today'):md(x.date))}</span><svg viewBox="0 0 40 40" style="color:${col}"><use href="#i-arrow" transform="rotate(${rot} 20 20)"/></svg><span class="t" style="color:${col}">${esc(lab)}</span>${dots}<span class="d num">${esc(t('tpe'))} ${r0(x.tmin)}°</span>${x.cold?`<span class="ctag">${esc(t('cold')[x.cold])}</span>`:''}</div>`;
+  }).join('');
+}
+
+function drawHourly(i0){
+  const hr=data.m.hourly,s=$('hr');
+  const n=Math.min(48,hr.time.length-i0),cw=46,L=12,W=n*cw+L*2,H=250;
+  const temps=[],probs=[];for(let k=0;k<n;k++){temps.push(hr.temperature_2m[i0+k]);probs.push(hr.precipitation_probability[i0+k]??0)}
+  const tmn=Math.min(...temps),tmx=Math.max(...temps),span=Math.max(4,tmx-tmn);
+  const ty=v=>110-(v-tmn)/span*52, bb=212, bh=64;
+  const x=k=>L+k*cw+cw/2;
+  s.setAttribute('width',W);s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let o='';
+  for(let k=0;k<n;k++){const hh=hr.time[i0+k].slice(11,13);if(hh==='00'&&k>0)o+=`<line x1="${L+k*cw}" x2="${L+k*cw}" y1="6" y2="${H-6}" stroke="var(--line)" stroke-width="1.5"/>`}
+  const pts=temps.map((v,k)=>`${x(k)},${ty(v)}`);
+  o+=`<path d="M${x(0)},${bb-bh-6} L${pts.join(' L')} L${x(n-1)},${bb-bh-6}Z" fill="url(#gTemp)"/>`;
+  o+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--temp)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  for(let k=0;k<n;k++){
+    const i=i0+k,p=probs[k],hh=hr.time[i].slice(11,13);
+    const h=Math.max(2,p/100*bh);
+    o+=`<rect x="${x(k)-13}" y="${bb-h}" width="26" height="${h}" rx="4" fill="var(--rain)" opacity="${p<20?.35:.9}"/>`;
+    if(p>=10)o+=`<text x="${x(k)}" y="${bb-h-5}" text-anchor="middle" fill="var(--rain)" font-weight="600">${p}</text>`;
+    if(k%2===0){
+      o+=`<use href="#${ICON(hr.weather_code[i],hr.is_day[i]===1)}" x="${x(k)-15}" y="6" width="30" height="30"/>`;
+      o+=`<text x="${x(k)}" y="${ty(temps[k])-9}" text-anchor="middle" fill="var(--ink)" font-weight="600" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${r0(temps[k])}°</text>`;
+      o+=`<circle cx="${x(k)}" cy="${ty(temps[k])}" r="3.5" fill="var(--bg)" stroke="var(--temp)" stroke-width="2.5"/>`;
+    }
+    const lab=k===0?t('now'):hh==='00'?md(hr.time[i]):hh;
+    o+=`<text x="${x(k)}" y="${H-14}" text-anchor="middle" fill="${k===0||hh==='00'?'var(--ink)':'var(--mute)'}" font-weight="${k===0||hh==='00'?700:400}">${esc(lab)}</text>`;
+  }
+  s.innerHTML=o;
+  const pm=Math.max(...probs);
+  if(pm>=30){const k=probs.indexOf(pm),tt=hr.time[i0+k];const d=ymd(tt),today=ymd(hr.time[i0]);const dd=(d-today)/864e5;
+    const when=(dd===0?t('today'):dd===1?t('tmr'):md(tt))+(lang==='zh'?' ':' ')+tt.slice(11,16);
+    $('hrLead').textContent=fmt(t('hrLead'),{t:when,p:pm});}
+  else $('hrLead').textContent=t('hrLeadDry');
+}
+
+function drawDays(){
+  const dy=data.m.daily,n=dy.time.length;
+  const lo=Math.min(...dy.temperature_2m_min),hi=Math.max(...dy.temperature_2m_max),sp=Math.max(1,hi-lo);
+  $('days').innerHTML=dy.time.map((d,i)=>{
+    const a=(dy.temperature_2m_min[i]-lo)/sp*100,b=(dy.temperature_2m_max[i]-lo)/sp*100;
+    const wd=ymd(d).getDay();
+    const mm=dy.precipitation_sum[i]??0;
+    return `<div class="drow${wd===0||wd===6?' wk':''}"><div class="dd"><b>${esc(dlabel(d,i))}</b><span class="num">${esc(md(d))}</span></div><svg viewBox="0 0 64 64" role="img" aria-label="${esc(t('wc')[dy.weather_code[i]]||'')}"><use href="#${ICON(dy.weather_code[i],true)}"/></svg><div class="rp num">${dy.precipitation_probability_max[i]??'—'}%<small>${mm>=0.1?mm.toFixed(mm<10?1:0)+' mm':esc(t('wc')[dy.weather_code[i]]||'')}</small></div><div class="rng num"><span class="lo">${r0(dy.temperature_2m_min[i])}°</span><div class="track"><i style="left:${a}%;right:${100-b}%"></i></div><span class="hi">${r0(dy.temperature_2m_max[i])}°</span></div><div class="wd">${esc(fmt(t('windS'),{d:dirName(dy.wind_direction_10m_dominant[i])}))} ${esc(fmt(t('bf'),{b:bft(dy.wind_speed_10m_max[i])}))}</div></div>`;
+  }).join('');
+}
+
+// map
+function drawMap(){
+  $('mapBar').innerHTML=t('layers').map(l=>`<button data-l="${l[0]}" aria-pressed="${l[0]===layer}">${esc(l[1])}</button>`).join('');
+  const u=`https://embed.windy.com/embed2.html?lat=${loc.lat}&lon=${loc.lon}&detailLat=${loc.lat}&detailLon=${loc.lon}&zoom=7&level=surface&overlay=${layer}&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1`;
+  if($('mapF').src!==u)$('mapF').src=u;
+}
+$('mapBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;layer=b.dataset.l;drawMap()});
+function setView(v){view=v;$('vFc').hidden=v!=='fc';$('vMap').hidden=v!=='map';$('tabFc').setAttribute('aria-selected',v==='fc');$('tabMap').setAttribute('aria-selected',v==='map');if(v==='map')drawMap();if(location.hash!=='#'+(v==='map'?'map':'forecast'))history.replaceState(null,'','#'+(v==='map'?'map':'forecast'))}
+$('tabFc').onclick=()=>setView('fc');$('tabMap').onclick=()=>setView('map');
+
+// location sheet
+function cityList(q){
+  const ql=q.trim().toLowerCase();
+  let h='';
+  for(const g of CITIES){
+    const items=g[2].filter(c=>!ql||c[0].includes(q.trim())||c[1].toLowerCase().includes(ql));
+    if(!items.length)continue;
+    h+=`<div class="grp">${esc(lang==='zh'?g[0]:g[1])}</div><div class="cities">`+items.map(c=>`<button data-c="${esc(JSON.stringify({zh:c[0],en:c[1],lat:c[2],lon:c[3]}))}" class="${c[2]===loc.lat&&c[3]===loc.lon?'cur':''}">${esc(lang==='zh'?c[0]:c[1])}</button>`).join('')+'</div>';
+  }
+  return h;
+}
+let geoT=0,geoSeq=0;
+function renderRes(){
+  const q=$('q').value;
+  let h=cityList(q);
+  $('res').innerHTML=h+'<div id="geo"></div>';
+  clearTimeout(geoT);
+  if(q.trim().length>=2&&!h){
+    geoT=setTimeout(async()=>{
+      const my=++geoSeq;
+      try{
+        const j=await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q.trim())}&count=8&language=${lang==='zh'?'zh':'en'}`);
+        if(my!==geoSeq||!$('geo'))return;
+        const rs=j.results||[];
+        $('geo').innerHTML=rs.length?`<div class="grp">${esc(t('srchRes'))}</div><div class="cities">`+rs.map(x=>{const nm=x.name,sub=[x.admin1,x.country].filter(Boolean).join(', ');return `<button data-c="${esc(JSON.stringify({zh:nm,en:nm,lat:x.latitude,lon:x.longitude}))}">${esc(nm)}<small>${esc(sub)}</small></button>`}).join('')+'</div>':`<p class="note">${esc(t('noRes'))}</p>`;
+      }catch(e){if($('geo'))$('geo').innerHTML=`<p class="note">${esc(t('err'))}</p>`}
+    },350);
+  }
+}
+function openSheet(){$('sheet').hidden=false;$('q').value='';renderRes();setTimeout(()=>$('q').focus(),50)}
+function closeSheet(){$('sheet').hidden=true}
+function setLoc(c){loc=c;store.set('qyb.loc',loc);data=null;closeSheet();applyStatic();load();if(view==='map')drawMap()}
+$('locBtn').onclick=openSheet;$('shX').onclick=closeSheet;
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet();const b=e.target.closest('button[data-c]');if(b)setLoc(JSON.parse(b.dataset.c))});
+$('q').addEventListener('input',renderRes);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
+$('gps').onclick=()=>{
+  if(!navigator.geolocation){$('res').innerHTML=`<p class="note">${esc(t('err'))}</p>`;return}
+  navigator.geolocation.getCurrentPosition(p=>{
+    const lat=+p.coords.latitude.toFixed(4),lon=+p.coords.longitude.toFixed(4);
+    let best=null,bd=1e9;for(const g of CITIES)for(const c of g[2]){const d=(c[2]-lat)**2+(c[3]-lon)**2;if(d<bd){bd=d;best=c}}
+    const near=best&&bd<0.04;
+    setLoc({zh:near?best[0]+'（'+t('here')+'）':T.zh.here,en:near?best[1]+' ('+T.en.here+')':T.en.here,lat,lon});
+  },err=>{$('res').insertAdjacentHTML('afterbegin',`<p class="note">${esc(err.message)}</p>`)},{timeout:10000,maximumAge:600000});
+};
+$('langBtn').onclick=()=>{lang=lang==='zh'?'en':'zh';store.set('qyb.lang',lang);applyStatic();render(false);if(view==='map')drawMap();if(!$('sheet').hidden)renderRes()};
+$('refBtn').onclick=load;
+setInterval(load,30*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data&&Date.now()-data.ts>15*60*1000)load()});
+
+applyStatic();
+setView(location.hash==='#map'?'map':'fc');
+window.addEventListener('hashchange',()=>setView(location.hash==='#map'?'map':'fc'));
+load();
+}
+</script>
+</body>
+</html>

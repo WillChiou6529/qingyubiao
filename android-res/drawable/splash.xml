@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 啟動畫面：藍天底＋晴雨圖示（取代 Capacitor 預設圖） -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><color android:color="#1D6FD6"/></item>
+    <item><bitmap android:gravity="center" android:src="@drawable/splash_logo"/></item>
+</layer-list>

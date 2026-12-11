@@ -1,0 +1,8 @@
+{
+  "appId": "com.willchiou.qingyubiao",
+  "appName": "晴雨表",
+  "webDir": "www",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}
