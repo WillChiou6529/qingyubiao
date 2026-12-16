@@ -17,9 +17,9 @@ document.addEventListener('DOMContentLoaded',function(){window.__qybSwapped=1;do
 <meta name="theme-color" content="#1d6fd6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>晴雨表</title>
-<meta name="description" content="簡單好懂的天氣預報：降雨機率、48 小時逐時、14 天預報、東北季風/西南季風與冷氣團預報、空氣品質，以及 Windy 雨量風場地圖。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d6fd6'/%3E%3Ccircle cx='26' cy='26' r='10' fill='%23ffc23a'/%3E%3Cpath d='M20 50h26a9 9 0 0 0 1-18 13 13 0 0 0-25 3 8 8 0 0 0-2 15z' fill='%23fff'/%3E%3C/svg%3E">
+<title>騎士預報</title>
+<meta name="description" content="騎士預報：給重機騎士與出遊的天氣預報。輸入起點終點，依抵達時間看沿路各鄉鎮的降雨、氣溫、陣風與能見度；另有降雨機率、48 小時逐時、14 天預報、季風與冷氣團、空氣品質。">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +43,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffc2
 .bar{position:sticky;top:0;z-index:20;background:var(--sky1);color:#fff;padding-top:env(safe-area-inset-top,0px)}
 .bar .wrap{display:flex;align-items:center;gap:8px;min-height:56px;flex-wrap:wrap}
 .brand{font-weight:900;font-size:18px;margin-right:auto;display:flex;align-items:center;gap:8px}
-.brand svg{width:26px;height:26px}
+.brand img{width:28px;height:28px;border-radius:7px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .btn{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);font-size:15px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn:hover{background:rgba(255,255,255,.26)}
 .btn svg{width:18px;height:18px}
@@ -207,6 +207,11 @@ footer a{color:inherit}
 .best button.top small{color:#0f9d8f;font-weight:700}
 #rtMap{height:380px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;color:var(--mute);z-index:0}
 #rtMap.leaflet-container{background:#cfe2f3}
+.qloc{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.qloc::-webkit-scrollbar{display:none}
+.qloc button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;font-size:15px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.qloc button svg{width:16px;height:16px;fill:currentColor}
+.qloc button.more{background:#fff;color:#1d4f9a;border-color:#fff;font-weight:700}
 .twland{fill:#f1efe6;stroke:#a7a08f}
 @media(prefers-color-scheme:dark){#rtMap.leaflet-container{background:#16263a}.twland{fill:#2c3440;stroke:#5c6878}}
 #rtMapNote{margin:6px 2px 0}
@@ -256,7 +261,7 @@ footer a{color:inherit}
 <div class="ptr" id="ptr" aria-hidden="true"><svg><use href="#i-ref"/></svg></div>
 <header class="bar">
   <div class="wrap">
-    <div class="brand"><svg viewBox="0 0 64 64"><use href="#i-pday"/></svg><span data-i="app">晴雨表</span></div>
+    <div class="brand"><img src="icons/icon.svg" alt="" width="28" height="28"><span data-i="app">騎士預報</span></div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tabFc" aria-selected="true" data-i="tabFc">預報</button>
       <button class="tab" role="tab" id="tabRt" aria-selected="false" data-i="tabRt">路線</button>
@@ -270,6 +275,7 @@ footer a{color:inherit}
 
 <main id="vFc">
   <section class="hero">
+    <div class="wrap qloc" id="qloc"></div>
     <div class="wrap hgrid">
       <div>
         <div class="place"><span id="hPlace">臺北市</span><span class="sub" id="hUpd"></span></div>
@@ -407,10 +413,10 @@ const CITIES=[
  ['南部','South',[['嘉義市','Chiayi City',23.4801,120.4491],['嘉義縣','Chiayi County',23.4596,120.3328],['臺南市','Tainan',22.9997,120.227],['高雄市','Kaohsiung',22.6273,120.3014],['屏東縣','Pingtung',22.6727,120.488]]],
  ['東部','East',[['花蓮縣','Hualien',23.9871,121.6015],['臺東縣','Taitung',22.7583,121.1444]]],
  ['離島','Islands',[['澎湖縣','Penghu',23.5711,119.5793],['金門縣','Kinmen',24.4367,118.3186],['連江縣','Matsu',26.1605,119.9512],['綠島','Green Island',22.6614,121.4906],['蘭嶼','Orchid Island',22.0445,121.5476]]],
- ['山區景點','Mountains & spots',[['陽明山','Yangmingshan',25.1557,121.5476],['合歡山','Hehuanshan',24.142,121.273],['阿里山','Alishan',23.51,120.805],['日月潭','Sun Moon Lake',23.865,120.916],['太平山','Taipingshan',24.4975,121.5333],['墾丁','Kenting',21.9483,120.7798]]]
+ ['山區景點','Mountains & spots',[['陽明山','Yangmingshan',25.1557,121.5476],['合歡山','Hehuanshan',24.142,121.273],['阿里山','Alishan',23.51,120.805],['日月潭','Sun Moon Lake',23.865,120.916],['太平山','Taipingshan',24.4975,121.5333],['墾丁','Kenting',21.9483,120.7798],['武嶺','Wuling',24.1372,121.2759],['清境農場','Cingjing Farm',24.0565,121.1622],['梨山','Lishan',24.2543,121.2497],['拉拉山','Lalashan',24.7186,121.4316],['杉林溪','Shanlinxi',23.635,120.79],['奧萬大','Aowanda',23.957,121.178],['太魯閣','Taroko',24.158,121.62],['石門水庫','Shimen Reservoir',24.811,121.244]]]
 ];
 const T={
-zh:{app:'晴雨表',tabFc:'預報',tabMap:'地圖',loading:'載入中…',hrT:'未來 48 小時',lgRain:'降雨機率 %',lgTemp:'氣溫 °C',monT:'季風與冷空氣',dayT:'14 天預報',dayLead:'第 8 天以後的預報僅供參考，越遠越不準。',pick:'選擇地點',gps:'使用目前位置',
+zh:{app:'騎士預報',tabFc:'預報',tabMap:'地圖',loading:'載入中…',hrT:'未來 48 小時',lgRain:'降雨機率 %',lgTemp:'氣溫 °C',monT:'季風與冷空氣',dayT:'14 天預報',dayLead:'第 8 天以後的預報僅供參考，越遠越不準。',pick:'選擇地點',gps:'使用目前位置',
  monNote:'箭頭為風吹去的方向。東北季風看彭佳嶼外海、西南季風看澎湖外海的模式風向風速；冷空氣等級依臺北最低溫（≤14°C 大陸冷氣團、≤12°C 強烈大陸冷氣團、≤10°C 寒流）。此為 App 依模式資料自動推估，不是氣象署正式發布。東北季風時北部、東半部易有雨，中南部多晴但空氣品質常變差。',
  mapNote:'地圖由 Windy.com 提供（ECMWF 模式），可拖曳、縮放，下方時間軸可看未來動態。',qph:'搜尋縣市，或輸入英文地名（如 Tokyo）',here:'目前位置',noRes:'找不到這個地點，試試英文名稱。',srchRes:'搜尋結果',
  upd:'更新於',feels:'體感',hl:'高 {h}° / 低 {l}°',now:'現在',hum:'濕度',wind:'風',uv:'紫外線',aqi:'空氣品質',sun:'日出／日落',rainNow:'目前雨量',
@@ -430,10 +436,10 @@ zh:{app:'晴雨表',tabFc:'預報',tabMap:'地圖',loading:'載入中…',hrT:'�
  dirs:['北','東北','東','東南','南','西南','西','西北'],windS:'{d}風',
  wc:{0:'晴',1:'晴時多雲',2:'多雲',3:'陰',45:'霧',48:'霧',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'凍雨',57:'凍雨',61:'小雨',63:'中雨',65:'大雨',66:'凍雨',67:'凍雨',71:'小雪',73:'中雪',75:'大雪',77:'霰',80:'短暫陣雨',81:'陣雨',82:'強陣雨',85:'陣雪',86:'陣雪',95:'雷雨',96:'雷雨伴冰雹',99:'雷雨伴冰雹'},
  layers:[['rain','雨量'],['radar','雷達'],['wind','風'],['temp','氣溫'],['clouds','雲量'],['thunder','雷暴']],
- err:'無法取得天氣資料，請確認網路連線。',retry:'重試',offline:'（離線資料）',offAgo:'目前離線，顯示 {h}前的資料',rtOffline:'目前沒有網路，連上網路後再查。',rtPlaceFail:'地名查詢暫時無法使用，請稍後再試，或從建議清單點選地點。',rtWxFail:'天氣資料暫時抓不到，先顯示路線；稍後再按一次查詢。',wDarkAt:'{h} 起在{n}一帶天就黑了，開大燈、穿反光衣物',rtAsOf:'預報更新於 {h}',
- tabRt:'路線',rtAph:'從哪裡出發？例如 台北車站',rtVph:'中途經過（可不填）',rtBph:'要去哪裡？例如 武嶺',rtVia:'＋中途點',rtDep:'出發',rtPace:'節奏',rtP1:'悠閒',rtP2:'一般',rtP3:'快',rtNoHw:'避開國道（機車）',rtGo:'查路線天氣',rtSwap:'起終點對調',useGps:'使用目前位置',rtSearch:'搜尋「{q}」',rtNeed:'請輸入起點和終點。',rtFinding:'找地點中…',rtRouting:'規劃路線中…',rtWx:'抓沿路天氣中…',rtNotFound:'找不到「{q}」，換個寫法試試（例如加上縣市）。',rtFail:'路線服務暫時無法使用（網路或服務忙碌），請稍後再試，或先加一個中途點把路線拆短。',rtNoWx:'出發時間超出預報範圍（6 天內才有逐時預報）。',rtIntro:'輸入起點和終點，App 會算出沿路經過的鄉鎮，依你「抵達每個地方的時間」給降雨、氣溫、陣風與能見度預報。',rtTrips:'最近的路線',rg:['不用帶雨衣','帶雨衣備用','雨衣放身上，隨時準備穿','建議穿好雨衣再出發'],rtWorst:'全程最高降雨機率 {p}%，約 {h} 在{n}附近',rtDry:'全程降雨機率都在 {p}% 以下',rtDist:'距離',rtTime:'騎乘時間',rtArr:'抵達',rtMin:'最低溫',rtGust:'最大陣風',rtHM:'{h} 小時 {m} 分',rtChill:'時速 {v} 騎乘體感約 {t}°C',wCold:'{n}約 {t}°C，時速 {v} 騎乘體感約 {c}°C，穿防風外套、戴手套',wIce:'{n}低於 3°C，清晨路面可能結冰',wGust:'{n}陣風可達 {b} 級（{v} km/h），注意側風',wFog:'{n}能見度約 {v} 公尺，注意濃霧',wDark:'抵達時天已黑，開大燈、穿反光衣物',rtPass:'經過',rtAtKm:'約 {k} 公里處',rtSrc:'路線：{s}（{h}），時間為估計值；天氣：Open-Meteo；地名與地圖：© OpenStreetMap',rtHwY:'避開國道',rtHwN:'可走國道',mets:[['pp','降雨機率'],['mm','雨量'],['t','氣溫'],['wg','陣風'],['vis','能見度'],['ele','海拔']],rtBar:'柱狀圖',rtLine:'折線圖',rtChartT:'沿路天氣',rtBestT:'換個時間出發？',rtBestY:'改 {h} 出發，全程最高降雨機率可從 {a}% 降到 {b}%。點時間可直接套用。',rtBestN:'目前的出發時間就是前後 12 小時裡較好的選擇；點時間可比較其他時段。',rtListT:'沿路逐站',rtMapT:'路線地圖',rtKm:'{k} 公里',rtEle:'海拔 {e} m',rtGustS:'陣風',rtVisS:'能見度',rtTh7:'7 級風',rtThFog:'濃霧',chk:'檢查更新',locT:'切換地點',refresh:'重新整理',close:'關閉',ok:'知道了',recent:'最近使用',more:'更多搜尋結果',locating:'定位中…',gpsDenied:'沒有定位權限，請到手機設定允許「晴雨表」使用位置。',gpsTimeout:'定位逾時，請移到窗邊或戶外再試。',gpsErr:'無法取得目前位置。',updating:'更新中…',updFail:'更新失敗',mapLoading:'地圖載入中…',mapOffline:'地圖需要網路連線。',mapCached:'目前離線：只顯示之前看過的地圖區域，其他地方只有縣市輪廓。',webReady:'新版本 {v} 已下載，下次開啟自動套用',webApply:'立即套用',apkInstall:'下載完成，請在安裝畫面按「安裝」。',apkAgain:'重新開啟安裝畫面',apkPerm:'請在剛打開的設定頁開啟「允許安裝應用程式」，回來後再按一次「立即更新」。',ver:'版本 {v}',verDev:'開發版',upToDate:'已是最新版本',newWeb:'有新版本 {v}',newWebGo:'立即更新',newApk:'App 本體有新版 {v}',newApkGo:'前往更新',apkT:'App 有新版本',apkP:'新版 {v} 有改到 App 本體，需要安裝一次（資料會保留）。按「立即更新」會在 App 裡下載並開啟安裝畫面；第一次可能要允許「安裝不明應用程式」。',apkNow:'立即更新',apkLater:'稍後',apkDl:'下載中 {p}%',apkFail:'下載失敗：{e}。可稍後再試，或改用瀏覽器下載。',apkBrowser:'用瀏覽器下載',chkFail:'無法檢查更新，請確認網路。',
+ err:'無法取得天氣資料，請確認網路連線。',retry:'重試',offline:'（離線資料）',places:'鄉鎮與地名',qlocMore:'更換地區',offAgo:'目前離線，顯示 {h}前的資料',rtOffline:'目前沒有網路，連上網路後再查。',rtPlaceFail:'地名查詢暫時無法使用，請稍後再試，或從建議清單點選地點。',rtWxFail:'天氣資料暫時抓不到，先顯示路線；稍後再按一次查詢。',wDarkAt:'{h} 起在{n}一帶天就黑了，開大燈、穿反光衣物',rtAsOf:'預報更新於 {h}',
+ tabRt:'路線',rtAph:'從哪裡出發？例如 台北車站',rtVph:'中途經過（可不填）',rtBph:'要去哪裡？例如 武嶺',rtVia:'＋中途點',rtDep:'出發',rtPace:'節奏',rtP1:'悠閒',rtP2:'一般',rtP3:'快',rtNoHw:'避開國道（機車）',rtGo:'查路線天氣',rtSwap:'起終點對調',useGps:'使用目前位置',rtSearch:'搜尋「{q}」',rtNeed:'請輸入起點和終點。',rtFinding:'找地點中…',rtRouting:'規劃路線中…',rtWx:'抓沿路天氣中…',rtNotFound:'找不到「{q}」，換個寫法試試（例如加上縣市）。',rtFail:'路線服務暫時無法使用（網路或服務忙碌），請稍後再試，或先加一個中途點把路線拆短。',rtNoWx:'出發時間超出預報範圍（6 天內才有逐時預報）。',rtIntro:'輸入起點和終點，App 會算出沿路經過的鄉鎮，依你「抵達每個地方的時間」給降雨、氣溫、陣風與能見度預報。',rtTrips:'最近的路線',rg:['不用帶雨衣','帶雨衣備用','雨衣放身上，隨時準備穿','建議穿好雨衣再出發'],rtWorst:'全程最高降雨機率 {p}%，約 {h} 在{n}附近',rtDry:'全程降雨機率都在 {p}% 以下',rtDist:'距離',rtTime:'騎乘時間',rtArr:'抵達',rtMin:'最低溫',rtGust:'最大陣風',rtHM:'{h} 小時 {m} 分',rtChill:'時速 {v} 騎乘體感約 {t}°C',wCold:'{n}約 {t}°C，時速 {v} 騎乘體感約 {c}°C，穿防風外套、戴手套',wIce:'{n}低於 3°C，清晨路面可能結冰',wGust:'{n}陣風可達 {b} 級（{v} km/h），注意側風',wFog:'{n}能見度約 {v} 公尺，注意濃霧',wDark:'抵達時天已黑，開大燈、穿反光衣物',rtPass:'經過',rtAtKm:'約 {k} 公里處',rtSrc:'路線：{s}（{h}），時間為估計值；天氣：Open-Meteo；地名：GeoNames（CC BY 4.0）、© OpenStreetMap；地圖：© OpenStreetMap',rtHwY:'避開國道',rtHwN:'可走國道',mets:[['pp','降雨機率'],['mm','雨量'],['t','氣溫'],['wg','陣風'],['vis','能見度'],['ele','海拔']],rtBar:'柱狀圖',rtLine:'折線圖',rtChartT:'沿路天氣',rtBestT:'換個時間出發？',rtBestY:'改 {h} 出發，全程最高降雨機率可從 {a}% 降到 {b}%。點時間可直接套用。',rtBestN:'目前的出發時間就是前後 12 小時裡較好的選擇；點時間可比較其他時段。',rtListT:'沿路逐站',rtMapT:'路線地圖',rtKm:'{k} 公里',rtEle:'海拔 {e} m',rtGustS:'陣風',rtVisS:'能見度',rtTh7:'7 級風',rtThFog:'濃霧',chk:'檢查更新',locT:'切換地點',refresh:'重新整理',close:'關閉',ok:'知道了',recent:'最近使用',more:'更多搜尋結果',locating:'定位中…',gpsDenied:'沒有定位權限，請到手機設定允許「晴雨表」使用位置。',gpsTimeout:'定位逾時，請移到窗邊或戶外再試。',gpsErr:'無法取得目前位置。',updating:'更新中…',updFail:'更新失敗',mapLoading:'地圖載入中…',mapOffline:'地圖需要網路連線。',mapCached:'目前離線：只顯示之前看過的地圖區域，其他地方只有縣市輪廓。',webReady:'新版本 {v} 已下載，下次開啟自動套用',webApply:'立即套用',apkInstall:'下載完成，請在安裝畫面按「安裝」。',apkAgain:'重新開啟安裝畫面',apkPerm:'請在剛打開的設定頁開啟「允許安裝應用程式」，回來後再按一次「立即更新」。',ver:'版本 {v}',verDev:'開發版',upToDate:'已是最新版本',newWeb:'有新版本 {v}',newWebGo:'立即更新',newApk:'App 本體有新版 {v}',newApkGo:'前往更新',apkT:'App 有新版本',apkP:'新版 {v} 有改到 App 本體，需要安裝一次（資料會保留）。按「立即更新」會在 App 裡下載並開啟安裝畫面；第一次可能要允許「安裝不明應用程式」。',apkNow:'立即更新',apkLater:'稍後',apkDl:'下載中 {p}%',apkFail:'下載失敗：{e}。可稍後再試，或改用瀏覽器下載。',apkBrowser:'用瀏覽器下載',chkFail:'無法檢查更新，請確認網路。',
  foot:'資料來源：Open-Meteo（整合 ECMWF、GFS、JMA、ICON 等數值模式，與 Windy 使用同類模式）、Open-Meteo 空氣品質（CAMS）。地圖：Windy.com。每 30 分鐘自動更新。'},
-en:{app:'Fair or Rain',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'Next 48 hours',lgRain:'Chance of rain %',lgTemp:'Temperature °C',monT:'Monsoon & cold air',dayT:'14-day forecast',dayLead:'Beyond day 7 the forecast is a rough guide only.',pick:'Choose a place',gps:'Use my location',
+en:{app:'Rider Forecast',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'Next 48 hours',lgRain:'Chance of rain %',lgTemp:'Temperature °C',monT:'Monsoon & cold air',dayT:'14-day forecast',dayLead:'Beyond day 7 the forecast is a rough guide only.',pick:'Choose a place',gps:'Use my location',
  monNote:'Arrows point where the wind blows to. The NE monsoon is read from model winds off Pengjia Islet, the SW monsoon off Penghu; cold-air level uses the Taipei minimum (≤14°C continental cold air, ≤12°C strong, ≤10°C cold wave). Estimated by this app from model data, not an official CWA bulletin. During the NE monsoon the north and east get cool, showery weather; the west-central and south stay dry but air quality often drops.',
  mapNote:'Map by Windy.com (ECMWF model). Drag and zoom; use the timeline at the bottom to see what is coming.',qph:'Search a city (e.g. Taichung, Tokyo)',here:'My location',noRes:'No place found.',srchRes:'Search results',
  upd:'Updated',feels:'Feels like',hl:'H {h}° / L {l}°',now:'Now',hum:'Humidity',wind:'Wind',uv:'UV index',aqi:'Air quality',sun:'Sunrise / sunset',rainNow:'Rain now',
@@ -453,8 +459,8 @@ en:{app:'Fair or Rain',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'N
  dirs:['N','NE','E','SE','S','SW','W','NW'],windS:'{d}',
  wc:{0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Storm with hail',99:'Storm with hail'},
  layers:[['rain','Rain'],['radar','Radar'],['wind','Wind'],['temp','Temperature'],['clouds','Clouds'],['thunder','Thunder']],
- err:'Could not load the weather. Check your connection.',retry:'Retry',offline:'(offline data)',offAgo:'Offline: showing data from {h}ago',rtOffline:'No internet connection. Try again once you are online.',rtPlaceFail:'Place search is unavailable right now. Try again later, or pick a place from the suggestions.',rtWxFail:'Could not load the weather; showing the route only. Try again shortly.',wDarkAt:'Dark from {h} around {n}; use your headlight and wear reflective gear',rtAsOf:'Forecast as of {h}',
- tabRt:'Route',rtAph:'From, e.g. Taipei Main Station',rtVph:'Via (optional)',rtBph:'To, e.g. Wuling',rtVia:'+ Via',rtDep:'Depart',rtPace:'Pace',rtP1:'Relaxed',rtP2:'Normal',rtP3:'Brisk',rtNoHw:'Avoid freeways (motorcycle)',rtGo:'Check route weather',rtSwap:'Swap start and end',useGps:'Use my location',rtSearch:'Search “{q}”',rtNeed:'Enter a start and a destination.',rtFinding:'Finding places…',rtRouting:'Planning the route…',rtWx:'Getting weather along the way…',rtNotFound:'Could not find “{q}”. Try adding the city.',rtFail:'The routing service is unavailable (network or busy server). Try again later, or add a via point to split the trip.',rtNoWx:'Departure is beyond the hourly forecast (within 6 days).',rtIntro:'Enter a start and a destination. The app works out the towns along the way and forecasts rain, temperature, gusts and visibility for the time you reach each one.',rtTrips:'Recent routes',rg:['No rain gear needed','Pack rain gear just in case','Keep rain gear within reach','Put rain gear on before you set off'],rtWorst:'Highest chance of rain {p}%, around {h} near {n}',rtDry:'Chance of rain stays under {p}% all the way',rtDist:'Distance',rtTime:'Riding time',rtArr:'Arrive',rtMin:'Lowest',rtGust:'Max gust',rtHM:'{h} h {m} min',rtChill:'Feels {t}°C at {v} km/h',wCold:'{n}: about {t}°C, feels {c}°C at {v} km/h; wear a windproof jacket and gloves',wIce:'{n}: below 3°C, roads may ice early morning',wGust:'{n}: gusts to force {b} ({v} km/h), watch for crosswinds',wFog:'{n}: visibility about {v} m, fog',wDark:'You arrive after dark; use your headlight and wear reflective gear',rtPass:'Via',rtAtKm:'about km {k}',rtSrc:'Route: {s} ({h}), times are estimates; weather: Open-Meteo; places and map: © OpenStreetMap',rtHwY:'no freeways',rtHwN:'freeways allowed',mets:[['pp','Rain chance'],['mm','Rain'],['t','Temperature'],['wg','Gusts'],['vis','Visibility'],['ele','Elevation']],rtBar:'Bars',rtLine:'Line',rtChartT:'Weather along the route',rtBestT:'Leave at a different time?',rtBestY:'Leaving at {h} cuts the highest chance of rain from {a}% to {b}%. Tap a time to apply it.',rtBestN:'Your departure time is already one of the better ones in the next 12 hours; tap a time to compare.',rtListT:'Along the way',rtMapT:'Route map',rtKm:'{k} km',rtEle:'{e} m elevation',rtGustS:'Gusts',rtVisS:'Visibility',rtTh7:'Force 7',rtThFog:'Fog',chk:'Check for updates',locT:'Change place',refresh:'Refresh',close:'Close',ok:'OK',recent:'Recent',more:'More results',locating:'Locating…',gpsDenied:'Location permission is off. Allow it for this app in your phone settings.',gpsTimeout:'Location timed out. Try near a window or outdoors.',gpsErr:'Could not get your location.',updating:'Updating…',updFail:'update failed',mapLoading:'Loading map…',mapOffline:'The map needs an internet connection.',mapCached:'Offline: only map areas you viewed before are shown; elsewhere you see county outlines only.',webReady:'Version {v} downloaded; it applies next launch',webApply:'Apply now',apkInstall:'Downloaded. Tap Install on the installer screen.',apkAgain:'Open installer again',apkPerm:'Turn on “Allow from this source” in the settings page that just opened, then tap Update now again.',ver:'Version {v}',verDev:'dev build',upToDate:'You are up to date',newWeb:'New version {v} is ready',newWebGo:'Update now',newApk:'App update {v} available',newApkGo:'Update',apkT:'App update available',apkP:'Version {v} changes the app itself and needs one install (your settings stay). Tap Update now to download and open the installer; the first time you may need to allow installs from this app.',apkNow:'Update now',apkLater:'Later',apkDl:'Downloading {p}%',apkFail:'Download failed: {e}. Try again later or download in the browser.',apkBrowser:'Download in browser',chkFail:'Could not check for updates.',
+ err:'Could not load the weather. Check your connection.',retry:'Retry',offline:'(offline data)',places:'Towns & places',qlocMore:'Change area',offAgo:'Offline: showing data from {h}ago',rtOffline:'No internet connection. Try again once you are online.',rtPlaceFail:'Place search is unavailable right now. Try again later, or pick a place from the suggestions.',rtWxFail:'Could not load the weather; showing the route only. Try again shortly.',wDarkAt:'Dark from {h} around {n}; use your headlight and wear reflective gear',rtAsOf:'Forecast as of {h}',
+ tabRt:'Route',rtAph:'From, e.g. Taipei Main Station',rtVph:'Via (optional)',rtBph:'To, e.g. Wuling',rtVia:'+ Via',rtDep:'Depart',rtPace:'Pace',rtP1:'Relaxed',rtP2:'Normal',rtP3:'Brisk',rtNoHw:'Avoid freeways (motorcycle)',rtGo:'Check route weather',rtSwap:'Swap start and end',useGps:'Use my location',rtSearch:'Search “{q}”',rtNeed:'Enter a start and a destination.',rtFinding:'Finding places…',rtRouting:'Planning the route…',rtWx:'Getting weather along the way…',rtNotFound:'Could not find “{q}”. Try adding the city.',rtFail:'The routing service is unavailable (network or busy server). Try again later, or add a via point to split the trip.',rtNoWx:'Departure is beyond the hourly forecast (within 6 days).',rtIntro:'Enter a start and a destination. The app works out the towns along the way and forecasts rain, temperature, gusts and visibility for the time you reach each one.',rtTrips:'Recent routes',rg:['No rain gear needed','Pack rain gear just in case','Keep rain gear within reach','Put rain gear on before you set off'],rtWorst:'Highest chance of rain {p}%, around {h} near {n}',rtDry:'Chance of rain stays under {p}% all the way',rtDist:'Distance',rtTime:'Riding time',rtArr:'Arrive',rtMin:'Lowest',rtGust:'Max gust',rtHM:'{h} h {m} min',rtChill:'Feels {t}°C at {v} km/h',wCold:'{n}: about {t}°C, feels {c}°C at {v} km/h; wear a windproof jacket and gloves',wIce:'{n}: below 3°C, roads may ice early morning',wGust:'{n}: gusts to force {b} ({v} km/h), watch for crosswinds',wFog:'{n}: visibility about {v} m, fog',wDark:'You arrive after dark; use your headlight and wear reflective gear',rtPass:'Via',rtAtKm:'about km {k}',rtSrc:'Route: {s} ({h}), times are estimates; weather: Open-Meteo; places: GeoNames (CC BY 4.0), © OpenStreetMap; map: © OpenStreetMap',rtHwY:'no freeways',rtHwN:'freeways allowed',mets:[['pp','Rain chance'],['mm','Rain'],['t','Temperature'],['wg','Gusts'],['vis','Visibility'],['ele','Elevation']],rtBar:'Bars',rtLine:'Line',rtChartT:'Weather along the route',rtBestT:'Leave at a different time?',rtBestY:'Leaving at {h} cuts the highest chance of rain from {a}% to {b}%. Tap a time to apply it.',rtBestN:'Your departure time is already one of the better ones in the next 12 hours; tap a time to compare.',rtListT:'Along the way',rtMapT:'Route map',rtKm:'{k} km',rtEle:'{e} m elevation',rtGustS:'Gusts',rtVisS:'Visibility',rtTh7:'Force 7',rtThFog:'Fog',chk:'Check for updates',locT:'Change place',refresh:'Refresh',close:'Close',ok:'OK',recent:'Recent',more:'More results',locating:'Locating…',gpsDenied:'Location permission is off. Allow it for this app in your phone settings.',gpsTimeout:'Location timed out. Try near a window or outdoors.',gpsErr:'Could not get your location.',updating:'Updating…',updFail:'update failed',mapLoading:'Loading map…',mapOffline:'The map needs an internet connection.',mapCached:'Offline: only map areas you viewed before are shown; elsewhere you see county outlines only.',webReady:'Version {v} downloaded; it applies next launch',webApply:'Apply now',apkInstall:'Downloaded. Tap Install on the installer screen.',apkAgain:'Open installer again',apkPerm:'Turn on “Allow from this source” in the settings page that just opened, then tap Update now again.',ver:'Version {v}',verDev:'dev build',upToDate:'You are up to date',newWeb:'New version {v} is ready',newWebGo:'Update now',newApk:'App update {v} available',newApkGo:'Update',apkT:'App update available',apkP:'Version {v} changes the app itself and needs one install (your settings stay). Tap Update now to download and open the installer; the first time you may need to allow installs from this app.',apkNow:'Update now',apkLater:'Later',apkDl:'Downloading {p}%',apkFail:'Download failed: {e}. Try again later or download in the browser.',apkBrowser:'Download in browser',chkFail:'Could not check for updates.',
  foot:'Data: Open-Meteo (blending ECMWF, GFS, JMA, ICON and other models, the same kind Windy uses) and Open-Meteo air quality (CAMS). Map: Windy.com. Refreshes every 30 minutes.'}
 };
 function main(){
@@ -501,6 +507,7 @@ const mdw=s=>{const d=ymd(s);return lang==='zh'?`${d.getMonth()+1}/${d.getDate()
 const nowAt=off=>new Date(Date.now()+off*1000).toISOString().slice(0,16);
 
 function applyStatic(){
+  qlocRender();
   document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
   document.querySelectorAll('[data-i]').forEach(el=>{const v=T[lang][el.dataset.i];if(typeof v==='string')el.textContent=v});
   document.querySelectorAll('[data-al]').forEach(el=>{const v=T[lang][el.dataset.al];el.setAttribute('aria-label',v);el.title=v});
@@ -781,6 +788,12 @@ function renderRes(){
     if(!items.length)continue;hit+=items.length;
     h+=grp(lang==='zh'?g[0]:g[1])+items.map(c=>cityBtn({zh:c[0],en:c[1],lat:c[2],lon:c[3]})).join('')+'</div>';
   }
+  let ph=[];
+  if(q){
+    if(PL){ph=findPlaces(q,12).filter(p=>!CITIES.some(g=>g[2].some(c=>c[0]===p.n)));if(ph.length){hit+=ph.length;h+=grp(t('places'))+ph.map(p=>cityBtn({zh:p.n,en:p.en||p.n,lat:p.lat,lon:p.lon,sub:p.sub})).join('')+'</div><p class="note">GeoNames (CC BY 4.0)</p>'}}
+    else loadPlaces().then(()=>{if(!$('sheet').hidden&&$('q').value.trim())renderRes()},()=>{});
+  }
+  lastPH=ph;
   $('res').innerHTML=h+'<div id="geo"></div>';
   clearTimeout(geoT);geoSeq++;
   if(q.length>=2)geoT=setTimeout(()=>geo(q,hit),400);
@@ -792,13 +805,52 @@ async function geo(q,hit){
     const [a,b]=await Promise.all([getJSON(u(l1),8000),getJSON(u(l2),8000).catch(()=>({}))]);
     if(my!==geoSeq||!$('geo'))return;
     const other={};for(const x of b.results||[])other[x.id]=x.name;
-    const near=x=>CITIES.some(g=>g[2].some(c=>Math.abs(c[2]-x.latitude)<.05&&Math.abs(c[3]-x.longitude)<.05));
+    const near=x=>CITIES.some(g=>g[2].some(c=>Math.abs(c[2]-x.latitude)<.05&&Math.abs(c[3]-x.longitude)<.05))||lastPH.some(p=>Math.abs(p.lat-x.latitude)<.05&&Math.abs(p.lon-x.longitude)<.05);
     const rs=(a.results||[]).filter(x=>!near(x));
     if(rs.length)$('geo').innerHTML=grp(hit?t('more'):t('srchRes'))+rs.map(x=>{const nm=x.name,on=other[x.id]||nm;return cityBtn({zh:lang==='zh'?nm:on,en:lang==='zh'?on:nm,lat:+x.latitude.toFixed(3),lon:+x.longitude.toFixed(3),sub:[x.admin1,x.country].filter(Boolean).join(', ')})}).join('')+'</div>';
     else if(!hit)$('geo').innerHTML=`<p class="note">${esc(t('noRes'))}</p>`;
   }catch(e){if(my===geoSeq&&$('geo')&&!hit)$('geo').innerHTML=`<p class="note">${esc(t('err'))}</p>`}
 }
-function openSheet(){$('q').value='';$('gpsMsg').hidden=true;renderRes();openModal($('sheet'));setTimeout(()=>$('q').focus(),50)}
+// 預報頁上方：目前位置＋最近用過的地區，點一下就換；最後一顆開完整搜尋
+function qlocRender(){
+  const el=$('qloc');if(!el)return;
+  const r=recentList().filter(x=>!(x.lat===loc.lat&&x.lon===loc.lon)).slice(0,4);
+  el.innerHTML=(loc.gps?'':`<button type="button" data-q="gps"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg>${esc(T[lang].here)}</button>`)+r.map(c=>`<button type="button" data-c="${esc(JSON.stringify(c))}">${esc(lang==='zh'?c.zh:c.en)}</button>`).join('')+`<button type="button" data-q="more" class="more">${esc(t('qlocMore'))}</button>`;
+  el.scrollLeft=0;
+}
+$('qloc').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c)setLoc(JSON.parse(b.dataset.c));
+  else if(b.dataset.q==='gps'){openSheet();$('gps').click()}
+  else openSheet();
+});
+// ---- 離線地名表（vendor/places.json：全台鄉鎮市區、聚落、車站、山名；第一次搜尋才載入）----
+let PL=null,PLP=null,lastPH=[];
+function loadPlaces(){
+  if(PL)return Promise.resolve(PL);
+  if(PLP)return PLP;
+  const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+  // 舊版 APK 沒有內建檔：改從網頁版抓
+  PLP=get('vendor/places.json').catch(()=>get(PAGES+'vendor/places.json')).then(d=>{
+    const C=d.c,D=d.d,out=[];
+    for(const x of D)out.push({n:x[1],k:0,sub:C[x[0]],en:x[2],lat:x[3],lon:x[4]});
+    for(const x of d.p){const ds=D[x[2]];out.push({n:x[0],k:x[1],sub:ds?C[ds[0]]+ds[1]:'',en:x[5]||'',lat:x[3],lon:x[4]})}
+    return PL=out;
+  }).catch(e=>{PLP=null;throw e});
+  return PLP;
+}
+// 排序：完全相同 > 開頭相同 > 包含；同分時 鄉鎮 > 車站 > 聚落 > 山。「內湖」視同「內湖區」完全相同
+function findPlaces(q,max){
+  if(!PL||!q)return[];
+  const ql=q.toLowerCase(),r=[];
+  for(const p of PL){
+    let s=p.n===q||(p.k===0&&p.n.slice(0,-1)===q)?0:p.n.startsWith(q)?1:p.n.includes(q)?2:-1;
+    if(s<0&&p.en){const e=p.en.toLowerCase();s=e===ql?0:e.startsWith(ql)?1:-1}
+    if(s>=0)r.push({...p,s,sc:s*10+p.k+p.n.length*.01});
+  }
+  return r.sort((a,b)=>a.sc-b.sc).slice(0,max);
+}
+function openSheet(){loadPlaces().catch(()=>{});$('q').value='';$('gpsMsg').hidden=true;renderRes();openModal($('sheet'));setTimeout(()=>$('q').focus(),50)}
 function setLoc(c){
   loc={zh:c.zh,en:c.en,lat:+c.lat,lon:+c.lon};if(c.gps)loc.gps=true;
   store.set('qyb.loc',loc);if(!c.gps)addRecent(loc);closeModal($('sheet'));applyStatic();load();if(view==='map')drawMap();
@@ -1002,6 +1054,8 @@ async function rtResolve(k){
     const g=await here();return g?RT[k]={...st,...g,ts:Date.now()}:st;
   }
   const hit=cityHit(v);if(hit)return RT[k]=hit;
+  await loadPlaces().catch(()=>null);
+  const ex=findPlaces(norm(v),1)[0];if(ex&&ex.s===0)return RT[k]={text:v,name:ex.n,lat:ex.lat,lon:ex.lon};
   const r=await nomGet(nomURL(v));
   if(!r.length)return null;
   // 有好幾個同名地點時用第一個，並把輸入框改成實際用的地名
@@ -1017,15 +1071,18 @@ function rtSug(k){
   h+=rec.map(sbtn).join('');
   if(v){
     const cs=[];for(const g of CITIES)for(const c of g[2])if(c[0].includes(v)||c[1].toLowerCase().includes(vl))cs.push({text:lang==='zh'?c[0]:c[1],name:lang==='zh'?c[0]:c[1],lat:c[2],lon:c[3]});
-    h+=cs.slice(0,6).map(sbtn).join('')+`<button type="button" data-s="1" class="more">${esc(fmt(t('rtSearch'),{q:raw}))}</button>`;
+    h+=cs.slice(0,6).map(sbtn).join('');
+    if(PL){const used=new Set(cs.map(c=>c.name));h+=findPlaces(v,8).filter(p=>!used.has(p.n)).map(p=>sbtn({text:p.n,name:p.n,sub:p.sub,lat:p.lat,lon:p.lon})).join('')}
+    else loadPlaces().then(()=>{if(sugK===k&&document.activeElement===rtF[k])rtSug(k)},()=>{});
+    h+=`<button type="button" data-s="1" class="more">${esc(fmt(t('rtSearch'),{q:raw}))}</button>`;
   }
   const s=$('rtSug');rtF[k].closest('.rtrow').after(s);s.innerHTML=h;s.hidden=!h;
 }
 function rtPick(k,p){RT[k]={text:p.name,name:p.name,lat:+p.lat,lon:+p.lon,gps:!!p.gps,ts:p.ts||0};rtF[k].value=p.name;$('rtSug').hidden=true}
 for(const k of ['A','V','B']){
-  rtF[k].addEventListener('focus',()=>rtSug(k));
+  rtF[k].addEventListener('focus',()=>{loadPlaces().catch(()=>{});rtSug(k)});
   rtF[k].addEventListener('input',()=>{RT[k]=null;rtSug(k)});
-  rtF[k].addEventListener('keydown',e=>{if(e.key==='Enter'&&rtF[k].value.trim()&&!cityHit(rtF[k].value)){e.preventDefault();rtSearch(k)}});
+  rtF[k].addEventListener('keydown',e=>{if(e.key==='Enter'&&rtF[k].value.trim()&&!cityHit(rtF[k].value)&&!((findPlaces(norm(rtF[k].value),1)[0]||{}).s===0)){e.preventDefault();rtSearch(k)}});
 }
 async function rtSearch(k){
   const s=$('rtSug'),q=rtF[k].value.trim();if(!q)return;

@@ -1,6 +1,6 @@
 {
   "appId": "com.willchiou.qingyubiao",
-  "appName": "晴雨表",
+  "appName": "騎士預報",
   "webDir": "www",
   "android": {
     "adjustMarginsForEdgeToEdge": "force"
