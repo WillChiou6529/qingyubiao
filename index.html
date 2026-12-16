@@ -8,7 +8,7 @@
 if(window.__qybSwap)return;
 try{if(B.indexOf('__')===0)return;var ls=localStorage,h=ls.getItem('qyb.html'),b=+ls.getItem('qyb.htmlBuild');
 if(!h||!(b>+B))return;
-if(ls.getItem('qyb.bootOk')==='0'){ls.removeItem('qyb.html');ls.removeItem('qyb.htmlBuild');ls.setItem('qyb.bootOk','1');return}
+if(ls.getItem('qyb.bootOk')==='0'){ls.setItem('qyb.badBuild',String(b));ls.removeItem('qyb.html');ls.removeItem('qyb.htmlBuild');ls.setItem('qyb.bootOk','1');return}
 ls.setItem('qyb.bootOk','0');window.__qybSwap=1;document.documentElement.style.visibility='hidden';
 document.addEventListener('DOMContentLoaded',function(){window.__qybSwapped=1;document.open();document.write(h);document.close()});
 }catch(e){}})();
@@ -44,15 +44,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffc2
 .bar .wrap{display:flex;align-items:center;gap:8px;min-height:56px;flex-wrap:wrap}
 .brand{font-weight:900;font-size:18px;margin-right:auto;display:flex;align-items:center;gap:8px}
 .brand svg{width:26px;height:26px}
-.btn{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);font-size:15px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);font-size:15px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn:hover{background:rgba(255,255,255,.26)}
 .btn svg{width:18px;height:18px}
 .tabs{display:flex;gap:4px}
-.tab{min-height:40px;padding:6px 16px;border:0;border-radius:999px;background:transparent;font-size:15px;font-weight:700;opacity:.8}
+.tab{min-height:44px;padding:6px 16px;border:0;border-radius:999px;background:transparent;font-size:15px;font-weight:700;opacity:.8}
 .tab[aria-selected=true]{background:#fff;color:#0e1a2b;opacity:1}
 .hero{background:linear-gradient(180deg,var(--sky1),var(--sky2));color:#fff;padding:18px 0 26px}
-.sky-day{--sky1:#1d6fd6;--sky2:#4ba3f2}
-.sky-cloud{--sky1:#4f6c8c;--sky2:#7f9ab5}
+.sky-day{--sky1:#1d6fd6;--sky2:#3586dc}
+.sky-cloud{--sky1:#4f6c8c;--sky2:#66819d}
 .sky-rain{--sky1:#2f465f;--sky2:#557392}
 .sky-storm{--sky1:#262a45;--sky2:#4a4f74}
 .sky-night{--sky1:#0f1c3a;--sky2:#26395f}
@@ -67,11 +67,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffc2
 .adv-row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
 .adv-row svg{width:40px;height:40px}
 .adv-h{font-size:20px;font-weight:900;line-height:1.25}
-.adv-p{font-size:15px;opacity:.92}
+.adv-p{font-size:15px}
 .chips{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px}
 .chip{background:rgba(0,0,0,.14);border-radius:14px;padding:9px 12px}
 .chip b{display:block;font-size:19px;font-weight:600;line-height:1.25;white-space:nowrap}
-.chip span{font-size:13px;opacity:.85}
+.chip span{font-size:13px}
 .chip i{font-style:normal;font-size:13px;opacity:.9;white-space:nowrap}
 .alerts{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}
 .alert{display:flex;gap:8px;align-items:center;border-radius:12px;padding:8px 12px;background:var(--panel);font-size:15px;border:1px solid var(--line)}
@@ -115,7 +115,7 @@ footer a{color:inherit}
 .mapbar button[aria-pressed=true]{background:var(--rain);border-color:var(--rain);color:#fff}
 .mapbox{position:relative;height:calc(100vh - 190px);height:calc(100svh - 190px);min-height:380px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
 .mapbox iframe{width:100%;height:100%;border:0;display:block}
-.sheet{position:fixed;inset:0;z-index:50;background:rgba(5,12,25,.5);display:flex;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top,0px)) 12px 12px}
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:rgba(5,12,25,.5);display:flex;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top,0px)) 12px 12px}
 .sheet[hidden]{display:none}
 .panel{background:var(--bg);color:var(--ink);border-radius:20px;width:min(640px,100%);max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);overflow:auto;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .panel h3{margin:0;font-size:20px}
@@ -130,14 +130,14 @@ footer a{color:inherit}
 .cities button.cur{border-color:var(--rain);color:var(--rain);font-weight:700}
 .cities button small{display:block;font-size:13px;color:var(--mute)}
 .msg{padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-top:14px}
-.msg button{margin-left:8px;min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--rain);background:transparent;color:var(--rain)}
+.msg button{margin-left:8px;min-height:44px;padding:4px 14px;border-radius:999px;border:1px solid var(--rain);background:transparent;color:var(--rain)}
 .skel{opacity:.55}
 .upbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;width:min(560px,calc(100% - 24px));display:flex;gap:10px;align-items:center;justify-content:space-between;background:#0e1a2b;color:#fff;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:15px}
 .upbar[hidden]{display:none}
 .upbar button{min-height:44px;padding:6px 16px;border-radius:999px;border:0;background:#ffc23a;color:#0e1a2b;font-weight:700;white-space:nowrap}
 .upbar .x2{background:transparent;color:#fff;padding:6px 10px;font-size:20px}
 .ver{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.ver button{min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.ver button{min-height:44px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .upd-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
 .upd-acts button{min-height:46px;padding:8px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
 .upd-acts .pri{background:var(--rain);border-color:var(--rain);color:#fff;font-weight:700}
@@ -145,7 +145,7 @@ footer a{color:inherit}
 .prog i{display:block;height:100%;width:0;background:var(--rain);transition:width .2s}
 @media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.drow{grid-template-columns:4.4em 30px 5.4em minmax(0,1fr);gap:8px;padding:10px}.drow .wd{display:none}.drow svg{width:30px;height:30px}.brand span{display:none}}
 @media(max-width:420px){.rng{grid-template-columns:2.1em minmax(0,1fr) 2.1em;gap:5px}.btn{padding:6px 10px}.tab{padding:6px 12px}}
-.maplo{position:absolute;inset:0;display:grid;place-items:center;background:var(--panel);color:var(--mute);font-size:15px;text-align:center;padding:20px}
+.maplo{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;background:var(--panel);color:var(--mute);font-size:15px;text-align:center;padding:20px}
 .maplo[hidden]{display:none}
 .mapbox iframe{position:relative}
 .ptr{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translate(-50%,-130px);opacity:0;z-index:30;width:40px;height:40px;border-radius:50%;background:#fff;color:#1d6fd6;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
@@ -163,10 +163,10 @@ footer a{color:inherit}
 .dot.b{background:#e5383b}.dot.v{background:#7d8ca3;font-size:10px}
 .ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;font-size:18px}
 .rtopts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:4px}
-.chipbtn{min-height:40px;padding:6px 12px;border-radius:999px;border:1px dashed var(--mute);background:transparent;font-size:15px}
+.chipbtn{min-height:44px;padding:6px 12px;border-radius:999px;border:1px dashed var(--mute);background:transparent;font-size:15px}
 .fld{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
-.fld input,.fld select{min-height:40px;font-size:16px;font-family:inherit;padding:4px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.tog{display:flex;align-items:center;gap:6px;font-size:15px;min-height:40px}
+.fld input,.fld select{min-height:44px;font-size:16px;font-family:inherit;padding:4px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.tog{display:flex;align-items:center;gap:6px;font-size:15px;min-height:44px}
 .tog input{width:20px;height:20px;accent-color:#2f80ed}
 .go{margin-left:auto;min-height:46px;padding:8px 22px;border-radius:12px;border:0;background:#ff7a1a;color:#fff;font-weight:700;font-size:16px}
 .go[disabled]{opacity:.6}
@@ -177,7 +177,7 @@ footer a{color:inherit}
 .sug .more{color:var(--rain);font-weight:700}
 .sug .note{margin:4px 0}
 .trips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}
-.trips button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);color:#fff;font-size:14px;text-align:left}
+.trips button{min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);color:#fff;font-size:14px;text-align:left}
 .rtmsg{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.2);color:#fff;font-size:15px;max-width:780px}
 .rtintro{margin-top:20px;font-size:16px}
 .verdict{display:grid;gap:10px;padding:18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);margin-top:20px}
@@ -191,10 +191,10 @@ footer a{color:inherit}
 .pass{font-size:14px;color:var(--mute)}
 .chartbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:8px 0 10px}
 .mets{display:flex;flex-wrap:wrap;gap:6px}
-.mets button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+.mets button{min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px}
 .mets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.seg button{min-height:40px;padding:6px 14px;border:0;background:transparent;font-size:14px}
+.seg button{min-height:44px;padding:6px 14px;border:0;background:transparent;font-size:14px}
 .seg button[aria-pressed=true]{background:#2f80ed;color:#fff}
 #rtFig{border:1px solid var(--line);border-radius:16px;overflow-x:auto;overscroll-behavior-x:contain}
 #rtSvg{display:block}
@@ -425,8 +425,8 @@ zh:{app:'晴雨表',tabFc:'預報',tabMap:'地圖',loading:'載入中…',hrT:'�
  dirs:['北','東北','東','東南','南','西南','西','西北'],windS:'{d}風',
  wc:{0:'晴',1:'晴時多雲',2:'多雲',3:'陰',45:'霧',48:'霧',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'凍雨',57:'凍雨',61:'小雨',63:'中雨',65:'大雨',66:'凍雨',67:'凍雨',71:'小雪',73:'中雪',75:'大雪',77:'霰',80:'短暫陣雨',81:'陣雨',82:'強陣雨',85:'陣雪',86:'陣雪',95:'雷雨',96:'雷雨伴冰雹',99:'雷雨伴冰雹'},
  layers:[['rain','雨量'],['radar','雷達'],['wind','風'],['temp','氣溫'],['clouds','雲量'],['thunder','雷暴']],
- err:'無法取得天氣資料，請確認網路連線。',retry:'重試',offline:'（離線資料）',
- tabRt:'路線',rtAph:'從哪裡出發？例如 台北車站',rtVph:'中途經過（可不填）',rtBph:'要去哪裡？例如 武嶺',rtVia:'＋中途點',rtDep:'出發',rtPace:'節奏',rtP1:'悠閒',rtP2:'一般',rtP3:'快',rtNoHw:'避開國道（機車）',rtGo:'查路線天氣',rtSwap:'起終點對調',useGps:'使用目前位置',rtSearch:'搜尋「{q}」',rtNeed:'請輸入起點和終點。',rtFinding:'找地點中…',rtRouting:'規劃路線中…',rtWx:'抓沿路天氣中…',rtNotFound:'找不到「{q}」，換個寫法試試（例如加上縣市）。',rtFail:'路線服務暫時無法使用（網路或服務忙碌），請稍後再試，或先加一個中途點把路線拆短。',rtNoWx:'出發時間超出預報範圍（6 天內才有逐時預報）。',rtIntro:'輸入起點和終點，App 會算出沿路經過的鄉鎮，依你「抵達每個地方的時間」給降雨、氣溫、陣風與能見度預報。',rtTrips:'最近的路線',rg:['不用帶雨衣','帶雨衣備用','雨衣放身上，隨時準備穿','建議穿好雨衣再出發'],rtWorst:'全程最高降雨機率 {p}%，約 {h} 在{n}附近',rtDry:'全程降雨機率都在 {p}% 以下',rtDist:'距離',rtTime:'騎乘時間',rtArr:'抵達',rtMin:'最低溫',rtGust:'最大陣風',rtHM:'{h} 小時 {m} 分',rtChill:'時速 60 騎乘體感約 {t}°C',wCold:'{n}約 {t}°C，時速 60 騎乘體感約 {c}°C，穿防風外套、戴手套',wIce:'{n}低於 3°C，清晨路面可能結冰',wGust:'{n}陣風可達 {b} 級（{v} km/h），注意側風',wFog:'{n}能見度約 {v} 公尺，注意濃霧',wDark:'抵達時天已黑，開大燈、穿反光衣物',rtPass:'經過',rtAtKm:'約 {k} 公里處',rtSrc:'路線：{s}（{h}），時間為估計值；天氣：Open-Meteo；地名與地圖：© OpenStreetMap',rtHwY:'避開國道',rtHwN:'可走國道',mets:[['pp','降雨機率'],['mm','雨量'],['t','氣溫'],['wg','陣風'],['vis','能見度'],['ele','海拔']],rtBar:'柱狀圖',rtLine:'折線圖',rtChartT:'沿路天氣',rtBestT:'換個時間出發？',rtBestY:'改 {h} 出發，全程最高降雨機率可從 {a}% 降到 {b}%。點時間可直接套用。',rtBestN:'目前的出發時間就是前後 12 小時裡較好的選擇；點時間可比較其他時段。',rtListT:'沿路逐站',rtMapT:'路線地圖',rtKm:'{k} 公里',rtEle:'海拔 {e} m',rtGustS:'陣風',rtVisS:'能見度',rtTh7:'7 級風',rtThFog:'濃霧',chk:'檢查更新',locT:'切換地點',refresh:'重新整理',close:'關閉',ok:'知道了',recent:'最近使用',more:'更多搜尋結果',locating:'定位中…',gpsDenied:'沒有定位權限，請到手機設定允許「晴雨表」使用位置。',gpsTimeout:'定位逾時，請移到窗邊或戶外再試。',gpsErr:'無法取得目前位置。',updating:'更新中…',updFail:'更新失敗',mapLoading:'地圖載入中…',mapOffline:'地圖需要網路連線。',webReady:'新版本 {v} 已下載，下次開啟自動套用',webApply:'立即套用',apkInstall:'下載完成，請在安裝畫面按「安裝」。',apkAgain:'重新開啟安裝畫面',apkPerm:'請在剛打開的設定頁開啟「允許安裝應用程式」，回來後再按一次「立即更新」。',ver:'版本 {v}',verDev:'開發版',upToDate:'已是最新版本',newWeb:'有新版本 {v}',newWebGo:'立即更新',newApk:'App 本體有新版 {v}',newApkGo:'前往更新',apkT:'App 有新版本',apkP:'新版 {v} 有改到 App 本體，需要安裝一次（資料會保留）。按「立即更新」會在 App 裡下載並開啟安裝畫面；第一次可能要允許「安裝不明應用程式」。',apkNow:'立即更新',apkLater:'稍後',apkDl:'下載中 {p}%',apkFail:'下載失敗：{e}。可稍後再試，或改用瀏覽器下載。',apkBrowser:'用瀏覽器下載',chkFail:'無法檢查更新，請確認網路。',
+ err:'無法取得天氣資料，請確認網路連線。',retry:'重試',offline:'（離線資料）',offAgo:'目前離線，顯示 {h}前的資料',rtOffline:'目前沒有網路，連上網路後再查。',rtPlaceFail:'地名查詢暫時無法使用，請稍後再試，或從建議清單點選地點。',rtWxFail:'天氣資料暫時抓不到，先顯示路線；稍後再按一次查詢。',wDarkAt:'{h} 起在{n}一帶天就黑了，開大燈、穿反光衣物',rtAsOf:'預報更新於 {h}',
+ tabRt:'路線',rtAph:'從哪裡出發？例如 台北車站',rtVph:'中途經過（可不填）',rtBph:'要去哪裡？例如 武嶺',rtVia:'＋中途點',rtDep:'出發',rtPace:'節奏',rtP1:'悠閒',rtP2:'一般',rtP3:'快',rtNoHw:'避開國道（機車）',rtGo:'查路線天氣',rtSwap:'起終點對調',useGps:'使用目前位置',rtSearch:'搜尋「{q}」',rtNeed:'請輸入起點和終點。',rtFinding:'找地點中…',rtRouting:'規劃路線中…',rtWx:'抓沿路天氣中…',rtNotFound:'找不到「{q}」，換個寫法試試（例如加上縣市）。',rtFail:'路線服務暫時無法使用（網路或服務忙碌），請稍後再試，或先加一個中途點把路線拆短。',rtNoWx:'出發時間超出預報範圍（6 天內才有逐時預報）。',rtIntro:'輸入起點和終點，App 會算出沿路經過的鄉鎮，依你「抵達每個地方的時間」給降雨、氣溫、陣風與能見度預報。',rtTrips:'最近的路線',rg:['不用帶雨衣','帶雨衣備用','雨衣放身上，隨時準備穿','建議穿好雨衣再出發'],rtWorst:'全程最高降雨機率 {p}%，約 {h} 在{n}附近',rtDry:'全程降雨機率都在 {p}% 以下',rtDist:'距離',rtTime:'騎乘時間',rtArr:'抵達',rtMin:'最低溫',rtGust:'最大陣風',rtHM:'{h} 小時 {m} 分',rtChill:'時速 {v} 騎乘體感約 {t}°C',wCold:'{n}約 {t}°C，時速 {v} 騎乘體感約 {c}°C，穿防風外套、戴手套',wIce:'{n}低於 3°C，清晨路面可能結冰',wGust:'{n}陣風可達 {b} 級（{v} km/h），注意側風',wFog:'{n}能見度約 {v} 公尺，注意濃霧',wDark:'抵達時天已黑，開大燈、穿反光衣物',rtPass:'經過',rtAtKm:'約 {k} 公里處',rtSrc:'路線：{s}（{h}），時間為估計值；天氣：Open-Meteo；地名與地圖：© OpenStreetMap',rtHwY:'避開國道',rtHwN:'可走國道',mets:[['pp','降雨機率'],['mm','雨量'],['t','氣溫'],['wg','陣風'],['vis','能見度'],['ele','海拔']],rtBar:'柱狀圖',rtLine:'折線圖',rtChartT:'沿路天氣',rtBestT:'換個時間出發？',rtBestY:'改 {h} 出發，全程最高降雨機率可從 {a}% 降到 {b}%。點時間可直接套用。',rtBestN:'目前的出發時間就是前後 12 小時裡較好的選擇；點時間可比較其他時段。',rtListT:'沿路逐站',rtMapT:'路線地圖',rtKm:'{k} 公里',rtEle:'海拔 {e} m',rtGustS:'陣風',rtVisS:'能見度',rtTh7:'7 級風',rtThFog:'濃霧',chk:'檢查更新',locT:'切換地點',refresh:'重新整理',close:'關閉',ok:'知道了',recent:'最近使用',more:'更多搜尋結果',locating:'定位中…',gpsDenied:'沒有定位權限，請到手機設定允許「晴雨表」使用位置。',gpsTimeout:'定位逾時，請移到窗邊或戶外再試。',gpsErr:'無法取得目前位置。',updating:'更新中…',updFail:'更新失敗',mapLoading:'地圖載入中…',mapOffline:'地圖需要網路連線。',webReady:'新版本 {v} 已下載，下次開啟自動套用',webApply:'立即套用',apkInstall:'下載完成，請在安裝畫面按「安裝」。',apkAgain:'重新開啟安裝畫面',apkPerm:'請在剛打開的設定頁開啟「允許安裝應用程式」，回來後再按一次「立即更新」。',ver:'版本 {v}',verDev:'開發版',upToDate:'已是最新版本',newWeb:'有新版本 {v}',newWebGo:'立即更新',newApk:'App 本體有新版 {v}',newApkGo:'前往更新',apkT:'App 有新版本',apkP:'新版 {v} 有改到 App 本體，需要安裝一次（資料會保留）。按「立即更新」會在 App 裡下載並開啟安裝畫面；第一次可能要允許「安裝不明應用程式」。',apkNow:'立即更新',apkLater:'稍後',apkDl:'下載中 {p}%',apkFail:'下載失敗：{e}。可稍後再試，或改用瀏覽器下載。',apkBrowser:'用瀏覽器下載',chkFail:'無法檢查更新，請確認網路。',
  foot:'資料來源：Open-Meteo（整合 ECMWF、GFS、JMA、ICON 等數值模式，與 Windy 使用同類模式）、Open-Meteo 空氣品質（CAMS）。地圖：Windy.com。每 30 分鐘自動更新。'},
 en:{app:'Fair or Rain',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'Next 48 hours',lgRain:'Chance of rain %',lgTemp:'Temperature °C',monT:'Monsoon & cold air',dayT:'14-day forecast',dayLead:'Beyond day 7 the forecast is a rough guide only.',pick:'Choose a place',gps:'Use my location',
  monNote:'Arrows point where the wind blows to. The NE monsoon is read from model winds off Pengjia Islet, the SW monsoon off Penghu; cold-air level uses the Taipei minimum (≤14°C continental cold air, ≤12°C strong, ≤10°C cold wave). Estimated by this app from model data, not an official CWA bulletin. During the NE monsoon the north and east get cool, showery weather; the west-central and south stay dry but air quality often drops.',
@@ -448,8 +448,8 @@ en:{app:'Fair or Rain',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'N
  dirs:['N','NE','E','SE','S','SW','W','NW'],windS:'{d}',
  wc:{0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Storm with hail',99:'Storm with hail'},
  layers:[['rain','Rain'],['radar','Radar'],['wind','Wind'],['temp','Temperature'],['clouds','Clouds'],['thunder','Thunder']],
- err:'Could not load the weather. Check your connection.',retry:'Retry',offline:'(offline data)',
- tabRt:'Route',rtAph:'From, e.g. Taipei Main Station',rtVph:'Via (optional)',rtBph:'To, e.g. Wuling',rtVia:'+ Via',rtDep:'Depart',rtPace:'Pace',rtP1:'Relaxed',rtP2:'Normal',rtP3:'Brisk',rtNoHw:'Avoid freeways (motorcycle)',rtGo:'Check route weather',rtSwap:'Swap start and end',useGps:'Use my location',rtSearch:'Search “{q}”',rtNeed:'Enter a start and a destination.',rtFinding:'Finding places…',rtRouting:'Planning the route…',rtWx:'Getting weather along the way…',rtNotFound:'Could not find “{q}”. Try adding the city.',rtFail:'The routing service is unavailable (network or busy server). Try again later, or add a via point to split the trip.',rtNoWx:'Departure is beyond the hourly forecast (within 6 days).',rtIntro:'Enter a start and a destination. The app works out the towns along the way and forecasts rain, temperature, gusts and visibility for the time you reach each one.',rtTrips:'Recent routes',rg:['No rain gear needed','Pack rain gear just in case','Keep rain gear within reach','Put rain gear on before you set off'],rtWorst:'Highest chance of rain {p}%, around {h} near {n}',rtDry:'Chance of rain stays under {p}% all the way',rtDist:'Distance',rtTime:'Riding time',rtArr:'Arrive',rtMin:'Lowest',rtGust:'Max gust',rtHM:'{h} h {m} min',rtChill:'Feels {t}°C at 60 km/h',wCold:'{n}: about {t}°C, feels {c}°C at 60 km/h; wear a windproof jacket and gloves',wIce:'{n}: below 3°C, roads may ice early morning',wGust:'{n}: gusts to force {b} ({v} km/h), watch for crosswinds',wFog:'{n}: visibility about {v} m, fog',wDark:'You arrive after dark; use your headlight and wear reflective gear',rtPass:'Via',rtAtKm:'about km {k}',rtSrc:'Route: {s} ({h}), times are estimates; weather: Open-Meteo; places and map: © OpenStreetMap',rtHwY:'no freeways',rtHwN:'freeways allowed',mets:[['pp','Rain chance'],['mm','Rain'],['t','Temperature'],['wg','Gusts'],['vis','Visibility'],['ele','Elevation']],rtBar:'Bars',rtLine:'Line',rtChartT:'Weather along the route',rtBestT:'Leave at a different time?',rtBestY:'Leaving at {h} cuts the highest chance of rain from {a}% to {b}%. Tap a time to apply it.',rtBestN:'Your departure time is already one of the better ones in the next 12 hours; tap a time to compare.',rtListT:'Along the way',rtMapT:'Route map',rtKm:'{k} km',rtEle:'{e} m elevation',rtGustS:'Gusts',rtVisS:'Visibility',rtTh7:'Force 7',rtThFog:'Fog',chk:'Check for updates',locT:'Change place',refresh:'Refresh',close:'Close',ok:'OK',recent:'Recent',more:'More results',locating:'Locating…',gpsDenied:'Location permission is off. Allow it for this app in your phone settings.',gpsTimeout:'Location timed out. Try near a window or outdoors.',gpsErr:'Could not get your location.',updating:'Updating…',updFail:'update failed',mapLoading:'Loading map…',mapOffline:'The map needs an internet connection.',webReady:'Version {v} downloaded; it applies next launch',webApply:'Apply now',apkInstall:'Downloaded. Tap Install on the installer screen.',apkAgain:'Open installer again',apkPerm:'Turn on “Allow from this source” in the settings page that just opened, then tap Update now again.',ver:'Version {v}',verDev:'dev build',upToDate:'You are up to date',newWeb:'New version {v} is ready',newWebGo:'Update now',newApk:'App update {v} available',newApkGo:'Update',apkT:'App update available',apkP:'Version {v} changes the app itself and needs one install (your settings stay). Tap Update now to download and open the installer; the first time you may need to allow installs from this app.',apkNow:'Update now',apkLater:'Later',apkDl:'Downloading {p}%',apkFail:'Download failed: {e}. Try again later or download in the browser.',apkBrowser:'Download in browser',chkFail:'Could not check for updates.',
+ err:'Could not load the weather. Check your connection.',retry:'Retry',offline:'(offline data)',offAgo:'Offline: showing data from {h}ago',rtOffline:'No internet connection. Try again once you are online.',rtPlaceFail:'Place search is unavailable right now. Try again later, or pick a place from the suggestions.',rtWxFail:'Could not load the weather; showing the route only. Try again shortly.',wDarkAt:'Dark from {h} around {n}; use your headlight and wear reflective gear',rtAsOf:'Forecast as of {h}',
+ tabRt:'Route',rtAph:'From, e.g. Taipei Main Station',rtVph:'Via (optional)',rtBph:'To, e.g. Wuling',rtVia:'+ Via',rtDep:'Depart',rtPace:'Pace',rtP1:'Relaxed',rtP2:'Normal',rtP3:'Brisk',rtNoHw:'Avoid freeways (motorcycle)',rtGo:'Check route weather',rtSwap:'Swap start and end',useGps:'Use my location',rtSearch:'Search “{q}”',rtNeed:'Enter a start and a destination.',rtFinding:'Finding places…',rtRouting:'Planning the route…',rtWx:'Getting weather along the way…',rtNotFound:'Could not find “{q}”. Try adding the city.',rtFail:'The routing service is unavailable (network or busy server). Try again later, or add a via point to split the trip.',rtNoWx:'Departure is beyond the hourly forecast (within 6 days).',rtIntro:'Enter a start and a destination. The app works out the towns along the way and forecasts rain, temperature, gusts and visibility for the time you reach each one.',rtTrips:'Recent routes',rg:['No rain gear needed','Pack rain gear just in case','Keep rain gear within reach','Put rain gear on before you set off'],rtWorst:'Highest chance of rain {p}%, around {h} near {n}',rtDry:'Chance of rain stays under {p}% all the way',rtDist:'Distance',rtTime:'Riding time',rtArr:'Arrive',rtMin:'Lowest',rtGust:'Max gust',rtHM:'{h} h {m} min',rtChill:'Feels {t}°C at {v} km/h',wCold:'{n}: about {t}°C, feels {c}°C at {v} km/h; wear a windproof jacket and gloves',wIce:'{n}: below 3°C, roads may ice early morning',wGust:'{n}: gusts to force {b} ({v} km/h), watch for crosswinds',wFog:'{n}: visibility about {v} m, fog',wDark:'You arrive after dark; use your headlight and wear reflective gear',rtPass:'Via',rtAtKm:'about km {k}',rtSrc:'Route: {s} ({h}), times are estimates; weather: Open-Meteo; places and map: © OpenStreetMap',rtHwY:'no freeways',rtHwN:'freeways allowed',mets:[['pp','Rain chance'],['mm','Rain'],['t','Temperature'],['wg','Gusts'],['vis','Visibility'],['ele','Elevation']],rtBar:'Bars',rtLine:'Line',rtChartT:'Weather along the route',rtBestT:'Leave at a different time?',rtBestY:'Leaving at {h} cuts the highest chance of rain from {a}% to {b}%. Tap a time to apply it.',rtBestN:'Your departure time is already one of the better ones in the next 12 hours; tap a time to compare.',rtListT:'Along the way',rtMapT:'Route map',rtKm:'{k} km',rtEle:'{e} m elevation',rtGustS:'Gusts',rtVisS:'Visibility',rtTh7:'Force 7',rtThFog:'Fog',chk:'Check for updates',locT:'Change place',refresh:'Refresh',close:'Close',ok:'OK',recent:'Recent',more:'More results',locating:'Locating…',gpsDenied:'Location permission is off. Allow it for this app in your phone settings.',gpsTimeout:'Location timed out. Try near a window or outdoors.',gpsErr:'Could not get your location.',updating:'Updating…',updFail:'update failed',mapLoading:'Loading map…',mapOffline:'The map needs an internet connection.',webReady:'Version {v} downloaded; it applies next launch',webApply:'Apply now',apkInstall:'Downloaded. Tap Install on the installer screen.',apkAgain:'Open installer again',apkPerm:'Turn on “Allow from this source” in the settings page that just opened, then tap Update now again.',ver:'Version {v}',verDev:'dev build',upToDate:'You are up to date',newWeb:'New version {v} is ready',newWebGo:'Update now',newApk:'App update {v} available',newApkGo:'Update',apkT:'App update available',apkP:'Version {v} changes the app itself and needs one install (your settings stay). Tap Update now to download and open the installer; the first time you may need to allow installs from this app.',apkNow:'Update now',apkLater:'Later',apkDl:'Downloading {p}%',apkFail:'Download failed: {e}. Try again later or download in the browser.',apkBrowser:'Download in browser',chkFail:'Could not check for updates.',
  foot:'Data: Open-Meteo (blending ECMWF, GFS, JMA, ICON and other models, the same kind Windy uses) and Open-Meteo air quality (CAMS). Map: Windy.com. Refreshes every 30 minutes.'}
 };
 function main(){
@@ -532,30 +532,40 @@ function blank(){
 }
 async function load(retry){
   const my=++seq,L={...loc},key=L.lat+','+L.lon;
-  if(!data||data.key!==key){data=cacheGet(key);if(data)render();else blank()}
+  if(!data||data.key!==key){data=cacheGet(key);if(data){try{render()}catch(e){data=null;blank()}}else blank()}
   failed=false;setBusy(true);
   const F='https://api.open-meteo.com/v1/forecast';
   const mainU=`${F}?latitude=${L.lat}&longitude=${L.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,precipitation&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day&forecast_hours=60&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=14`;
   const refU=`${F}?latitude=25.63,23.3,25.0375&longitude=122.07,119.3,121.5148&daily=wind_direction_10m_dominant,wind_speed_10m_max,temperature_2m_min&timezone=Asia%2FTaipei&forecast_days=14`;
   const aqU=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${L.lat}&longitude=${L.lon}&current=us_aqi&timezone=auto`;
   try{
-    const [m,r,a]=await Promise.all([getJSON(mainU),inTW(L)?getJSON(refU).catch(()=>null):null,getJSON(aqU,8000).catch(()=>null)]);
+    const pr=inTW(L)?getJSON(refU).catch(()=>null):Promise.resolve(null),pa=getJSON(aqU,8000).catch(()=>null);
+    const m=await getJSON(mainU);
     if(my!==seq)return;
-    data={key,loc:L,m,r,a,ts:Date.now()};cacheSet(key,data);$('err').innerHTML='';
+    // 主預報一到就先畫，季風與空品（較慢）到了再補
+    const prev=data&&data.key===key?data:null;
+    data={key,loc:L,m,r:prev&&prev.r,a:prev&&prev.a,ts:Date.now()};$('err').innerHTML='';
+    try{render()}catch(e){}
+    const [r,a]=await Promise.all([pr,pa]);
+    if(my!==seq)return;
+    data.r=r||data.r;data.a=a||data.a;cacheSet(key,data);
   }catch(e){
     if(my!==seq)return;
     failed=true;
-    if(!data){$('err').innerHTML=`<div class="msg">${esc(t('err'))}<button id="retry">${esc(t('retry'))}</button></div>`;$('retry').onclick=()=>load()}
-    else if(!retry)setTimeout(()=>{if(my===seq)load(true)},5000);
-  }finally{if(my===seq){setBusy(false);render()}}
+    const ago=data?Date.now()-data.ts:0,agoS=ago<36e5?Math.max(1,Math.round(ago/6e4))+(lang==='zh'?' 分鐘':' min '):Math.round(ago/36e5)+(lang==='zh'?' 小時':' h ');
+    $('err').innerHTML=`<div class="msg">${esc(data?fmt(t('offAgo'),{h:agoS}):t('err'))}<button id="retry">${esc(t('retry'))}</button></div>`;$('retry').onclick=()=>load();
+    if(data&&!retry)setTimeout(()=>{if(my===seq)load(true)},5000);
+  }finally{if(my===seq){setBusy(false);try{render()}catch(e){}}}
 }
 
 function render(){
   updLine();
   if(!data)return;
-  const {m,a}=data,dy=m.daily,hr=m.hourly,cu=m.current,L=data.loc||loc;
+  const {m,a}=data,dy=m.daily,hr=m.hourly,L=data.loc||loc;
   const now=nowAt(m.utc_offset_seconds||0),today=now.slice(0,10),hh=now.slice(0,13);
   let i0=0;for(let i=0;i<hr.time.length;i++){if(hr.time[i].slice(0,13)<=hh)i0=i;else break}
+  // 快取超過 45 分鐘（例如離線開啟）：「現在」改用逐時預報的這個小時，不顯示過時的實況
+  const c0=m.current,cu=Date.now()-data.ts>45*6e4&&ok(hr.temperature_2m[i0])?{...c0,temperature_2m:hr.temperature_2m[i0],apparent_temperature:ok(c0.apparent_temperature)?hr.temperature_2m[i0]+(c0.apparent_temperature-c0.temperature_2m):null,weather_code:hr.weather_code[i0],is_day:hr.is_day[i0],precipitation:hr.precipitation[i0]||0}:c0;
   let di=dy.time.indexOf(today);if(di<0)di=0;
   const day=cu.is_day===1;
   document.body.className=SKY(cu.weather_code,day);
@@ -786,7 +796,7 @@ async function geo(q,hit){
 function openSheet(){$('q').value='';$('gpsMsg').hidden=true;renderRes();openModal($('sheet'));setTimeout(()=>$('q').focus(),50)}
 function setLoc(c){
   loc={zh:c.zh,en:c.en,lat:+c.lat,lon:+c.lon};if(c.gps)loc.gps=true;
-  store.set('qyb.loc',loc);addRecent(loc);closeModal($('sheet'));applyStatic();load();if(view==='map')drawMap();
+  store.set('qyb.loc',loc);if(!c.gps)addRecent(loc);closeModal($('sheet'));applyStatic();load();if(view==='map')drawMap();
 }
 $('locBtn').onclick=openSheet;$('shX').onclick=()=>closeModal($('sheet'));
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeModal($('sheet'));const b=e.target.closest('button[data-c]');if(b)setLoc(JSON.parse(b.dataset.c))});
@@ -830,9 +840,13 @@ $('upGo').onclick=()=>{$('upbar').hidden=true;barInfo&&barInfo.act&&barInfo.act(
 $('upX').onclick=()=>{$('upbar').hidden=true;if(barInfo&&barInfo.info)snooze(barInfo.info[0],barInfo.info[1])};
 async function prefetchWeb(v){
   if(+localStorage.getItem('qyb.htmlBuild')>=v.build)return true;
+  if(+localStorage.getItem('qyb.badBuild')>=v.build)return false;
   const h=await getText(PAGES+'index.html?v='+v.build);
   if(h.includes(`BUILD='${v.build}'`)&&h.includes('__qybApk')&&h.trim().endsWith('</html>')){
-    localStorage.setItem('qyb.html',h);localStorage.setItem('qyb.htmlBuild',String(v.build));return true;
+    const put=()=>{localStorage.setItem('qyb.html',h);localStorage.setItem('qyb.htmlBuild',String(v.build))};
+    // 手機空間滿了：先清天氣快取再試一次；還是不行就記下這版，不再每次重抓
+    try{put()}catch(e){try{localStorage.removeItem('qyb.htmlBuild');localStorage.removeItem(CK);put()}catch(e2){localStorage.removeItem('qyb.html');localStorage.setItem('qyb.badBuild',String(v.build));return false}}
+    return true;
   }
   return false;
 }
@@ -897,12 +911,20 @@ const hm=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes
 const mdMs=ms=>{const d=new Date(ms);return(d.getMonth()+1)+'/'+d.getDate()};
 const dayKey=ms=>{const d=new Date(ms);return d.getFullYear()*400+d.getMonth()*32+d.getDate()};
 const windChill=(T,V)=>13.12+0.6215*T-11.37*V**0.16+0.3965*T*V**0.16;
+const dtl=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+// 實際平均車速（km/h），算騎乘體感用
+const rtV=()=>{const r=RT.res;return r&&r.T>0?Math.round(Math.min(90,Math.max(20,r.s.D/(r.T/36e5)))):60};
+const chillOf=(T,V)=>Math.min(T,windChill(T,V));
+// Nominatim 全部請求排隊，間隔至少 1.1 秒（使用規範：每秒最多 1 次）
+let nomT=0;
+async function nomGet(u){const w=nomT-Date.now();nomT=Math.max(Date.now(),nomT)+1100;if(w>0)await new Promise(r=>setTimeout(r,w));return getJSON(u,10000)}
+const here=()=>new Promise(res=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>res({lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4)}),()=>res(null),{timeout:12000,maximumAge:120000}):res(null));
 const ppColor=p=>!ok(p)?'#9aa5b4':p>=70?'#1a4fa8':p>=40?'#2f80ed':p>=20?'#5aa0ef':'#8fbbf2';
 
 // ---- 路線服務：Valhalla（機車模式）→ BRouter →（可走國道時）OSRM ----
 async function routeValhalla(pts,noHw){
   const q={locations:pts.map((p,i)=>({lat:p.lat,lon:p.lon,type:i===0||i===pts.length-1?'break':'through'})),costing:'motorcycle',costing_options:{motorcycle:noHw?{use_highways:0}:{}},units:'kilometers',directions_type:'maneuvers'};
-  const j=await getJSON('https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(q)),20000);
+  const j=await getJSON('https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(q)),12000);
   const c=[],tm=[];let t0=0;
   for(const leg of j.trip.legs){
     const sh=decode6(leg.shape),seg=[0],add=new Array(sh.length).fill(0);
@@ -935,7 +957,7 @@ async function getRoute(pts,noHw){
   throw err||new Error('no route');
 }
 function sampleRoute(r){
-  const c=r.coords,d=cumDist(c),D=d[d.length-1],n=Math.max(3,Math.min(16,Math.round(D/15)+1)),out=[];
+  const c=r.coords,d=cumDist(c),D=d[d.length-1],n=Math.max(3,Math.min(20,Math.round(D/15)+1)),out=[];
   let j=0;
   for(let k=0;k<n;k++){
     const tg=D*k/(n-1);while(j<d.length-2&&d[j+1]<tg)j++;
@@ -946,7 +968,7 @@ function sampleRoute(r){
 }
 async function rtWeather(pts,t0,t1){
   const iso=ms=>new Date(ms).toISOString().slice(0,13)+':00';
-  const u=`https://api.open-meteo.com/v1/forecast?latitude=${pts.map(p=>p.lat.toFixed(3)).join(',')}&longitude=${pts.map(p=>p.lon.toFixed(3)).join(',')}&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,is_day,wind_speed_10m,wind_gusts_10m,visibility&timezone=GMT&start_hour=${iso(t0)}&end_hour=${iso(t1)}`;
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${pts.map(p=>p.lat.toFixed(3)).join(',')}&longitude=${pts.map(p=>p.lon.toFixed(3)).join(',')}&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,is_day,wind_gusts_10m,visibility&timezone=GMT&start_hour=${iso(t0)}&end_hour=${iso(t1)}`;
   const j=await getJSON(u,15000);return Array.isArray(j)?j:[j];
 }
 function atTime(w,ms){
@@ -969,11 +991,17 @@ function cityHit(v){
 async function rtResolve(k){
   const v=rtF[k].value.trim(),st=RT[k];
   if(!v)return null;
-  if(st&&st.text===v)return st;
+  if(st&&st.text===v){
+    // 「我的位置」超過 10 分鐘就重新定位（定位失敗才沿用舊座標）
+    if(!st.gps||Date.now()-(st.ts||0)<6e5)return st;
+    const g=await here();return g?RT[k]={...st,...g,ts:Date.now()}:st;
+  }
   const hit=cityHit(v);if(hit)return RT[k]=hit;
-  const r=await getJSON(nomURL(v),10000);
+  const r=await nomGet(nomURL(v));
   if(!r.length)return null;
-  return RT[k]={text:v,name:nomName(r[0]),lat:+r[0].lat,lon:+r[0].lon};
+  // 有好幾個同名地點時用第一個，並把輸入框改成實際用的地名
+  const nm=nomName(r[0]);rtF[k].value=nm;
+  return RT[k]={text:nm,name:nm,lat:+r[0].lat,lon:+r[0].lon};
 }
 const sbtn=p=>`<button type="button" data-p="${esc(JSON.stringify(p))}">${esc(p.name)}${p.sub?`<small>${esc(p.sub)}</small>`:''}</button>`;
 let sugK=null;
@@ -988,7 +1016,7 @@ function rtSug(k){
   }
   const s=$('rtSug');rtF[k].closest('.rtrow').after(s);s.innerHTML=h;s.hidden=!h;
 }
-function rtPick(k,p){RT[k]={text:p.name,name:p.name,lat:+p.lat,lon:+p.lon};rtF[k].value=p.name;$('rtSug').hidden=true}
+function rtPick(k,p){RT[k]={text:p.name,name:p.name,lat:+p.lat,lon:+p.lon,gps:!!p.gps,ts:p.ts||0};rtF[k].value=p.name;$('rtSug').hidden=true}
 for(const k of ['A','V','B']){
   rtF[k].addEventListener('focus',()=>rtSug(k));
   rtF[k].addEventListener('input',()=>{RT[k]=null;rtSug(k)});
@@ -998,7 +1026,7 @@ async function rtSearch(k){
   const s=$('rtSug'),q=rtF[k].value.trim();if(!q)return;
   s.innerHTML=`<p class="note">${esc(t('rtFinding'))}</p>`;s.hidden=false;
   try{
-    const r=await getJSON(nomURL(q),10000);
+    const r=await nomGet(nomURL(q));
     s.innerHTML=r.length?r.map(x=>sbtn({text:q,name:nomName(x),sub:nomSub(x),lat:+x.lat,lon:+x.lon})).join(''):`<p class="note">${esc(fmt(t('rtNotFound'),{q}))}</p>`;
   }catch(e){s.innerHTML=`<p class="note">${esc(t('err'))}</p>`}
 }
@@ -1009,7 +1037,7 @@ $('rtSug').addEventListener('click',e=>{
   else if(b.dataset.s)rtSearch(sugK);
   else if(b.dataset.g){
     const k=sugK;b.disabled=true;b.textContent=t('locating');
-    navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>rtPick(k,{name:T[lang].here,lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4)}),err=>{b.textContent=err.code===1?t('gpsDenied'):t('gpsErr')},{timeout:12000,maximumAge:600000}):(b.textContent=t('gpsErr'));
+    navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>rtPick(k,{name:T[lang].here,lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4),gps:true,ts:Date.now()}),err=>{b.textContent=err.code===1?t('gpsDenied'):t('gpsErr')},{timeout:12000,maximumAge:600000}):(b.textContent=t('gpsErr'));
   }
 });
 document.addEventListener('click',e=>{if(!e.target.closest('#rtForm'))$('rtSug').hidden=true});
@@ -1018,17 +1046,17 @@ $('rtVX').onclick=()=>{RT.via=false;RT.V=null;rtF.V.value='';$('rtViaRow').hidde
 $('rtSwap').onclick=()=>{const a=rtF.A.value,sa=RT.A;rtF.A.value=rtF.B.value;RT.A=RT.B;rtF.B.value=a;RT.B=sa};
 function rtDepInit(force){
   const el=$('rtDep'),now=new Date(),mx=new Date(Date.now()+6*864e5);
-  const f=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const f=dtl;
   el.min=f(new Date(Date.now()-36e5));el.max=f(mx);
   if(force||!el.value||new Date(el.value)<new Date(Date.now()-36e5)){const d=new Date(Math.ceil(Date.now()/6e5)*6e5);el.value=f(d)}
 }
 const rtDepMs=()=>{const v=new Date($('rtDep').value).getTime();return isNaN(v)||v<Date.now()-36e5?Date.now():Math.min(v,Date.now()+6*864e5)};
 function saveTrip(pts,noHw){
   const P=store.get('qyb.rtPlaces',[]);
-  for(const p of pts){const i=P.findIndex(x=>x.name===p.name);if(i>=0)P.splice(i,1);P.unshift({name:p.name,lat:p.lat,lon:p.lon})}
+  for(const p of pts){if(p.gps)continue;const i=P.findIndex(x=>x.name===p.name);if(i>=0)P.splice(i,1);P.unshift({name:p.name,lat:p.lat,lon:p.lon})}
   store.set('qyb.rtPlaces',P.slice(0,8));
   const tr=store.get('qyb.trips',[]),key=pts.map(p=>p.name).join('>');
-  store.set('qyb.trips',[{pts:pts.map(p=>({name:p.name,lat:p.lat,lon:p.lon})),noHw},...tr.filter(x=>x.pts.map(p=>p.name).join('>')!==key)].slice(0,5));
+  store.set('qyb.trips',[{pts:pts.map(p=>p.gps?{name:p.name,lat:p.lat,lon:p.lon,gps:true}:{name:p.name,lat:p.lat,lon:p.lon}),noHw},...tr.filter(x=>x.pts.map(p=>p.name).join('>')!==key)].slice(0,5));
 }
 function rtTrips(){
   const tr=store.get('qyb.trips',[]);
@@ -1043,54 +1071,64 @@ $('rtTrips').addEventListener('click',e=>{
 
 // ---- 規劃 ----
 async function rtPlan(){
-  if(RT.busy)return;
+  // 規劃中再按（例如點了別的常用路線）：直接以新的為準，舊的結果作廢
   const my=++RT.seq;RT.busy=true;$('rtGo').disabled=true;$('rtSug').hidden=true;
-  const msg=s=>{$('rtMsg').innerHTML=s?`<div class="rtmsg">${esc(s)}</div>`:''};
+  const msg=s=>{if(my===RT.seq)$('rtMsg').innerHTML=s?`<div class="rtmsg">${esc(s)}</div>`:''};
+  let stage='place';
   try{
+    if(navigator.onLine===false){msg(t('rtOffline'));return}
     msg(t('rtFinding'));
     const keys=RT.via&&rtF.V.value.trim()?['A','V','B']:['A','B'],pts=[];
     for(const k of keys){
       if(!rtF[k].value.trim()){msg(t('rtNeed'));rtF[k].focus();return}
-      const p=await rtResolve(k);if(!p){msg(fmt(t('rtNotFound'),{q:rtF[k].value.trim()}));return}pts.push(p);
+      const p=await rtResolve(k);if(my!==RT.seq)return;
+      if(!p){msg(fmt(t('rtNotFound'),{q:rtF[k].value.trim()}));return}pts.push(p);
     }
-    msg(t('rtRouting'));
+    stage='route';msg(t('rtRouting'));
     const noHw=$('rtNoHw').checked,pace=+$('rtPace').value||1,route=await getRoute(pts,noHw);
     if(my!==RT.seq)return;
     const s=sampleRoute(route),dep=rtDepMs(),T=s.T*pace*1000;
-    msg(t('rtWx'));
+    $('rtDep').value=dtl(new Date(dep));
+    stage='wx';msg(t('rtWx'));
     const t0=Math.max(Date.now()-2*36e5,dep-2*36e5),t1=Math.min(dep+T+11*36e5,Date.now()+15*864e5);
-    const wx=await rtWeather(s.pts,t0,t1);
+    let wx=[],wxErr=false;try{wx=await rtWeather(s.pts,t0,t1)}catch(e){wxErr=true}
     if(my!==RT.seq)return;
+    stage='show';
     s.pts[0].name=pts[0].name;s.pts[s.pts.length-1].name=pts[pts.length-1].name;
-    RT.res={pts,coords:thin(route.coords,500),src:route.src,s,wx,dep,pace,noHw,T};
-    saveTrip(pts,noHw);rtTrips();msg('');
+    RT.res={pts,coords:thin(route.coords,500),src:route.src,s,wx,dep,pace,noHw,T,ts:Date.now()};
+    saveTrip(pts,noHw);rtTrips();msg(wxErr?t('rtWxFail'):'');
     $('rtOut').hidden=false;$('rtEmpty').hidden=true;
     rtRender();rtMap();rtLabels(my);
-  }catch(e){msg(t('rtFail'))}
+  }catch(e){msg(navigator.onLine===false?t('rtOffline'):stage==='place'?t('rtPlaceFail'):t('rtFail'))}
   finally{if(my===RT.seq){RT.busy=false;$('rtGo').disabled=false}}
 }
 $('rtForm').addEventListener('submit',e=>{e.preventDefault();rtPlan()});
 
 // 沿路地名：OpenStreetMap 反查到鄉鎮區（每秒最多 1 次，結果存起來下次不用再查）
 async function rtLabels(my){
-  const res=RT.res,pts=res.s.pts,cache=store.get('qyb.rgeo',{});
-  for(let i=1;i<pts.length-1;i++){
-    if(my!==RT.seq)return;
-    const p=pts[i],key=lang+':'+p.lat.toFixed(2)+','+p.lon.toFixed(2);
-    if(cache[key]){p.name=cache[key];continue}
-    try{
-      const j=await getJSON(`https://nominatim.openstreetmap.org/reverse?lat=${p.lat.toFixed(4)}&lon=${p.lon.toFixed(4)}&format=jsonv2&zoom=10&accept-language=${lang==='zh'?'zh-TW':'en'}`,10000);
-      const a=j.address||{};
-      const nm=lang==='zh'?((a.city||a.county||'')+(a.town||a.suburb||a.city_district||a.village||'')||a.state||j.name||''):[a.town||a.suburb||a.village,a.city||a.county].filter(Boolean).join(', ')||j.name||'';
-      if(nm){p.name=nm;cache[key]=nm}
-    }catch(e){}
-    if(my!==RT.seq)return;
-    rtRender(true);
-    await new Promise(r=>setTimeout(r,1100));
+  const res=RT.res,pts=res.s.pts,cache=store.get('qyb.rgeo',{}),kOf=p=>lang+':'+p.lat.toFixed(2)+','+p.lon.toFixed(2);
+  // 查過的先一次補上；沒查過的排隊查，每 3 個重畫一次；連續失敗 2 次（離線或被限流）就停
+  const todo=[];for(let i=1;i<pts.length-1;i++){const c=cache[kOf(pts[i])];if(c)pts[i].name=c;else todo.push(pts[i])}
+  if(todo.length<pts.length-2)rtRender(true);
+  let fail=0,got=0;
+  try{
+    for(const p of todo){
+      if(my!==RT.seq)return;
+      try{
+        const j=await nomGet(`https://nominatim.openstreetmap.org/reverse?lat=${p.lat.toFixed(4)}&lon=${p.lon.toFixed(4)}&format=jsonv2&zoom=10&accept-language=${lang==='zh'?'zh-TW':'en'}`);
+        const a=j.address||{};
+        const nm=lang==='zh'?((a.city||a.county||'')+(a.town||a.suburb||a.city_district||a.village||'')||a.state||j.name||''):[a.town||a.suburb||a.village,a.city||a.county].filter(Boolean).join(', ')||j.name||'';
+        if(nm){p.name=nm;cache[kOf(p)]=nm}
+        fail=0;
+      }catch(e){if(++fail>=2)break}
+      if(my!==RT.seq)return;
+      if(++got%3===0)rtRender(true);
+    }
+  }finally{
+    const ks=Object.keys(cache);if(ks.length>400)for(const k of ks.slice(0,ks.length-400))delete cache[k];
+    store.set('qyb.rgeo',cache);
+    if(my===RT.seq&&todo.length)rtRender(true);
   }
-  const ks=Object.keys(cache);if(ks.length>400)for(const k of ks.slice(0,ks.length-400))delete cache[k];
-  store.set('qyb.rgeo',cache);
-  if(my===RT.seq)rtRender(true);
 }
 
 // ---- 顯示 ----
@@ -1109,16 +1147,18 @@ function rtVerdict(rows,ws){
   const res=RT.res;
   if(!ws.length){$('rtVerdict').innerHTML=`<div class="vh">${esc(t('rtNoWx'))}</div>`;return}
   const by=(f,dir)=>ws.filter(r=>ok(f(r))).sort((a,b)=>dir*(f(b)-f(a)))[0];
-  const wp=by(r=>r.w.pp,1),mmSum=ws.reduce((s,r)=>s+(r.w.mm||0),0);
-  const p=wp?wp.w.pp:0,lvl=p>=70||mmSum>=3?3:p>=40?2:p>=20?1:0;
+  // 雨量看單站單小時最大值（加總會隨取樣點數變大，長途毛毛雨也會被當大雨）
+  const wp=by(r=>r.w.pp,1),mmMax=Math.max(0,...ws.map(r=>r.w.mm||0));
+  const p=wp?wp.w.pp:0,lvl=p>=70||mmMax>=2?3:p>=40||mmMax>=0.5?2:p>=20?1:0;
   const cold=by(r=>r.w.t,-1),gust=by(r=>r.w.wg,1),fog=by(r=>r.w.vis,-1),last=rows[rows.length-1];
   const H=Math.floor(res.T/36e5),M=Math.round(res.T%36e5/6e4);
   const warns=[];
-  if(cold&&cold.w.t<=18){const c=Math.round(windChill(cold.w.t,60));warns.push([cold.w.t<=10,fmt(t('wCold'),{n:ptName(cold),t:Math.round(cold.w.t),c})])}
+  const V=rtV();
+  if(cold&&cold.w.t<=18){const c=Math.round(chillOf(cold.w.t,V));warns.push([cold.w.t<=10,fmt(t('wCold'),{n:ptName(cold),t:Math.round(cold.w.t),c,v:V})])}
   if(cold&&cold.w.t<=3)warns.push([true,fmt(t('wIce'),{n:ptName(cold)})]);
   if(gust&&gust.w.wg>=39)warns.push([gust.w.wg>=50,fmt(t('wGust'),{n:ptName(gust),b:bft(gust.w.wg),v:Math.round(gust.w.wg)})]);
   if(fog&&fog.w.vis<2000)warns.push([fog.w.vis<1000,fmt(t('wFog'),{n:ptName(fog),v:Math.round(fog.w.vis/100)*100})]);
-  if(last.w&&!last.w.day)warns.push([false,t('wDark')]);
+  const dk=rows.find(r=>r.w&&!r.w.day);if(dk)warns.push([false,fmt(t('wDarkAt'),{h:hm(dk.eta),n:ptName(dk)})]);
   const names=[];for(const r of rows){const n=r.name;if(n&&names[names.length-1]!==n)names.push(n)}
   $('rtVerdict').innerHTML=`<div class="vh">${esc(t('rg')[lvl])}</div>
   <div>${esc(p>=20&&wp?fmt(t('rtWorst'),{p,h:hm(wp.eta),n:ptName(wp)}):fmt(t('rtDry'),{p:20}))}</div>
@@ -1131,15 +1171,16 @@ function rtVerdict(rows,ws){
   </div>
   ${warns.length?`<div class="warns">${warns.map(w=>`<span class="warn${w[0]?' r':''}">${esc(w[1])}</span>`).join('')}</div>`:''}
   <div class="pass">${esc(t('rtPass'))}：${esc(names.join(' → '))}</div>`;
-  $('rtSrc').textContent=fmt(t('rtSrc'),{s:res.src,h:res.noHw?t('rtHwY'):t('rtHwN')});
+  $('rtSrc').textContent=fmt(t('rtSrc'),{s:res.src,h:res.noHw?t('rtHwY'):t('rtHwN')})+' · '+fmt(t('rtAsOf'),{h:hm(res.ts)});
 }
 
 // 圖表：預設柱狀圖，可切折線圖；指標可切換
 function rtChart(){
   const s=$('rtSvg'),box=$('rtFig'),rows=RT.rows,n=rows.length,m=RT.metric;
   if(!n){s.innerHTML='';return}
-  $('rtMets').innerHTML=t('mets').map(x=>`<button type="button" data-m="${x[0]}" aria-pressed="${x[0]===m}">${esc(x[1])}</button>`).join('');
-  $('rtType').innerHTML=[['bar',t('rtBar')],['line',t('rtLine')]].map(x=>`<button type="button" data-c="${x[0]}" aria-pressed="${x[0]===RT.chart}">${esc(x[1])}</button>`).join('');
+  const sig=lang+m+RT.chart;
+  if(RT.btnSig!==sig){RT.btnSig=sig;$('rtMets').innerHTML=t('mets').map(x=>`<button type="button" data-m="${x[0]}" aria-pressed="${x[0]===m}">${esc(x[1])}</button>`).join('');
+  $('rtType').innerHTML=[['bar',t('rtBar')],['line',t('rtLine')]].map(x=>`<button type="button" data-c="${x[0]}" aria-pressed="${x[0]===RT.chart}">${esc(x[1])}</button>`).join('')}
   const val=r=>{const w=r.w;if(!w)return null;const v={pp:w.pp,mm:w.mm,t:w.t,wg:w.wg,vis:ok(w.vis)?w.vis/1000:null,ele:w.ele}[m];return ok(v)?v:null};
   const vs=rows.map(val),nv=nn(vs);
   const unit={pp:'%',mm:' mm',t:'°',wg:'',vis:' km',ele:' m'}[m];
@@ -1196,15 +1237,15 @@ function rtBest(){
 }
 $('rtBest').addEventListener('click',e=>{
   const b=e.target.closest('button[data-d]');if(!b||!RT.res)return;
-  RT.res.dep=+b.dataset.d;const d=new Date(RT.res.dep);
-  $('rtDep').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  rtRender();if(lmap)rtPins();
+  // 只換選中的時段，不重排（手指下的長條不會跳走）
+  RT.res.dep=+b.dataset.d;$('rtDep').value=dtl(new Date(RT.res.dep));
+  rtRender(true);for(const x of $('rtBest').children)x.classList.toggle('cur',x===b);
 });
 function rtList(rows){
-  const res=RT.res;
+  const res=RT.res,V=rtV();
   $('rtList').innerHTML=rows.map((r,i)=>{
     const w=r.w,ic=w?ICON(w.wc,w.day):'';
-    const chill=w&&ok(w.t)&&w.t<=18?`<br><span class="chill">${esc(fmt(t('rtChill'),{t:Math.round(windChill(w.t,60))}))}</span>`:'';
+    const chill=w&&ok(w.t)&&w.t<=18?`<br><span class="chill">${esc(fmt(t('rtChill'),{t:Math.round(chillOf(w.t,V)),v:V}))}</span>`:'';
     const meta=[fmt(t('rtKm'),{k:Math.round(r.km)}),w&&ok(w.ele)?fmt(t('rtEle'),{e:Math.round(w.ele)}):''].filter(Boolean).join(' · ');
     const wtxt=w?`<b>${fT(w.t)}</b> <span style="color:var(--rain);font-weight:600">${ok(w.pp)?w.pp+'%':'—'}</span>${w.mm>=0.1?' · '+w.mm.toFixed(1)+' mm':''}<br>${esc(t('rtGustS'))} ${ok(w.wg)?Math.round(w.wg):'—'} km/h${ok(w.vis)&&w.vis<2000?' · '+esc(t('rtVisS'))+' '+Math.round(w.vis)+' m':''}${chill}`:'—';
     return `<div class="tli"><div class="tlt num">${hm(r.eta)}${dayKey(r.eta)!==dayKey(Date.now())?`<small>${mdMs(r.eta)}</small>`:''}</div><div class="tln"><b><span class="no" style="background:${ppColor(w&&w.pp)}">${i+1}</span>${esc(ptName(r))}</b><small>${esc(meta)}</small></div><svg viewBox="0 0 64 64">${ic?`<use href="#${ic}"/>`:''}</svg><div class="tlw num">${wtxt}</div></div>`;
@@ -1234,12 +1275,12 @@ function rtPins(){
   const Lf=window.L;if(!Lf||!lmap)return;
   if(lpins)lpins.remove();
   lpins=Lf.layerGroup().addTo(lmap);
-  RT.rows.forEach((r,i)=>{const w=r.w;Lf.marker([r.lat,r.lon],{icon:Lf.divIcon({className:'rtpin',html:`<b style="background:${ppColor(w&&w.pp)}">${i+1}</b>`,iconSize:[26,26],iconAnchor:[13,13]})}).bindTooltip(`${hm(r.eta)} ${ptName(r)}${w?` · ${fT(w.t)} · ${ok(w.pp)?w.pp+'%':'—'}`:''}`).addTo(lpins)});
+  RT.rows.forEach((r,i)=>{const w=r.w;Lf.marker([r.lat,r.lon],{icon:Lf.divIcon({className:'rtpin',html:`<b style="background:${ppColor(w&&w.pp)}">${i+1}</b>`,iconSize:[26,26],iconAnchor:[13,13]})}).bindTooltip(esc(`${hm(r.eta)} ${ptName(r)}${w?` · ${fT(w.t)} · ${ok(w.pp)?w.pp+'%':'—'}`:''}`)).addTo(lpins)});
 }
 function rtShow(){
   if(!RT.inited){RT.inited=true;RT.chart=store.get('qyb.rtChart','bar')==='line'?'line':'bar';rtDepInit(true);rtTrips()}
   else rtDepInit(false);
-  if(RT.res){rtChart();if(lmap)setTimeout(()=>lmap.invalidateSize(),60)}
+  if(RT.res){rtChart();if(lmap)setTimeout(()=>lmap.invalidateSize(),60);if(!RT.busy&&Date.now()-RT.res.ts>30*6e4)rtPlan()}
 }
 
 applyStatic();
@@ -1249,10 +1290,12 @@ load();
 if(loc.gps)locate(true);
 checkUpdate(false);
 setInterval(()=>{if(!document.hidden&&!busy)load()},30*60*1000);
+window.addEventListener('online',()=>{if(!busy&&(failed||!data||Date.now()-data.ts>15*60*1000))load()});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)return;
   if(!busy&&(!data||Date.now()-data.ts>15*60*1000))load();
   if(Date.now()-lastChk>30*60*1000)checkUpdate(false);
+  if(view==='rt'&&RT.res&&!RT.busy&&Date.now()-RT.res.ts>30*6e4)rtPlan();
 });
 try{localStorage.setItem('qyb.bootOk','1')}catch(e){}
 }
