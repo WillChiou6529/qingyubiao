@@ -2,8 +2,9 @@
 //   BUILD  = 環境變數 BUILD（GitHub Actions 的 run_number），沒有就是開發版
 //   NATIVE = App 本體相關檔案的雜湊；這些檔案有改，已安裝的 App 才會提示重新安裝 APK
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const ITEMS = ['index.html', 'manifest.webmanifest', 'icons'];
-const NATIVE_FILES = ['capacitor.config.json', 'package.json', 'package-lock.json', 'android-res', 'native', '.github/workflows/build.yml'];
+const ITEMS = ['index.html', 'manifest.webmanifest', 'icons', 'vendor'];
+// vendor（內建地圖程式與台灣輪廓）也算 App 本體：舊 APK 沒有這些檔，改了要提示重裝
+const NATIVE_FILES = ['vendor', 'capacitor.config.json', 'package.json', 'package-lock.json', 'android-res', 'native', '.github/workflows/build.yml'];
 
 function walk(p, out) {
   if (!fs.existsSync(p)) return out;

@@ -206,6 +206,10 @@ footer a{color:inherit}
 .best small{font-size:13px;color:var(--mute);white-space:nowrap}
 .best button.top small{color:#0f9d8f;font-weight:700}
 #rtMap{height:380px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;color:var(--mute);z-index:0}
+#rtMap.leaflet-container{background:#cfe2f3}
+.twland{fill:#f1efe6;stroke:#a7a08f}
+@media(prefers-color-scheme:dark){#rtMap.leaflet-container{background:#16263a}.twland{fill:#2c3440;stroke:#5c6878}}
+#rtMapNote{margin:6px 2px 0}
 .rtpin b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 13px/1 Outfit,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .tl{border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .tli{display:grid;grid-template-columns:4.4em minmax(0,1fr) 34px minmax(9em,auto);gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
@@ -358,6 +362,7 @@ footer a{color:inherit}
       <section class="blk">
         <h2 data-i="rtMapT">路線地圖</h2>
         <div id="rtMap"></div>
+        <p class="note" id="rtMapNote" hidden></p>
         <p class="note" id="rtSrc"></p>
       </section>
     </div>
@@ -426,7 +431,7 @@ zh:{app:'晴雨表',tabFc:'預報',tabMap:'地圖',loading:'載入中…',hrT:'�
  wc:{0:'晴',1:'晴時多雲',2:'多雲',3:'陰',45:'霧',48:'霧',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'凍雨',57:'凍雨',61:'小雨',63:'中雨',65:'大雨',66:'凍雨',67:'凍雨',71:'小雪',73:'中雪',75:'大雪',77:'霰',80:'短暫陣雨',81:'陣雨',82:'強陣雨',85:'陣雪',86:'陣雪',95:'雷雨',96:'雷雨伴冰雹',99:'雷雨伴冰雹'},
  layers:[['rain','雨量'],['radar','雷達'],['wind','風'],['temp','氣溫'],['clouds','雲量'],['thunder','雷暴']],
  err:'無法取得天氣資料，請確認網路連線。',retry:'重試',offline:'（離線資料）',offAgo:'目前離線，顯示 {h}前的資料',rtOffline:'目前沒有網路，連上網路後再查。',rtPlaceFail:'地名查詢暫時無法使用，請稍後再試，或從建議清單點選地點。',rtWxFail:'天氣資料暫時抓不到，先顯示路線；稍後再按一次查詢。',wDarkAt:'{h} 起在{n}一帶天就黑了，開大燈、穿反光衣物',rtAsOf:'預報更新於 {h}',
- tabRt:'路線',rtAph:'從哪裡出發？例如 台北車站',rtVph:'中途經過（可不填）',rtBph:'要去哪裡？例如 武嶺',rtVia:'＋中途點',rtDep:'出發',rtPace:'節奏',rtP1:'悠閒',rtP2:'一般',rtP3:'快',rtNoHw:'避開國道（機車）',rtGo:'查路線天氣',rtSwap:'起終點對調',useGps:'使用目前位置',rtSearch:'搜尋「{q}」',rtNeed:'請輸入起點和終點。',rtFinding:'找地點中…',rtRouting:'規劃路線中…',rtWx:'抓沿路天氣中…',rtNotFound:'找不到「{q}」，換個寫法試試（例如加上縣市）。',rtFail:'路線服務暫時無法使用（網路或服務忙碌），請稍後再試，或先加一個中途點把路線拆短。',rtNoWx:'出發時間超出預報範圍（6 天內才有逐時預報）。',rtIntro:'輸入起點和終點，App 會算出沿路經過的鄉鎮，依你「抵達每個地方的時間」給降雨、氣溫、陣風與能見度預報。',rtTrips:'最近的路線',rg:['不用帶雨衣','帶雨衣備用','雨衣放身上，隨時準備穿','建議穿好雨衣再出發'],rtWorst:'全程最高降雨機率 {p}%，約 {h} 在{n}附近',rtDry:'全程降雨機率都在 {p}% 以下',rtDist:'距離',rtTime:'騎乘時間',rtArr:'抵達',rtMin:'最低溫',rtGust:'最大陣風',rtHM:'{h} 小時 {m} 分',rtChill:'時速 {v} 騎乘體感約 {t}°C',wCold:'{n}約 {t}°C，時速 {v} 騎乘體感約 {c}°C，穿防風外套、戴手套',wIce:'{n}低於 3°C，清晨路面可能結冰',wGust:'{n}陣風可達 {b} 級（{v} km/h），注意側風',wFog:'{n}能見度約 {v} 公尺，注意濃霧',wDark:'抵達時天已黑，開大燈、穿反光衣物',rtPass:'經過',rtAtKm:'約 {k} 公里處',rtSrc:'路線：{s}（{h}），時間為估計值；天氣：Open-Meteo；地名與地圖：© OpenStreetMap',rtHwY:'避開國道',rtHwN:'可走國道',mets:[['pp','降雨機率'],['mm','雨量'],['t','氣溫'],['wg','陣風'],['vis','能見度'],['ele','海拔']],rtBar:'柱狀圖',rtLine:'折線圖',rtChartT:'沿路天氣',rtBestT:'換個時間出發？',rtBestY:'改 {h} 出發，全程最高降雨機率可從 {a}% 降到 {b}%。點時間可直接套用。',rtBestN:'目前的出發時間就是前後 12 小時裡較好的選擇；點時間可比較其他時段。',rtListT:'沿路逐站',rtMapT:'路線地圖',rtKm:'{k} 公里',rtEle:'海拔 {e} m',rtGustS:'陣風',rtVisS:'能見度',rtTh7:'7 級風',rtThFog:'濃霧',chk:'檢查更新',locT:'切換地點',refresh:'重新整理',close:'關閉',ok:'知道了',recent:'最近使用',more:'更多搜尋結果',locating:'定位中…',gpsDenied:'沒有定位權限，請到手機設定允許「晴雨表」使用位置。',gpsTimeout:'定位逾時，請移到窗邊或戶外再試。',gpsErr:'無法取得目前位置。',updating:'更新中…',updFail:'更新失敗',mapLoading:'地圖載入中…',mapOffline:'地圖需要網路連線。',webReady:'新版本 {v} 已下載，下次開啟自動套用',webApply:'立即套用',apkInstall:'下載完成，請在安裝畫面按「安裝」。',apkAgain:'重新開啟安裝畫面',apkPerm:'請在剛打開的設定頁開啟「允許安裝應用程式」，回來後再按一次「立即更新」。',ver:'版本 {v}',verDev:'開發版',upToDate:'已是最新版本',newWeb:'有新版本 {v}',newWebGo:'立即更新',newApk:'App 本體有新版 {v}',newApkGo:'前往更新',apkT:'App 有新版本',apkP:'新版 {v} 有改到 App 本體，需要安裝一次（資料會保留）。按「立即更新」會在 App 裡下載並開啟安裝畫面；第一次可能要允許「安裝不明應用程式」。',apkNow:'立即更新',apkLater:'稍後',apkDl:'下載中 {p}%',apkFail:'下載失敗：{e}。可稍後再試，或改用瀏覽器下載。',apkBrowser:'用瀏覽器下載',chkFail:'無法檢查更新，請確認網路。',
+ tabRt:'路線',rtAph:'從哪裡出發？例如 台北車站',rtVph:'中途經過（可不填）',rtBph:'要去哪裡？例如 武嶺',rtVia:'＋中途點',rtDep:'出發',rtPace:'節奏',rtP1:'悠閒',rtP2:'一般',rtP3:'快',rtNoHw:'避開國道（機車）',rtGo:'查路線天氣',rtSwap:'起終點對調',useGps:'使用目前位置',rtSearch:'搜尋「{q}」',rtNeed:'請輸入起點和終點。',rtFinding:'找地點中…',rtRouting:'規劃路線中…',rtWx:'抓沿路天氣中…',rtNotFound:'找不到「{q}」，換個寫法試試（例如加上縣市）。',rtFail:'路線服務暫時無法使用（網路或服務忙碌），請稍後再試，或先加一個中途點把路線拆短。',rtNoWx:'出發時間超出預報範圍（6 天內才有逐時預報）。',rtIntro:'輸入起點和終點，App 會算出沿路經過的鄉鎮，依你「抵達每個地方的時間」給降雨、氣溫、陣風與能見度預報。',rtTrips:'最近的路線',rg:['不用帶雨衣','帶雨衣備用','雨衣放身上，隨時準備穿','建議穿好雨衣再出發'],rtWorst:'全程最高降雨機率 {p}%，約 {h} 在{n}附近',rtDry:'全程降雨機率都在 {p}% 以下',rtDist:'距離',rtTime:'騎乘時間',rtArr:'抵達',rtMin:'最低溫',rtGust:'最大陣風',rtHM:'{h} 小時 {m} 分',rtChill:'時速 {v} 騎乘體感約 {t}°C',wCold:'{n}約 {t}°C，時速 {v} 騎乘體感約 {c}°C，穿防風外套、戴手套',wIce:'{n}低於 3°C，清晨路面可能結冰',wGust:'{n}陣風可達 {b} 級（{v} km/h），注意側風',wFog:'{n}能見度約 {v} 公尺，注意濃霧',wDark:'抵達時天已黑，開大燈、穿反光衣物',rtPass:'經過',rtAtKm:'約 {k} 公里處',rtSrc:'路線：{s}（{h}），時間為估計值；天氣：Open-Meteo；地名與地圖：© OpenStreetMap',rtHwY:'避開國道',rtHwN:'可走國道',mets:[['pp','降雨機率'],['mm','雨量'],['t','氣溫'],['wg','陣風'],['vis','能見度'],['ele','海拔']],rtBar:'柱狀圖',rtLine:'折線圖',rtChartT:'沿路天氣',rtBestT:'換個時間出發？',rtBestY:'改 {h} 出發，全程最高降雨機率可從 {a}% 降到 {b}%。點時間可直接套用。',rtBestN:'目前的出發時間就是前後 12 小時裡較好的選擇；點時間可比較其他時段。',rtListT:'沿路逐站',rtMapT:'路線地圖',rtKm:'{k} 公里',rtEle:'海拔 {e} m',rtGustS:'陣風',rtVisS:'能見度',rtTh7:'7 級風',rtThFog:'濃霧',chk:'檢查更新',locT:'切換地點',refresh:'重新整理',close:'關閉',ok:'知道了',recent:'最近使用',more:'更多搜尋結果',locating:'定位中…',gpsDenied:'沒有定位權限，請到手機設定允許「晴雨表」使用位置。',gpsTimeout:'定位逾時，請移到窗邊或戶外再試。',gpsErr:'無法取得目前位置。',updating:'更新中…',updFail:'更新失敗',mapLoading:'地圖載入中…',mapOffline:'地圖需要網路連線。',mapCached:'目前離線：只顯示之前看過的地圖區域，其他地方只有縣市輪廓。',webReady:'新版本 {v} 已下載，下次開啟自動套用',webApply:'立即套用',apkInstall:'下載完成，請在安裝畫面按「安裝」。',apkAgain:'重新開啟安裝畫面',apkPerm:'請在剛打開的設定頁開啟「允許安裝應用程式」，回來後再按一次「立即更新」。',ver:'版本 {v}',verDev:'開發版',upToDate:'已是最新版本',newWeb:'有新版本 {v}',newWebGo:'立即更新',newApk:'App 本體有新版 {v}',newApkGo:'前往更新',apkT:'App 有新版本',apkP:'新版 {v} 有改到 App 本體，需要安裝一次（資料會保留）。按「立即更新」會在 App 裡下載並開啟安裝畫面；第一次可能要允許「安裝不明應用程式」。',apkNow:'立即更新',apkLater:'稍後',apkDl:'下載中 {p}%',apkFail:'下載失敗：{e}。可稍後再試，或改用瀏覽器下載。',apkBrowser:'用瀏覽器下載',chkFail:'無法檢查更新，請確認網路。',
  foot:'資料來源：Open-Meteo（整合 ECMWF、GFS、JMA、ICON 等數值模式，與 Windy 使用同類模式）、Open-Meteo 空氣品質（CAMS）。地圖：Windy.com。每 30 分鐘自動更新。'},
 en:{app:'Fair or Rain',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'Next 48 hours',lgRain:'Chance of rain %',lgTemp:'Temperature °C',monT:'Monsoon & cold air',dayT:'14-day forecast',dayLead:'Beyond day 7 the forecast is a rough guide only.',pick:'Choose a place',gps:'Use my location',
  monNote:'Arrows point where the wind blows to. The NE monsoon is read from model winds off Pengjia Islet, the SW monsoon off Penghu; cold-air level uses the Taipei minimum (≤14°C continental cold air, ≤12°C strong, ≤10°C cold wave). Estimated by this app from model data, not an official CWA bulletin. During the NE monsoon the north and east get cool, showery weather; the west-central and south stay dry but air quality often drops.',
@@ -449,7 +454,7 @@ en:{app:'Fair or Rain',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'N
  wc:{0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Storm with hail',99:'Storm with hail'},
  layers:[['rain','Rain'],['radar','Radar'],['wind','Wind'],['temp','Temperature'],['clouds','Clouds'],['thunder','Thunder']],
  err:'Could not load the weather. Check your connection.',retry:'Retry',offline:'(offline data)',offAgo:'Offline: showing data from {h}ago',rtOffline:'No internet connection. Try again once you are online.',rtPlaceFail:'Place search is unavailable right now. Try again later, or pick a place from the suggestions.',rtWxFail:'Could not load the weather; showing the route only. Try again shortly.',wDarkAt:'Dark from {h} around {n}; use your headlight and wear reflective gear',rtAsOf:'Forecast as of {h}',
- tabRt:'Route',rtAph:'From, e.g. Taipei Main Station',rtVph:'Via (optional)',rtBph:'To, e.g. Wuling',rtVia:'+ Via',rtDep:'Depart',rtPace:'Pace',rtP1:'Relaxed',rtP2:'Normal',rtP3:'Brisk',rtNoHw:'Avoid freeways (motorcycle)',rtGo:'Check route weather',rtSwap:'Swap start and end',useGps:'Use my location',rtSearch:'Search “{q}”',rtNeed:'Enter a start and a destination.',rtFinding:'Finding places…',rtRouting:'Planning the route…',rtWx:'Getting weather along the way…',rtNotFound:'Could not find “{q}”. Try adding the city.',rtFail:'The routing service is unavailable (network or busy server). Try again later, or add a via point to split the trip.',rtNoWx:'Departure is beyond the hourly forecast (within 6 days).',rtIntro:'Enter a start and a destination. The app works out the towns along the way and forecasts rain, temperature, gusts and visibility for the time you reach each one.',rtTrips:'Recent routes',rg:['No rain gear needed','Pack rain gear just in case','Keep rain gear within reach','Put rain gear on before you set off'],rtWorst:'Highest chance of rain {p}%, around {h} near {n}',rtDry:'Chance of rain stays under {p}% all the way',rtDist:'Distance',rtTime:'Riding time',rtArr:'Arrive',rtMin:'Lowest',rtGust:'Max gust',rtHM:'{h} h {m} min',rtChill:'Feels {t}°C at {v} km/h',wCold:'{n}: about {t}°C, feels {c}°C at {v} km/h; wear a windproof jacket and gloves',wIce:'{n}: below 3°C, roads may ice early morning',wGust:'{n}: gusts to force {b} ({v} km/h), watch for crosswinds',wFog:'{n}: visibility about {v} m, fog',wDark:'You arrive after dark; use your headlight and wear reflective gear',rtPass:'Via',rtAtKm:'about km {k}',rtSrc:'Route: {s} ({h}), times are estimates; weather: Open-Meteo; places and map: © OpenStreetMap',rtHwY:'no freeways',rtHwN:'freeways allowed',mets:[['pp','Rain chance'],['mm','Rain'],['t','Temperature'],['wg','Gusts'],['vis','Visibility'],['ele','Elevation']],rtBar:'Bars',rtLine:'Line',rtChartT:'Weather along the route',rtBestT:'Leave at a different time?',rtBestY:'Leaving at {h} cuts the highest chance of rain from {a}% to {b}%. Tap a time to apply it.',rtBestN:'Your departure time is already one of the better ones in the next 12 hours; tap a time to compare.',rtListT:'Along the way',rtMapT:'Route map',rtKm:'{k} km',rtEle:'{e} m elevation',rtGustS:'Gusts',rtVisS:'Visibility',rtTh7:'Force 7',rtThFog:'Fog',chk:'Check for updates',locT:'Change place',refresh:'Refresh',close:'Close',ok:'OK',recent:'Recent',more:'More results',locating:'Locating…',gpsDenied:'Location permission is off. Allow it for this app in your phone settings.',gpsTimeout:'Location timed out. Try near a window or outdoors.',gpsErr:'Could not get your location.',updating:'Updating…',updFail:'update failed',mapLoading:'Loading map…',mapOffline:'The map needs an internet connection.',webReady:'Version {v} downloaded; it applies next launch',webApply:'Apply now',apkInstall:'Downloaded. Tap Install on the installer screen.',apkAgain:'Open installer again',apkPerm:'Turn on “Allow from this source” in the settings page that just opened, then tap Update now again.',ver:'Version {v}',verDev:'dev build',upToDate:'You are up to date',newWeb:'New version {v} is ready',newWebGo:'Update now',newApk:'App update {v} available',newApkGo:'Update',apkT:'App update available',apkP:'Version {v} changes the app itself and needs one install (your settings stay). Tap Update now to download and open the installer; the first time you may need to allow installs from this app.',apkNow:'Update now',apkLater:'Later',apkDl:'Downloading {p}%',apkFail:'Download failed: {e}. Try again later or download in the browser.',apkBrowser:'Download in browser',chkFail:'Could not check for updates.',
+ tabRt:'Route',rtAph:'From, e.g. Taipei Main Station',rtVph:'Via (optional)',rtBph:'To, e.g. Wuling',rtVia:'+ Via',rtDep:'Depart',rtPace:'Pace',rtP1:'Relaxed',rtP2:'Normal',rtP3:'Brisk',rtNoHw:'Avoid freeways (motorcycle)',rtGo:'Check route weather',rtSwap:'Swap start and end',useGps:'Use my location',rtSearch:'Search “{q}”',rtNeed:'Enter a start and a destination.',rtFinding:'Finding places…',rtRouting:'Planning the route…',rtWx:'Getting weather along the way…',rtNotFound:'Could not find “{q}”. Try adding the city.',rtFail:'The routing service is unavailable (network or busy server). Try again later, or add a via point to split the trip.',rtNoWx:'Departure is beyond the hourly forecast (within 6 days).',rtIntro:'Enter a start and a destination. The app works out the towns along the way and forecasts rain, temperature, gusts and visibility for the time you reach each one.',rtTrips:'Recent routes',rg:['No rain gear needed','Pack rain gear just in case','Keep rain gear within reach','Put rain gear on before you set off'],rtWorst:'Highest chance of rain {p}%, around {h} near {n}',rtDry:'Chance of rain stays under {p}% all the way',rtDist:'Distance',rtTime:'Riding time',rtArr:'Arrive',rtMin:'Lowest',rtGust:'Max gust',rtHM:'{h} h {m} min',rtChill:'Feels {t}°C at {v} km/h',wCold:'{n}: about {t}°C, feels {c}°C at {v} km/h; wear a windproof jacket and gloves',wIce:'{n}: below 3°C, roads may ice early morning',wGust:'{n}: gusts to force {b} ({v} km/h), watch for crosswinds',wFog:'{n}: visibility about {v} m, fog',wDark:'You arrive after dark; use your headlight and wear reflective gear',rtPass:'Via',rtAtKm:'about km {k}',rtSrc:'Route: {s} ({h}), times are estimates; weather: Open-Meteo; places and map: © OpenStreetMap',rtHwY:'no freeways',rtHwN:'freeways allowed',mets:[['pp','Rain chance'],['mm','Rain'],['t','Temperature'],['wg','Gusts'],['vis','Visibility'],['ele','Elevation']],rtBar:'Bars',rtLine:'Line',rtChartT:'Weather along the route',rtBestT:'Leave at a different time?',rtBestY:'Leaving at {h} cuts the highest chance of rain from {a}% to {b}%. Tap a time to apply it.',rtBestN:'Your departure time is already one of the better ones in the next 12 hours; tap a time to compare.',rtListT:'Along the way',rtMapT:'Route map',rtKm:'{k} km',rtEle:'{e} m elevation',rtGustS:'Gusts',rtVisS:'Visibility',rtTh7:'Force 7',rtThFog:'Fog',chk:'Check for updates',locT:'Change place',refresh:'Refresh',close:'Close',ok:'OK',recent:'Recent',more:'More results',locating:'Locating…',gpsDenied:'Location permission is off. Allow it for this app in your phone settings.',gpsTimeout:'Location timed out. Try near a window or outdoors.',gpsErr:'Could not get your location.',updating:'Updating…',updFail:'update failed',mapLoading:'Loading map…',mapOffline:'The map needs an internet connection.',mapCached:'Offline: only map areas you viewed before are shown; elsewhere you see county outlines only.',webReady:'Version {v} downloaded; it applies next launch',webApply:'Apply now',apkInstall:'Downloaded. Tap Install on the installer screen.',apkAgain:'Open installer again',apkPerm:'Turn on “Allow from this source” in the settings page that just opened, then tap Update now again.',ver:'Version {v}',verDev:'dev build',upToDate:'You are up to date',newWeb:'New version {v} is ready',newWebGo:'Update now',newApk:'App update {v} available',newApkGo:'Update',apkT:'App update available',apkP:'Version {v} changes the app itself and needs one install (your settings stay). Tap Update now to download and open the installer; the first time you may need to allow installs from this app.',apkNow:'Update now',apkLater:'Later',apkDl:'Downloading {p}%',apkFail:'Download failed: {e}. Try again later or download in the browser.',apkBrowser:'Download in browser',chkFail:'Could not check for updates.',
  foot:'Data: Open-Meteo (blending ECMWF, GFS, JMA, ICON and other models, the same kind Windy uses) and Open-Meteo air quality (CAMS). Map: Windy.com. Refreshes every 30 minutes.'}
 };
 function main(){
@@ -1098,7 +1103,7 @@ async function rtPlan(){
     RT.res={pts,coords:thin(route.coords,500),src:route.src,s,wx,dep,pace,noHw,T,ts:Date.now()};
     saveTrip(pts,noHw);rtTrips();msg(wxErr?t('rtWxFail'):'');
     $('rtOut').hidden=false;$('rtEmpty').hidden=true;
-    rtRender();rtMap();rtLabels(my);
+    rtRender();rtMap();rtLabels(my);rtSave();
   }catch(e){msg(navigator.onLine===false?t('rtOffline'):stage==='place'?t('rtPlaceFail'):t('rtFail'))}
   finally{if(my===RT.seq){RT.busy=false;$('rtGo').disabled=false}}
 }
@@ -1127,7 +1132,7 @@ async function rtLabels(my){
   }finally{
     const ks=Object.keys(cache);if(ks.length>400)for(const k of ks.slice(0,ks.length-400))delete cache[k];
     store.set('qyb.rgeo',cache);
-    if(my===RT.seq&&todo.length)rtRender(true);
+    if(my===RT.seq&&todo.length){rtRender(true);rtSave()}
   }
 }
 
@@ -1254,17 +1259,54 @@ function rtList(rows){
 
 // 路線地圖（Leaflet + OpenStreetMap，第一次用到才載入）
 let LF=null,lmap=null,llayer=null,lpins=null;
+// 先用 App 內建的檔案（離線可用）；舊版 APK 沒有內建檔時改從網路載入
 function loadLeaflet(){
   if(LF)return LF;
-  LF=new Promise((res,rej)=>{
-    const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';document.head.appendChild(c);
-    const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';s.onload=()=>res(window.L);s.onerror=()=>{LF=null;rej()};document.head.appendChild(s);
+  const add=base=>new Promise((res,rej)=>{
+    const c=document.createElement('link');c.rel='stylesheet';c.href=base+'leaflet.css';document.head.appendChild(c);
+    const s=document.createElement('script');s.src=base+'leaflet.js';s.onload=()=>window.L?res(window.L):rej();s.onerror=()=>{c.remove();s.remove();rej()};document.head.appendChild(s);
   });
+  LF=add('vendor/leaflet/').catch(()=>add('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/')).catch(e=>{LF=null;throw e});
   return LF;
+}
+// 地圖圖磚：有網路就抓新的並存一份在手機；沒網路（或抓不到）就用存過的。
+// 只存「看過的」圖磚，不預先整區下載（OpenStreetMap 使用規範）；最多存 1500 張（約 30 MB），舊的先刪。
+const TC='qyb-tiles',TMAX=1500;let tcP=null,tPuts=0;
+const tCache=()=>{if(!window.caches)return Promise.resolve(null);return tcP=tcP||caches.open(TC).catch(()=>null)};
+async function tileGet(u){
+  const c=await tCache();
+  if(navigator.onLine!==false){
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),7000);
+    try{
+      const r=await fetch(u,{signal:ac.signal});
+      if(r.ok){const b=await r.blob();if(c)c.put(u,new Response(b,{headers:{'Content-Type':b.type||'image/png'}})).then(tileTrim,()=>{});return b}
+    }catch(e){}finally{clearTimeout(tm)}
+  }
+  const hit=c&&await c.match(u);if(hit)return hit.blob();
+  throw new Error('no tile');
+}
+function tileTrim(){
+  if(++tPuts%40)return;
+  tCache().then(async c=>{if(!c)return;const ks=await c.keys();for(const k of ks.slice(0,Math.max(0,ks.length-TMAX)))await c.delete(k)}).catch(()=>{});
+}
+function tileLayer(Lf){
+  const Layer=Lf.TileLayer.extend({createTile(co,done){
+    const img=document.createElement('img');img.alt='';img.setAttribute('role','presentation');
+    tileGet(this.getTileUrl(co)).then(b=>{const u=URL.createObjectURL(b);img.onload=()=>{URL.revokeObjectURL(u);done(null,img)};img.onerror=()=>{URL.revokeObjectURL(u);done(new Error('tile'),img)};img.src=u},e=>done(e,img));
+    return img;
+  }});
+  return new Layer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'});
+}
+// 內建台灣縣市輪廓（Natural Earth，公有領域）：鋪在圖磚下面，沒存過圖磚的地方至少看得到海岸線與縣界
+function twBase(Lf){
+  lmap.createPane('twBase').style.zIndex=150;
+  const rd=Lf.svg({pane:'twBase'});
+  fetch('vendor/tw.json').then(r=>r.json()).then(d=>{for(const x of d)Lf.polygon(x[2],{renderer:rd,pane:'twBase',className:'twland',weight:1,fillOpacity:1,interactive:false}).addTo(lmap)}).catch(()=>{});
 }
 async function rtMap(){
   let Lf;try{Lf=await loadLeaflet()}catch(e){$('rtMap').textContent=t('mapOffline');return}
-  if(!lmap){$('rtMap').textContent='';lmap=Lf.map('rtMap',{scrollWheelZoom:false});Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(lmap)}
+  if(!lmap){$('rtMap').textContent='';lmap=Lf.map('rtMap',{scrollWheelZoom:false});twBase(Lf);tileLayer(Lf).addTo(lmap)}
+  mapNote();
   if(llayer)llayer.remove();
   llayer=Lf.layerGroup().addTo(lmap);
   const line=Lf.polyline(RT.res.coords,{color:'#1d6fd6',weight:5,opacity:.85}).addTo(llayer);
@@ -1277,9 +1319,25 @@ function rtPins(){
   lpins=Lf.layerGroup().addTo(lmap);
   RT.rows.forEach((r,i)=>{const w=r.w;Lf.marker([r.lat,r.lon],{icon:Lf.divIcon({className:'rtpin',html:`<b style="background:${ppColor(w&&w.pp)}">${i+1}</b>`,iconSize:[26,26],iconAnchor:[13,13]})}).bindTooltip(esc(`${hm(r.eta)} ${ptName(r)}${w?` · ${fT(w.t)} · ${ok(w.pp)?w.pp+'%':'—'}`:''}`)).addTo(lpins)});
 }
+// 最近一次路線結果存在手機（36 小時內有效）：山區沒訊號、App 被關掉重開，也看得到路線、天氣與地圖
+const rtSave=()=>{if(RT.res)store.set('qyb.rtLast',RT.res)};
+function rtRestore(){
+  const L=store.get('qyb.rtLast',null);
+  if(!L||!L.ts||Date.now()-L.ts>36*36e5||!L.s||!L.wx||!L.pts||L.pts.length<2)return;
+  RT.res=L;const p=L.pts;
+  rtPick('A',p[0]);rtPick('B',p[p.length-1]);
+  if(p.length>2){RT.via=true;$('rtViaRow').hidden=false;$('rtAddVia').hidden=true;rtPick('V',p[1])}
+  $('rtNoHw').checked=L.noHw!==false;
+  if(L.dep>Date.now())$('rtDep').value=dtl(new Date(L.dep));
+  $('rtOut').hidden=false;$('rtEmpty').hidden=true;
+  rtRender();rtMap();
+}
+function mapNote(){const n=$('rtMapNote');if(!n)return;const off=navigator.onLine===false&&!!lmap;n.hidden=!off;if(off)n.textContent=t('mapCached')}
+window.addEventListener('online',mapNote);window.addEventListener('offline',mapNote);
 function rtShow(){
-  if(!RT.inited){RT.inited=true;RT.chart=store.get('qyb.rtChart','bar')==='line'?'line':'bar';rtDepInit(true);rtTrips()}
+  if(!RT.inited){RT.inited=true;RT.chart=store.get('qyb.rtChart','bar')==='line'?'line':'bar';rtDepInit(true);rtTrips();try{rtRestore()}catch(e){RT.res=null}}
   else rtDepInit(false);
+  mapNote();
   if(RT.res){rtChart();if(lmap)setTimeout(()=>lmap.invalidateSize(),60);if(!RT.busy&&Date.now()-RT.res.ts>30*6e4)rtPlan()}
 }
 
