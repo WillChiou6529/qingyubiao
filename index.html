@@ -106,9 +106,22 @@ h2{font-size:22px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
 .ctag{font-size:13px;font-weight:700;color:var(--cold);white-space:nowrap}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
 .days{border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.drow{display:grid;grid-template-columns:5.2em 34px 6.6em minmax(0,1fr) 5.4em;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.drow{display:grid;grid-template-columns:5.2em 34px 6.6em minmax(0,1fr) 5.4em 18px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
 .drow:first-child{border-top:0}
 .drow.wk{background:var(--panel)}
+.drow{cursor:pointer;-webkit-tap-highlight-color:transparent}@media(hover:hover){.drow:hover{background:var(--neBg)}}
+.drow .chv{width:18px;height:18px;color:var(--mute);transition:transform .2s}
+.drow[aria-expanded=true]{background:var(--neBg)}.drow[aria-expanded=true] .chv{transform:rotate(180deg)}
+.dhr{padding:12px 14px 14px;border-top:1px solid var(--line);background:var(--bg)}
+.dhr p{margin:0 0 10px;font-size:15px;font-weight:700}.dhr p.note{font-weight:400;margin:8px 0 0}
+.hcs{display:grid;grid-auto-flow:column;grid-auto-columns:40px;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px;scrollbar-width:thin}
+.hc{display:grid;grid-template-rows:24px 18px 84px 18px 18px;justify-items:center;align-items:end;font-size:12px;border-radius:10px;padding:4px 0}
+.hc.rn{background:var(--neBg)}
+.hc svg{width:24px;height:24px}
+.hc b{font-weight:700;color:var(--rain)}
+.hc .bw{width:14px;height:84px;border-radius:7px;background:var(--panel);display:flex;align-items:flex-end;overflow:hidden}
+.hc .bw i{display:block;width:100%;background:var(--rain);opacity:.45}.hc .bw i.m{opacity:.75}.hc .bw i.h{opacity:1}
+.hc span{color:var(--mute)}.hc em{font-style:normal}
 .drow svg{width:34px;height:34px}
 .dd b{display:block;font-size:16px;line-height:1.2}.dd span{font-size:13px;color:var(--mute);white-space:nowrap}
 .rp{color:var(--rain);font-weight:600;white-space:nowrap}.rp small{display:block;color:var(--mute);font-weight:400;font-size:13px}
@@ -152,7 +165,7 @@ footer a{color:inherit}
 .upd-acts .pri{background:var(--rain);border-color:var(--rain);color:#fff;font-weight:700}
 .prog{height:10px;border-radius:10px;background:var(--panel);overflow:hidden;margin-top:14px}
 .prog i{display:block;height:100%;width:0;background:var(--rain);transition:width .2s}
-@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.drow{grid-template-columns:4.4em 30px 5.4em minmax(0,1fr);gap:8px;padding:10px}.drow .wd{display:none}.drow svg{width:30px;height:30px}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.drow{grid-template-columns:4.4em 30px 5.4em minmax(0,1fr) 18px;gap:8px;padding:10px}.dhr{padding:12px 10px}.drow .wd{display:none}.drow svg{width:30px;height:30px}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.06);justify-content:space-around;gap:0;padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
   .tab{flex:1;max-width:180px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 0;border-radius:14px;color:var(--mute);opacity:1;font-size:13px;background:transparent}
@@ -445,7 +458,7 @@ const CITIES=[
  ['山區景點','Mountains & spots',[['陽明山','Yangmingshan',25.1557,121.5476],['合歡山','Hehuanshan',24.142,121.273],['阿里山','Alishan',23.51,120.805],['日月潭','Sun Moon Lake',23.865,120.916],['太平山','Taipingshan',24.4975,121.5333],['墾丁','Kenting',21.9483,120.7798],['武嶺','Wuling',24.1372,121.2759],['清境農場','Cingjing Farm',24.0565,121.1622],['梨山','Lishan',24.2543,121.2497],['拉拉山','Lalashan',24.7186,121.4316],['杉林溪','Shanlinxi',23.635,120.79],['奧萬大','Aowanda',23.957,121.178],['太魯閣','Taroko',24.158,121.62],['石門水庫','Shimen Reservoir',24.811,121.244]]]
 ];
 const T={
-zh:{app:'騎士預報',tabFc:'預報',tabMap:'地圖',loading:'載入中…',hrT:'未來 48 小時',lgRain:'降雨機率 %',lgTemp:'氣溫 °C',monT:'季風與冷空氣',dayT:'14 天預報',dayLead:'第 8 天以後的預報僅供參考，越遠越不準。',pick:'選擇地點',gps:'使用目前位置',
+zh:{app:'騎士預報',tabFc:'預報',tabMap:'地圖',loading:'載入中…',hrT:'未來 48 小時',lgRain:'降雨機率 %',lgTemp:'氣溫 °C',monT:'季風與冷空氣',dayT:'14 天預報',dayLead:'點任一天可看每小時的降雨機率。第 8 天以後僅供參考，越遠越不準。',dRain:'較可能下雨：{s}（最高 {p}%）',dDry:'這段時間降雨機率都不高，最高 {p}%',dSpan:'{a}～{b} 時',dNoHr:'這一天還沒有逐時資料，按右上角更新後再看。',dHrNote:'柱子越高越可能下雨；底色標示 40% 以上的時段。',hH:'{h}時',pick:'選擇地點',gps:'使用目前位置',
  monNote:'箭頭為風吹去的方向。東北季風看彭佳嶼外海、西南季風看澎湖外海的模式風向風速；冷空氣等級依臺北最低溫（≤14°C 大陸冷氣團、≤12°C 強烈大陸冷氣團、≤10°C 寒流）。此為 App 依模式資料自動推估，不是氣象署正式發布。東北季風時北部、東半部易有雨，中南部多晴但空氣品質常變差。',
  mapNote:'地圖由 Windy.com 提供（ECMWF 模式），可拖曳、縮放，下方時間軸可看未來動態。',qph:'搜尋縣市、鄉鎮或地名（如 內壢、清境、Tokyo）',here:'目前位置',noRes:'找不到這個地點，試試英文名稱。',srchRes:'搜尋結果',
  upd:'更新於',feels:'體感',hl:'高 {h}° / 低 {l}°',now:'現在',hum:'濕度',wind:'風',uv:'紫外線',aqi:'空氣品質',sun:'日出／日落',rainNow:'目前雨量',
@@ -468,7 +481,7 @@ zh:{app:'騎士預報',tabFc:'預報',tabMap:'地圖',loading:'載入中…',hrT
  err:'無法取得天氣資料，請確認網路連線。',retry:'重試',offline:'（離線資料）',places:'鄉鎮與地名',qlocMore:'更換地區',offAgo:'目前離線，顯示 {h}前的資料',rtOffline:'目前沒有網路，連上網路後再查。',rtPlaceFail:'地名查詢暫時無法使用，請稍後再試，或從建議清單點選地點。',rtWxFail:'天氣資料暫時抓不到，先顯示路線；稍後再按一次查詢。',wDarkAt:'{h} 起在{n}一帶天就黑了，開大燈、穿反光衣物',rtAsOf:'預報更新於 {h}',
  tabRt:'路線',rtAph:'從哪裡出發？例如 台北車站',rtVph:'中途經過（可不填）',rtBph:'要去哪裡？例如 武嶺',rtVia:'＋中途點',rtDep:'出發',rtPace:'節奏',rtP1:'悠閒',rtP2:'一般',rtP3:'快',rtNoHw:'避開國道（機車）',rtGo:'查路線天氣',rtSwap:'起終點對調',useGps:'使用目前位置',rtSearch:'搜尋「{q}」',rtNeed:'請輸入起點和終點。',rtFinding:'找地點中…',rtRouting:'規劃路線中…',rtWx:'抓沿路天氣中…',rtNotFound:'找不到「{q}」，換個寫法試試（例如加上縣市）。',rtFail:'路線服務暫時無法使用（網路或服務忙碌），請稍後再試，或先加一個中途點把路線拆短。',rtNoWx:'出發時間超出預報範圍（6 天內才有逐時預報）。',rtIntro:'輸入起點和終點，App 會算出沿路經過的鄉鎮，依你「抵達每個地方的時間」給降雨、氣溫、陣風與能見度預報。',rtTrips:'最近的路線',rg:['不用帶雨衣','帶雨衣備用','雨衣放身上，隨時準備穿','建議穿好雨衣再出發'],rtWorst:'全程最高降雨機率 {p}%，約 {h} 在{n}附近',rtDry:'全程降雨機率都在 {p}% 以下',rtDist:'距離',rtTime:'騎乘時間',rtArr:'抵達',rtMin:'最低溫',rtGust:'最大陣風',rtHM:'{h} 小時 {m} 分',rtM:'{m} 分鐘',rtEdit:'修改',rtSumS:'{d} 出發',rtSumHw:' · 避開國道',how:'怎麼判斷的？',bk0:'{d}適合騎車',bk1:'{d}可以騎，留意天氣',bk2:'{d}騎車要特別小心',bkRain:'降雨機率 {p}%，帶雨衣',bkRainNow:'正在下雨，路面濕滑',bkGust:'陣風 {b} 級，注意側風',bkCold:'體感最低 {t}°C，穿防風保暖',bkOk:'不太會下雨，陣風最大約 {g} km/h',rtChill:'時速 {v} 騎乘體感約 {t}°C',wCold:'{n}約 {t}°C，時速 {v} 騎乘體感約 {c}°C，穿防風外套、戴手套',wIce:'{n}低於 3°C，清晨路面可能結冰',wGust:'{n}陣風可達 {b} 級（{v} km/h），注意側風',wFog:'{n}能見度約 {v} 公尺，注意濃霧',wDark:'抵達時天已黑，開大燈、穿反光衣物',rtPass:'經過',rtAtKm:'約 {k} 公里處',rtSrc:'路線：{s}（{h}），時間為估計值；天氣：Open-Meteo；地名：GeoNames（CC BY 4.0）、© OpenStreetMap；地圖：© OpenStreetMap',rtHwY:'避開國道',rtHwN:'可走國道',mets:[['pp','降雨機率'],['mm','雨量'],['t','氣溫'],['wg','陣風'],['vis','能見度'],['ele','海拔']],rtBar:'柱狀圖',rtLine:'折線圖',rtChartT:'沿路天氣',rtBestT:'換個時間出發？',rtBestY:'改 {h} 出發，全程最高降雨機率可從 {a}% 降到 {b}%。點時間可直接套用。',rtBestN:'目前的出發時間就是前後 12 小時裡較好的選擇；點時間可比較其他時段。',rtListT:'沿路逐站',rtMapT:'路線地圖',rtKm:'{k} 公里',rtEle:'海拔 {e} m',rtGustS:'陣風',rtVisS:'能見度',rtTh7:'7 級風',rtThFog:'濃霧',chk:'檢查更新',locT:'切換地點',refresh:'重新整理',close:'關閉',ok:'知道了',recent:'最近使用',more:'更多搜尋結果',locating:'定位中…',gpsDenied:'沒有定位權限，請到手機設定允許「晴雨表」使用位置。',gpsTimeout:'定位逾時，請移到窗邊或戶外再試。',gpsErr:'無法取得目前位置。',updating:'更新中…',updFail:'更新失敗',mapLoading:'地圖載入中…',mapOffline:'地圖需要網路連線。',mapCached:'目前離線：只顯示之前看過的地圖區域，其他地方只有縣市輪廓。',webReady:'新版本 {v} 已下載，下次開啟自動套用',webApply:'立即套用',apkInstall:'下載完成，請在安裝畫面按「安裝」。',apkAgain:'重新開啟安裝畫面',apkPerm:'請在剛打開的設定頁開啟「允許安裝應用程式」，回來後再按一次「立即更新」。',ver:'版本 {v}',verDev:'開發版',upToDate:'已是最新版本',newWeb:'有新版本 {v}',newWebGo:'立即更新',newApk:'App 本體有新版 {v}',newApkGo:'前往更新',apkT:'App 有新版本',apkP:'新版 {v} 有改到 App 本體，需要安裝一次（資料會保留）。按「立即更新」會在 App 裡下載並開啟安裝畫面；第一次可能要允許「安裝不明應用程式」。',apkNow:'立即更新',apkLater:'稍後',apkDl:'下載中 {p}%',apkFail:'下載失敗：{e}。可稍後再試，或改用瀏覽器下載。',apkBrowser:'用瀏覽器下載',chkFail:'無法檢查更新，請確認網路。',
  foot:'資料來源：Open-Meteo（整合 ECMWF、GFS、JMA、ICON 等數值模式，與 Windy 使用同類模式）、Open-Meteo 空氣品質（CAMS）。地圖：Windy.com。每 30 分鐘自動更新。'},
-en:{app:'Rider Forecast',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'Next 48 hours',lgRain:'Chance of rain %',lgTemp:'Temperature °C',monT:'Monsoon & cold air',dayT:'14-day forecast',dayLead:'Beyond day 7 the forecast is a rough guide only.',pick:'Choose a place',gps:'Use my location',
+en:{app:'Rider Forecast',tabFc:'Forecast',tabMap:'Map',loading:'Loading…',hrT:'Next 48 hours',lgRain:'Chance of rain %',lgTemp:'Temperature °C',monT:'Monsoon & cold air',dayT:'14-day forecast',dayLead:'Tap a day for its hourly chance of rain. Beyond day 7 the forecast is a rough guide only.',dRain:'Rain most likely: {s} (up to {p}%)',dDry:'Low chance of rain throughout, up to {p}%',dSpan:'{a}:00–{b}:00',dNoHr:'No hourly data for this day yet. Refresh and try again.',dHrNote:'Taller bars mean rain is more likely; shaded hours are 40% or more.',hH:'{h}h',pick:'Choose a place',gps:'Use my location',
  monNote:'Arrows point where the wind blows to. The NE monsoon is read from model winds off Pengjia Islet, the SW monsoon off Penghu; cold-air level uses the Taipei minimum (≤14°C continental cold air, ≤12°C strong, ≤10°C cold wave). Estimated by this app from model data, not an official CWA bulletin. During the NE monsoon the north and east get cool, showery weather; the west-central and south stay dry but air quality often drops.',
  mapNote:'Map by Windy.com (ECMWF model). Drag and zoom; use the timeline at the bottom to see what is coming.',qph:'Search a city or town (e.g. Zhongli, Tokyo)',here:'My location',noRes:'No place found.',srchRes:'Search results',
  upd:'Updated',feels:'Feels like',hl:'H {h}° / L {l}°',now:'Now',hum:'Humidity',wind:'Wind',uv:'UV index',aqi:'Air quality',sun:'Sunrise / sunset',rainNow:'Rain now',
@@ -576,7 +589,7 @@ async function load(retry){
   if(!data||data.key!==key){data=cacheGet(key);if(data){try{render()}catch(e){data=null;blank()}}else blank()}
   failed=false;setBusy(true);
   const F='https://api.open-meteo.com/v1/forecast';
-  const mainU=`${F}?latitude=${L.lat}&longitude=${L.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,precipitation&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day,wind_gusts_10m&forecast_hours=60&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=14`;
+  const mainU=`${F}?latitude=${L.lat}&longitude=${L.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,precipitation&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=14`;
   const refU=`${F}?latitude=25.63,23.3,25.0375&longitude=122.07,119.3,121.5148&daily=wind_direction_10m_dominant,wind_speed_10m_max,temperature_2m_min&timezone=Asia%2FTaipei&forecast_days=14`;
   const aqU=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${L.lat}&longitude=${L.lon}&current=us_aqi&timezone=auto`;
   try{
@@ -757,7 +770,28 @@ function drawHourly(i0){
   else $('hrLead').textContent=t('hrLeadDry');
 }
 
+let openD='',daysDi=0;
+function dayHours(i){
+  const hr=data.m.hourly,d=data.m.daily.time[i],now=nowAt(data.m.utc_offset_seconds||0).slice(0,13);
+  const ix=[];for(let j=0;j<hr.time.length;j++){const x=hr.time[j];if(x.startsWith(d)&&x.slice(0,13)>=now)ix.push(j)}
+  if(!ix.length)return `<p class="note">${esc(t('dNoHr'))}</p>`;
+  const P=j=>hr.precipitation_probability[j],pm=Math.max(0,...ix.map(P).filter(ok));
+  // 連續 40% 以上的時段合併成「a～b 時」，最多列 2 段
+  const sp=[];let a=-1;ix.forEach((j,k)=>{const wet=(P(j)??0)>=40;if(wet&&a<0)a=k;if(a>=0&&(!wet||k===ix.length-1)){const e=wet?k:k-1;sp.push([+hr.time[ix[a]].slice(11,13),+hr.time[ix[e]].slice(11,13)+1]);a=-1}});
+  const head=sp.length?fmt(t('dRain'),{s:sp.slice(0,2).map(x=>fmt(t('dSpan'),{a:x[0],b:x[1]})).join(lang==='zh'?'、':', '),p:pm}):fmt(t('dDry'),{p:pm});
+  const cols=ix.map(j=>{const p=P(j),h=+hr.time[j].slice(11,13),ic=ICON(hr.weather_code[j],hr.is_day[j]===1);
+    return `<div class="hc${(p??0)>=40?' rn':''}"><svg viewBox="0 0 64 64">${ic?`<use href="#${ic}"/>`:''}</svg><b class="num">${ok(p)?p+'%':'—'}</b><div class="bw"><i class="${p>=70?'h':p>=40?'m':''}" style="height:${ok(p)?Math.max(p,2):0}%"></i></div><span class="num">${esc(fmt(t('hH'),{h}))}</span><em class="num">${fT(hr.temperature_2m[j])}</em></div>`}).join('');
+  return `<p>${esc(head)}</p><div class="hcs">${cols}</div><p class="note">${esc(t('dHrNote'))}</p>`;
+}
+$('days').addEventListener('click',e=>{const r=e.target.closest('.drow');if(r)toggleDay(r)});
+$('days').addEventListener('keydown',e=>{const r=e.target.closest('.drow');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleDay(r)}});
+function toggleDay(r){
+  const d=r.dataset.d,y0=r.getBoundingClientRect().top;openD=openD===d?'':d;drawDays(daysDi);
+  const n=$('days').querySelector(`.drow[data-d="${d}"]`);if(!n)return;
+  window.scrollBy(0,n.getBoundingClientRect().top-y0);n.focus({preventScroll:true});
+}
 function drawDays(di){
+  daysDi=di;
   const dy=data.m.daily,idx=dy.time.map((_,i)=>i).filter(i=>i>=di);
   const lows=nn(idx.map(i=>dy.temperature_2m_min[i])),highs=nn(idx.map(i=>dy.temperature_2m_max[i]));
   const lo=lows.length?Math.min(...lows):0,hi=highs.length?Math.max(...highs):1,sp=Math.max(1,hi-lo);
@@ -766,8 +800,12 @@ function drawDays(di){
     const mm=dy.precipitation_sum[i],pp=dy.precipitation_probability_max[i],wc=dy.weather_code[i],ic=ICON(wc,true);
     const bar=ok(mn)&&ok(mx)?`<i style="left:${(mn-lo)/sp*100}%;right:${100-(mx-lo)/sp*100}%"></i>`:'';
     const lab=k===0?t('today'):k===1?t('tmr'):t('wk')[wd];
-    return `<div class="drow${wd===0||wd===6?' wk':''}"><div class="dd"><b>${esc(lab)}</b><span class="num">${esc(md(d))}</span></div><svg viewBox="0 0 64 64" role="img" aria-label="${esc(t('wc')[wc]||'')}">${ic?`<use href="#${ic}"/>`:''}</svg><div class="rp num">${ok(pp)?pp+'%':'—'}<small>${ok(mm)&&mm>=0.1?mm.toFixed(mm<10?1:0)+' mm':esc(t('wc')[wc]||'')}</small></div><div class="rng num"><span class="lo">${fT(mn)}</span><div class="track">${bar}</div><span class="hi">${fT(mx)}</span></div><div class="wd">${esc(fmt(t('windS'),{d:dirName(dy.wind_direction_10m_dominant[i])}))} ${esc(fmt(t('bf'),{b:bft(dy.wind_speed_10m_max[i])}))}</div></div>`;
+    const op=d===openD;
+    return `<div class="drow${wd===0||wd===6?' wk':''}" data-d="${esc(d)}" role="button" tabindex="0" aria-expanded="${op}"><div class="dd"><b>${esc(lab)}</b><span class="num">${esc(md(d))}</span></div><svg viewBox="0 0 64 64" role="img" aria-label="${esc(t('wc')[wc]||'')}">${ic?`<use href="#${ic}"/>`:''}</svg><div class="rp num">${ok(pp)?pp+'%':'—'}<small>${ok(mm)&&mm>=0.1?mm.toFixed(mm<10?1:0)+' mm':esc(t('wc')[wc]||'')}</small></div><div class="rng num"><span class="lo">${fT(mn)}</span><div class="track">${bar}</div><span class="hi">${fT(mx)}</span></div><div class="wd">${esc(fmt(t('windS'),{d:dirName(dy.wind_direction_10m_dominant[i])}))} ${esc(fmt(t('bf'),{b:bft(dy.wind_speed_10m_max[i])}))}</div><svg class="chv" aria-hidden="true"><use href="#i-chev"/></svg></div>${op?`<div class="dhr">${dayHours(i)}</div>`:''}`;
   }).join('');
+  // 展開的那天：橫條自動捲到第一個 40% 以上的時段（前面留一格）
+  const hs=$('days').querySelector('.hcs'),f=hs&&hs.querySelector('.hc.rn');
+  if(f)hs.scrollLeft=Math.max(0,f.getBoundingClientRect().left-hs.getBoundingClientRect().left-42);
 }
 
 // ---- 返回鍵：開視窗、切到地圖時各加一筆歷史，按返回只關掉那一層 ----
